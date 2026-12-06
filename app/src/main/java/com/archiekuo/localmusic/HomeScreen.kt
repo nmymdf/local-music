@@ -132,7 +132,6 @@ fun HomeScreen(
     var detail by remember { mutableStateOf<Detail?>(null) }
     var openFolder by remember { mutableStateOf<String?>(null) }
     var newListInput by remember { mutableStateOf(false) }
-    var newListName by remember { mutableStateOf("") }
 
     // 拖曳加入清單
     val chipRects: SnapshotStateMap<String, Rect> = remember { mutableStateMapOf() }
@@ -243,34 +242,6 @@ fun HomeScreen(
                             detail = Detail("list", l.id, l.name)
                         }
                     }
-                    if (newListInput) {
-                        Box(
-                            Modifier
-                                .height(44.dp)
-                                .width(150.dp)
-                                .clip(RoundedCornerShape(22.dp))
-                                .background(p.selected)
-                                .border(1.5.dp, p.accent, RoundedCornerShape(22.dp))
-                                .padding(horizontal = 16.dp),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            if (newListName.isEmpty()) Text("清單名稱", color = p.muted, fontSize = 15.sp)
-                            BasicTextField(
-                                value = newListName,
-                                onValueChange = { newListName = it },
-                                singleLine = true,
-                                textStyle = TextStyle(color = p.text, fontSize = 15.sp),
-                                cursorBrush = SolidColor(p.accent),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = {
-                                    if (newListName.isNotBlank()) vm.createList(newListName, emptyList())
-                                    newListName = ""
-                                    newListInput = false
-                                }),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    } else {
                         Box(
                             Modifier
                                 .height(44.dp)
@@ -280,10 +251,11 @@ fun HomeScreen(
                                 .padding(horizontal = 18.dp),
                             contentAlignment = Alignment.Center,
                         ) { Ico(IcPlus, p.muted, 18.dp) }
-                    }
                 }
             }
         }
+
+        if (newListInput) NewListDialog(vm, emptyList()) { newListInput = false }
 
         if (selecting || sub == 0) {
             Row(

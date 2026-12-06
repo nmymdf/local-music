@@ -388,6 +388,10 @@ fun MiniPlayer(conn: PlayerConnection, song: Song, onOpen: () -> Unit) {
                     Text(song.artistLabel, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+            Box(contentAlignment = Alignment.Center) {
+                IconTap(IcRepeat, "重複播放", if (conn.repeatMode != androidx.media3.common.Player.REPEAT_MODE_OFF) p.accent else p.muted, { conn.cycleRepeat() }, 22.dp)
+                if (conn.repeatMode == androidx.media3.common.Player.REPEAT_MODE_ONE) Text("1", color = p.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
             IconTap(if (conn.isPlaying) IcPause else IcPlay, if (conn.isPlaying) "暫停" else "播放", p.text, { conn.toggle() }, 24.dp)
             IconTap(IcNext, "下一首", p.text, { conn.next() }, 22.dp)
             Spacer(Modifier.width(4.dp))

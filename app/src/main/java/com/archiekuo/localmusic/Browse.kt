@@ -559,10 +559,10 @@ fun ListAddPanel(vm: LibraryViewModel, picked: List<Song>, onDone: () -> Unit) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     var target by remember { mutableStateOf<String?>(null) } // null=還沒選, "new"=新清單, 其他=清單 id
-    val suggestions = remember(picked.map { it.id }, vm.lists.size, vm.cats) { vm.suggestNames(picked) }
-    var name by remember(suggestions) { mutableStateOf(suggestions.firstOrNull() ?: "我的清單") }
     val ids = picked.map { it.id }
     val targetName = vm.lists.firstOrNull { it.id == target }?.name
+    var showNew by remember { mutableStateOf(false) }
+    if (showNew) NewListDialog(vm, ids) { showNew = false; onDone() }
 
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp)) {
         Row(
@@ -572,68 +572,19 @@ fun ListAddPanel(vm: LibraryViewModel, picked: List<Song>, onDone: () -> Unit) {
         ) {
             Text("加入清單", color = p.muted, fontSize = 13.sp)
             vm.lists.filter { it.folder == null }.forEach { l -> Chip(l.name, target == l.id, { target = l.id }) }
-            Chip("新清單", target == "new", { target = "new" }, icon = IcPlus)
+            Chip("新清單", false, { showNew = true }, icon = IcPlus)
         }
-        if (target == "new") {
-            Row(
-                Modifier
-                    .padding(top = 10.dp)
-                    .fillMaxWidth()
-                    .height(46.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(p.selected)
-                    .border(1.5.dp, p.accent, RoundedCornerShape(12.dp))
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text("清單名稱", color = p.muted, fontSize = 13.sp)
-                BasicTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    singleLine = true,
-                    textStyle = TextStyle(color = p.text, fontSize = 15.sp),
-                    cursorBrush = SolidColor(p.accent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = {
-                        if (name.isNotBlank()) {
-                            vm.createList(name, ids)
-                            Toast.makeText(ctx, "已建立「${name.trim()}」，加入 ${ids.size} 首", Toast.LENGTH_SHORT).show()
-                            onDone()
-                        }
-                    }),
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Row(
-                Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text("建議名稱", color = p.muted, fontSize = 13.sp)
-                suggestions.forEach { sname -> Chip(sname, name == sname, { name = sname }) }
-            }
-        }
-        val label = when {
-            target == "new" -> "建立清單並加入 ${ids.size} 首"
-            targetName != null -> "加入「$targetName」"
-            else -> "先選一個清單"
-        }
+        val label = if (targetName != null) "加入「$targetName」" else "先選一個清單，或按「新清單」"
         PillButton(
             label,
-            enabled = ids.isNotEmpty() && (target == "new" && name.isNotBlank() || targetName != null),
+            enabled = ids.isNotEmpty() && targetName != null,
             primary = true,
             modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
         ) {
-            if (target == "new") {
-                vm.createList(name, ids)
-                Toast.makeText(ctx, "已建立「${name.trim()}」，加入 ${ids.size} 首", Toast.LENGTH_SHORT).show()
-            } else {
-                val t = target
-                if (t != null) {
-                    vm.addToList(t, ids)
-                    Toast.makeText(ctx, "已加入「$targetName」${ids.size} 首", Toast.LENGTH_SHORT).show()
-                }
+            val t = target
+            if (t != null) {
+                vm.addToList(t, ids)
+                Toast.makeText(ctx, "已加入「$targetName」${ids.size} 首", Toast.LENGTH_SHORT).show()
             }
             onDone()
         }
