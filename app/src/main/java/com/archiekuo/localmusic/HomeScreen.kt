@@ -16,6 +16,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.delay
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -101,57 +116,69 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
 fun HomeScreen(
     vm: LibraryViewModel,
     conn: PlayerConnection,
-    filter: String,
-    onFilter: (String) -> Unit,
     sub: Int,
     onSub: (Int) -> Unit,
     selecting: Boolean,
     onSelecting: (Boolean) -> Unit,
     onDelete: (List<Song>) -> Unit,
-    onFolders: () -> Unit,
 ) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     var query by remember { mutableStateOf("") }
     var searching by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf(setOf<Long>()) }
-    var pickCat by remember { mutableStateOf<String?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
-    var addMode by remember { mutableStateOf(0) } // 0 = 分類, 1 = 清單
     var detail by remember { mutableStateOf<Detail?>(null) }
+    var openFolder by remember { mutableStateOf<String?>(null) }
+    var newListInput by remember { mutableStateOf(false) }
+    var newListName by remember { mutableStateOf("") }
+
+    // 拖曳加入清單
+    val chipRects: SnapshotStateMap<String, Rect> = remember { mutableStateMapOf() }
+    var dragSong by remember { mutableStateOf<Song?>(null) }
+    var dragPos by remember { mutableStateOf(Offset.Zero) }
+    var listOrigin by remember { mutableStateOf(Offset.Zero) }
+    var listHeight by remember { mutableStateOf(0) }
+    var homeOrigin by remember { mutableStateOf(Offset.Zero) }
+    val lstate = rememberLazyListState()
 
     LaunchedEffect(selecting) {
         if (!selecting) {
             selected = emptySet()
             confirmDelete = false
-            addMode = 0
         }
     }
 
-    BackHandler(enabled = detail != null) { detail = null }
+    BackHandler(enabled = detail != null && openFolder == null) { detail = null }
 
-    val base: List<Song> = when (filter) {
-        "all" -> vm.songs
-        "uncat" -> vm.unclassified
-        else -> vm.byCat[filter] ?: emptyList()
-    }
+    val base = vm.songs
     val list = remember(base, query) {
         if (query.isBlank()) base
         else base.filter { it.title.contains(query, ignoreCase = true) || it.artist.contains(query, ignoreCase = true) }
     }
-    val title = when (filter) {
-        "all" -> "全部歌曲"
-        "uncat" -> "未分類"
-        else -> vm.cats.firstOrNull { it.id == filter }?.name ?: "全部歌曲"
-    }
-    val pickName = vm.cats.firstOrNull { it.id == pickCat }?.name
+    val myLists = vm.lists.filter { it.folder == null }
+    val hoverKey = if (dragSong != null) chipRects.entries.firstOrNull { it.value.contains(dragPos) }?.key else null
 
+    LaunchedEffect(dragSong != null) {
+        while (dragSong != null) {
+            val y = dragPos.y - listOrigin.y
+            if (y < 90f) lstate.scrollBy(-20f) else if (y > listHeight - 90f) lstate.scrollBy(20f)
+            delay(16)
+        }
+    }
+
+    val f = openFolder
+    if (f != null) {
+        FolderOpenScreen(vm, conn, f) { openFolder = null }
+        return
+    }
     val d = detail
     if (d != null && !selecting) {
         DetailScreen(vm, conn, d) { detail = null }
         return
     }
 
+    Box(Modifier.fillMaxSize().onGloballyPositioned { homeOrigin = it.positionInRoot() }) {
     Column(Modifier.fillMaxSize()) {
         if (selecting) {
             Row(
@@ -159,24 +186,24 @@ fun HomeScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).clickable { onSelecting(false) }.padding(horizontal = 12.dp),
+                    Modifier.height(48.dp).clip(RoundedCornerShape(24.dp)).clickable { onSelecting(false) }.padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text("取消", color = p.muted, fontSize = 15.sp) }
+                ) { Text("取消", color = p.muted, fontSize = 16.sp) }
                 Text(
                     "已選 ${selected.size} 首",
                     style = SerifBold,
                     color = p.text,
-                    fontSize = 18.sp,
+                    fontSize = 19.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
                 Box(
-                    Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).clickable {
+                    Modifier.height(48.dp).clip(RoundedCornerShape(24.dp)).clickable {
                         val all = list.map { it.id }.toSet()
                         selected = if (selected.containsAll(all)) emptySet() else all
                     }.padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text("全選", color = p.accent, fontSize = 15.sp) }
+                ) { Text("全選", color = p.accent, fontSize = 16.sp) }
             }
         } else {
             Row(
@@ -188,85 +215,173 @@ fun HomeScreen(
                     IconTap(IcSearch, "搜尋", if (searching) p.accent else p.text, {
                         searching = !searching
                         if (!searching) query = ""
-                    })
+                    }, 24.dp, 48.dp)
                 }
             }
             if (sub == 0 && searching) {
                 Box(Modifier.padding(bottom = 6.dp)) { SearchField(query) { query = it } }
             }
             BrowseTabRow(sub) { i ->
-                if (i == 3) onFolders() else {
-                    detail = null
-                    onSub(i)
-                }
+                detail = null
+                onSub(i)
             }
             if (sub == 0) {
+                // 我的清單：點一下打開；把歌拖到這裡就加進去
                 Row(
                     Modifier
                         .horizontalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Chip("全部", filter == "all", { onFilter("all") })
-                    vm.cats.filter { it.isSystem }.forEach { c ->
-                        Chip(c.name, filter == c.id, { onFilter(c.id) }, tint = p.amber, icon = IcStar)
+                    DropChip("我的最愛", hoverKey == "fav", IcHeartFill, Modifier.onGloballyPositioned { chipRects["fav"] = it.boundsInRoot() }) {
+                        detail = Detail("auto", "fav", "我的最愛")
                     }
-                    vm.cats.filter { !it.isSystem }.forEach { c ->
-                        Chip(c.name, filter == c.id, { onFilter(c.id) })
+                    myLists.forEach { l ->
+                        DropChip(l.name, hoverKey == l.id, null, Modifier.onGloballyPositioned { chipRects[l.id] = it.boundsInRoot() }) {
+                            detail = Detail("list", l.id, l.name)
+                        }
                     }
-                    Chip("未分類", filter == "uncat", { onFilter("uncat") })
+                    if (newListInput) {
+                        Box(
+                            Modifier
+                                .height(44.dp)
+                                .width(150.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(p.selected)
+                                .border(1.5.dp, p.accent, RoundedCornerShape(22.dp))
+                                .padding(horizontal = 16.dp),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            if (newListName.isEmpty()) Text("清單名稱", color = p.muted, fontSize = 15.sp)
+                            BasicTextField(
+                                value = newListName,
+                                onValueChange = { newListName = it },
+                                singleLine = true,
+                                textStyle = TextStyle(color = p.text, fontSize = 15.sp),
+                                cursorBrush = SolidColor(p.accent),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = {
+                                    if (newListName.isNotBlank()) vm.createList(newListName, emptyList())
+                                    newListName = ""
+                                    newListInput = false
+                                }),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    } else {
+                        Box(
+                            Modifier
+                                .height(44.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .border(1.5.dp, p.border, RoundedCornerShape(22.dp))
+                                .clickable { newListInput = true }
+                                .padding(horizontal = 18.dp),
+                            contentAlignment = Alignment.Center,
+                        ) { Ico(IcPlus, p.muted, 18.dp) }
+                    }
                 }
             }
         }
 
         if (selecting || sub == 0) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = if (selecting) 10.dp else 2.dp, bottom = 6.dp),
-                verticalAlignment = Alignment.Bottom,
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 2.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(title, color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text(
+                    if (dragSong != null) "放開就加進清單" else "${fmtCount(list.size)} 首",
+                    color = if (dragSong != null) p.accent else p.muted,
+                    fontSize = 14.sp,
+                    style = NumStyle,
+                    modifier = Modifier.weight(1f),
+                )
                 if (!selecting && list.isNotEmpty()) {
                     Box(
                         Modifier
                             .padding(end = 8.dp)
-                            .height(32.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .border(1.dp, p.border, RoundedCornerShape(16.dp))
-                            .clickable { conn.playList(list.shuffled(), 0) }
-                            .padding(horizontal = 12.dp),
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(19.dp))
+                            .border(1.dp, p.border, RoundedCornerShape(19.dp))
+                            .clickable { onSelecting(true) }
+                            .padding(horizontal = 16.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Text("隨機播放", color = p.text, fontSize = 12.sp) }
+                    ) { Text("選取", color = p.text, fontSize = 14.sp) }
+                    Box(
+                        Modifier
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(19.dp))
+                            .border(1.dp, p.border, RoundedCornerShape(19.dp))
+                            .clickable { conn.playList(list.shuffled(), 0) }
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text("隨機播放", color = p.text, fontSize = 14.sp) }
                 }
-                Text("${fmtCount(list.size)} 首", color = p.muted, fontSize = 13.sp, style = NumStyle)
             }
         }
 
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .onGloballyPositioned {
+                    listOrigin = it.positionInRoot()
+                    listHeight = it.size.height
+                },
+        ) {
             if (selecting || sub == 0) {
                 if (list.isEmpty()) {
-                    val c = vm.cats.firstOrNull { it.id == filter }
-                    val msg = when {
-                        query.isNotBlank() -> "找不到符合的歌"
-                        c != null && c.isSystem -> "播放次數達到 ${c.minPlays} 次的歌，會自動出現在這裡"
-                        filter == "uncat" -> "每一首都已經分類了"
-                        vm.songs.isEmpty() -> "手機裡還沒有找到音樂"
-                        else -> "這個分類裡還沒有歌"
-                    }
                     Text(
-                        msg,
+                        if (query.isNotBlank()) "找不到符合的歌" else "手機裡還沒有找到音樂",
                         color = p.muted,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.align(Alignment.Center).padding(32.dp),
                     )
                 } else {
-                    LazyColumn(Modifier.fillMaxSize()) {
+                    LazyColumn(
+                        Modifier
+                            .fillMaxSize()
+                            .pointerInput(selecting) {
+                                if (!selecting) {
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = { off ->
+                                            val item = lstate.layoutInfo.visibleItemsInfo
+                                                .firstOrNull { off.y >= it.offset && off.y <= it.offset + it.size }
+                                            dragSong = item?.let { list.getOrNull(it.index) }
+                                            dragPos = listOrigin + off
+                                        },
+                                        onDrag = { change, _ ->
+                                            change.consume()
+                                            dragPos = listOrigin + change.position
+                                        },
+                                        onDragEnd = {
+                                            val s = dragSong
+                                            val key = chipRects.entries.firstOrNull { it.value.contains(dragPos) }?.key
+                                            if (s != null && key != null) {
+                                                if (key == "fav") {
+                                                    vm.setFav(s.id, true)
+                                                    Toast.makeText(ctx, "已加入「我的最愛」", Toast.LENGTH_SHORT).show()
+                                                } else {
+                                                    vm.addToList(key, listOf(s.id))
+                                                    val n = vm.lists.firstOrNull { it.id == key }?.name ?: ""
+                                                    Toast.makeText(ctx, "已加入「$n」", Toast.LENGTH_SHORT).show()
+                                                }
+                                            }
+                                            dragSong = null
+                                        },
+                                        onDragCancel = { dragSong = null },
+                                    )
+                                }
+                            },
+                        state = lstate,
+                    ) {
                         itemsIndexed(list, key = { _, s -> s.id }) { index, s ->
                             SongRow(
                                 song = s,
                                 playing = conn.currentId == s.id,
                                 selecting = selecting,
-                                selected = s.id in selected,
+                                selected = s.id in selected || dragSong?.id == s.id,
                                 onClick = {
                                     if (selecting) {
                                         selected = if (s.id in selected) selected - s.id else selected + s.id
@@ -274,14 +389,7 @@ fun HomeScreen(
                                         conn.playList(list, index)
                                     }
                                 },
-                                onLongClick = {
-                                    if (!selecting) {
-                                        onSelecting(true)
-                                        selected = setOf(s.id)
-                                    } else {
-                                        selected = if (s.id in selected) selected - s.id else selected + s.id
-                                    }
-                                },
+                                onLongClick = { },
                                 fav = vm.isFav(s.id),
                                 onFav = { vm.toggleFav(s.id) },
                             )
@@ -292,14 +400,14 @@ fun HomeScreen(
                 when (sub) {
                     1 -> AlbumGrid(vm) { detail = it }
                     2 -> GroupList(vm, "artist") { detail = it }
-                    4 -> GroupList(vm, "genre") { detail = it }
-                    5 -> PlaylistsPane(vm) { detail = it }
+                    3 -> FolderList(vm) { openFolder = it }
                     else -> RecentPane(vm, conn)
                 }
             }
         }
 
         if (selecting) {
+            val chosen = vm.songs.filter { it.id in selected }
             Column(Modifier.fillMaxWidth().background(p.navBg)) {
                 if (confirmDelete) {
                     ConfirmBar(
@@ -307,89 +415,84 @@ fun HomeScreen(
                         okText = "確定刪除",
                         onCancel = { confirmDelete = false },
                         onOk = {
-                            val songs = vm.songs.filter { it.id in selected }
                             confirmDelete = false
-                            onDelete(songs)
+                            onDelete(chosen)
                             onSelecting(false)
                         },
                     )
                 }
+                ListAddPanel(vm, chosen) { onSelecting(false) }
                 Row(
-                    Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Chip("分類", addMode == 0, { addMode = 0 })
-                    Chip("清單", addMode == 1, { addMode = 1 })
-                }
-                if (addMode == 1) {
-                    ListAddPanel(vm, vm.songs.filter { it.id in selected }) { onSelecting(false) }
-                } else {
-                    Row(
-                        Modifier
-                            .horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    PillButton(
+                        text = "不是歌",
+                        enabled = selected.isNotEmpty(),
+                        primary = false,
+                        modifier = Modifier.weight(1f),
                     ) {
-                        Text("加入到", color = p.muted, fontSize = 13.sp)
-                        vm.cats.filter { !it.isSystem }.forEach { c ->
-                            Chip(c.name, pickCat == c.id, { pickCat = c.id })
-                        }
+                        vm.hideSongs(selected)
+                        Toast.makeText(ctx, "已隱藏 ${selected.size} 首（在 設定 → 已隱藏 可以恢復）", Toast.LENGTH_SHORT).show()
+                        onSelecting(false)
                     }
-                    Row(
-                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                    Box(
+                        Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .border(1.dp, if (selected.isNotEmpty()) p.red.copy(alpha = 0.6f) else p.border, CircleShape)
+                            .clickable(enabled = selected.isNotEmpty()) { confirmDelete = true },
+                        contentAlignment = Alignment.Center,
                     ) {
-                        PillButton(
-                            text = if (pickName != null) "加入「$pickName」" else "先選一個分類",
-                            enabled = pickCat != null && selected.isNotEmpty(),
-                            primary = true,
-                            modifier = Modifier.weight(1.3f),
-                        ) {
-                            val id = pickCat
-                            if (id != null) {
-                                vm.assign(selected, id)
-                                Toast.makeText(ctx, "已加入 ${selected.size} 首到「$pickName」", Toast.LENGTH_SHORT).show()
-                                onSelecting(false)
-                            }
-                        }
-                        PillButton(
-                            text = "移出分類",
-                            enabled = pickCat != null && selected.isNotEmpty(),
-                            primary = false,
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            val id = pickCat
-                            if (id != null) {
-                                vm.unassign(selected, id)
-                                Toast.makeText(ctx, "已從「$pickName」移出 ${selected.size} 首", Toast.LENGTH_SHORT).show()
-                                onSelecting(false)
-                            }
-                        }
-                        PillButton(
-                            text = "不是歌",
-                            enabled = selected.isNotEmpty(),
-                            primary = false,
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            vm.hideSongs(selected)
-                            Toast.makeText(ctx, "已隱藏 ${selected.size} 首（在 管理 → 已隱藏 可以恢復）", Toast.LENGTH_SHORT).show()
-                            onSelecting(false)
-                        }
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .border(1.dp, if (selected.isNotEmpty()) p.red.copy(alpha = 0.6f) else p.border, CircleShape)
-                                .clickable(enabled = selected.isNotEmpty()) { confirmDelete = true },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Ico(IcTrash, if (selected.isNotEmpty()) p.red else p.muted, 20.dp)
-                        }
+                        Ico(IcTrash, if (selected.isNotEmpty()) p.red else p.muted, 20.dp)
                     }
                 }
             }
         }
+    }
+
+    // 拖曳中的歌：跟著手指走
+    val ds = dragSong
+    if (ds != null) {
+        Row(
+            Modifier
+                .zIndex(10f)
+                .offset { IntOffset((dragPos.x - homeOrigin.x - 150f).toInt(), (dragPos.y - homeOrigin.y - 34f).toInt()) }
+                .width(300.dp)
+                .height(66.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(p.surface2)
+                .border(1.5.dp, p.accent, RoundedCornerShape(16.dp))
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            CoverArt(ds, 44.dp, 10.dp)
+            Column(Modifier.weight(1f)) {
+                Text(ds.title, color = p.text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                Text(ds.artistLabel, color = p.muted, fontSize = 12.sp, maxLines = 1)
+            }
+        }
+    }
+    }
+}
+
+@Composable
+private fun DropChip(text: String, hover: Boolean, icon: androidx.compose.ui.graphics.vector.ImageVector?, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPal.current
+    Row(
+        modifier
+            .height(44.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(if (hover) p.selected else p.surface)
+            .border(if (hover) 2.dp else 1.dp, if (hover) p.accent else p.border, RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (icon != null) Ico(icon, Color(0xFFE5677D), 16.dp)
+        Text(text, color = if (hover) p.accent else p.sub, fontSize = 15.sp, fontWeight = if (hover) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
     }
 }

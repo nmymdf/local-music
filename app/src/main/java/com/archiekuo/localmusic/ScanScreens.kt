@@ -103,75 +103,33 @@ fun ScanDoneScreen(
     vm: LibraryViewModel,
     version: String,
     onEnter: () -> Unit,
-    onTidy: () -> Unit,
 ) {
     val p = LocalPal.current
     val total = vm.songs.size
-    val rows = vm.cats.filter { !it.isSystem }.map { Triple(it.name, it.ruleText(), vm.byCat[it.id]?.size ?: 0) }
-    val uncat = vm.unclassified.size
-    val max = maxOf(1, rows.maxOfOrNull { it.third } ?: 0, uncat)
-
     Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
             Box(
-                Modifier.padding(top = 36.dp).size(76.dp).clip(CircleShape).background(p.selected).border(3.dp, p.accent, CircleShape),
+                Modifier.size(92.dp).clip(CircleShape).background(p.selected).border(2.dp, p.accent, CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Ico(IcCheck, p.accent, 34.dp) }
-            Text("掃描完成", style = SerifBold, color = p.text, fontSize = 26.sp, modifier = Modifier.padding(top = 18.dp))
-            Text("在你的手機裡找到", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
-            Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(fmtCount(total), style = SerifBold, color = p.text, fontSize = 48.sp)
+            ) { Ico(IcCheck, p.accent, 44.dp) }
+            Text("掃描完成", style = SerifBold, color = p.text, fontSize = 26.sp, modifier = Modifier.padding(top = 24.dp))
+            Text("在你的手機裡找到", color = p.sub, fontSize = 16.sp, modifier = Modifier.padding(top = 10.dp))
+            Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(fmtCount(total), color = p.accent, fontSize = 40.sp, fontWeight = FontWeight.Bold, style = NumStyle)
                 Text("首歌曲", color = p.sub, fontSize = 16.sp, modifier = Modifier.padding(bottom = 8.dp))
             }
-
             Text(
-                "自動分類結果",
-                color = p.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 6.dp),
-            )
-            rows.forEach { (name, source, n) ->
-                ResultRow(name, source, n, max, false)
-            }
-            ResultRow("未分類", "等你自己整理", uncat, max, true)
-        }
-        Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            PillButton("進入曲庫", enabled = true, primary = true, modifier = Modifier.fillMaxWidth().height(52.dp), onClick = onEnter)
-            if (uncat > 0) {
-                Box(
-                    Modifier.fillMaxWidth().height(46.dp).clip(RoundedCornerShape(23.dp)).clickable(onClick = onTidy),
-                    contentAlignment = Alignment.Center,
-                ) { Text("先整理未分類的 ${fmtCount(uncat)} 首", color = p.accent, fontSize = 14.sp) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ResultRow(name: String, source: String, n: Int, max: Int, muted: Boolean) {
-    val p = LocalPal.current
-    Row(
-        Modifier.fillMaxWidth().height(58.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Column(Modifier.width(110.dp)) {
-            Text(name, color = if (muted) p.sub else p.text, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            Text(source, color = p.muted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
-        }
-        Box(Modifier.weight(1f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(p.border)) {
-            Box(
-                Modifier
-                    .fillMaxHeight()
-                    .fillMaxWidth((n.toFloat() / max).coerceIn(0f, 1f))
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(if (muted) p.muted else p.accent),
+                "語音檔、通話錄音之類不是歌的，\n之後可以在 設定 → 已隱藏 處理",
+                color = p.muted, fontSize = 14.sp, lineHeight = 22.sp, textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 14.dp),
             )
         }
-        Text(fmtCount(n), color = p.text, fontSize = 15.sp, style = NumStyle, textAlign = TextAlign.End, modifier = Modifier.width(48.dp))
+        Box(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+            PillButton("開始聽歌", enabled = true, primary = true, modifier = Modifier.fillMaxWidth().height(52.dp), onClick = onEnter)
+        }
     }
 }

@@ -40,7 +40,6 @@ enum class RuleType(val label: String) {
     TEMPO_FAST("節拍：快歌"),
     TEMPO_SLOW("節拍：慢歌"),
     AUDIO_QUIET("音訊：安靜"),
-    SMART("多條件規則"),
 }
 
 /** 自己建的清單；folder 不是 null 代表「只限那個資料夾」的「我挑的」 */
@@ -83,7 +82,6 @@ data class Category(
         RuleType.TEMPO_FAST -> "節拍 ≥ $bpmLimit"
         RuleType.TEMPO_SLOW -> "節拍 ≤ $bpmLimit"
         RuleType.FREQUENT -> "播放 ≥ $minPlays 次"
-        RuleType.SMART -> smartText(param)
         RuleType.KEYWORDS -> if (keywords.isEmpty()) "資料夾／關鍵字" else "關鍵字：" + keywords.joinToString("、")
         else -> rule.label
     }
@@ -104,6 +102,12 @@ data class StoreData(
     val lists: List<UserList> = emptyList(),
     val recent: List<Long> = emptyList(),
     val speeds: Map<Long, Int> = emptyMap(),
+    val covers: Map<String, String> = emptyMap(),
+    val coverMiss: Set<String> = emptySet(),
+    val autoCover: Boolean = true,
+    val wifiOnly: Boolean = true,
+    val albumCols: Int = 3,
+    val bigFont: Boolean = false,
 )
 
 /** 資料夾規則：歌在這個資料夾，或它的子資料夾 */
@@ -181,6 +185,12 @@ class Store(private val file: File) {
                 lists = readLists(o.optJSONArray("lists")),
                 recent = readLongList(o.optJSONArray("recent")),
                 speeds = readPlays(o.optJSONObject("speeds")),
+                covers = readStrMap(o.optJSONObject("covers")),
+                coverMiss = readStrSet(o.optJSONArray("coverMiss")),
+                autoCover = o.optBoolean("autoCover", true),
+                wifiOnly = o.optBoolean("wifiOnly", true),
+                albumCols = o.optInt("albumCols", 3).coerceIn(2, 4),
+                bigFont = o.optBoolean("bigFont", false),
             )
         } catch (e: Exception) {
             fallback
@@ -190,7 +200,7 @@ class Store(private val file: File) {
     fun save(d: StoreData) {
         try {
             val o = JSONObject()
-            o.put("v", 5)
+            o.put("v", 6)
             o.put("onboarded", d.onboarded)
             val ca = JSONArray()
             for (c in d.cats) {
@@ -246,6 +256,16 @@ class Store(private val file: File) {
             val so = JSONObject()
             for ((k, v) in d.speeds) so.put(k.toString(), v)
             o.put("speeds", so)
+            val cv = JSONObject()
+            for ((k, v) in d.covers) cv.put(k, v)
+            o.put("covers", cv)
+            val cm = JSONArray()
+            for (x in d.coverMiss) cm.put(x)
+            o.put("coverMiss", cm)
+            o.put("autoCover", d.autoCover)
+            o.put("wifiOnly", d.wifiOnly)
+            o.put("albumCols", d.albumCols)
+            o.put("bigFont", d.bigFont)
             val tmp = File(file.parentFile, file.name + ".tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) {
@@ -261,6 +281,17 @@ class Store(private val file: File) {
         val out = HashSet<String>()
         if (a == null) return out
         for (i in 0 until a.length()) out.add(a.getString(i))
+        return out
+    }
+
+    private fun readStrMap(o: JSONObject?): Map<String, String> {
+        val out = HashMap<String, String>()
+        if (o == null) return out
+        val keys = o.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            out[k] = o.optString(k, "")
+        }
         return out
     }
 
@@ -372,7 +403,6 @@ object Classifier {
         RuleType.TEMPO_FAST -> bpm > 0 && bpm >= c.bpmLimit
         RuleType.TEMPO_SLOW -> bpm > 0 && bpm <= c.bpmLimit
         RuleType.AUDIO_QUIET -> loud != LOUD_NONE && loud <= c.loudLimit * 10
-        RuleType.SMART -> false
     }
 }
 

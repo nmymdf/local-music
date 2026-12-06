@@ -41,6 +41,11 @@ class PlayerConnection(private val context: Context) {
     /** 沒有「記住速度」的歌，用這個（最後一次手動調的速度） */
     var sessionSpeed: Float = 1f
 
+    /** 睡眠計時：到這個時間就暫停（0 = 沒設定）；sleepAfterTrack = 播完這首就暫停 */
+    var sleepEndMs by mutableLongStateOf(0L)
+    var sleepAfterTrack by mutableStateOf(false)
+    var sleepTrackId: Long? = null
+
     private var future: ListenableFuture<MediaController>? = null
 
     private val listener = object : Player.Listener {
@@ -151,6 +156,48 @@ class PlayerConnection(private val context: Context) {
         val v = (Math.round(x.coerceIn(0.5f, 2f) * 100) / 100f)
         c.setPlaybackSpeed(v)
         speed = v
+    }
+
+    fun setSleepMinutes(min: Int) {
+        sleepAfterTrack = false
+        sleepEndMs = System.currentTimeMillis() + min * 60_000L
+    }
+
+    fun setSleepAfterTrack() {
+        sleepEndMs = 0L
+        sleepTrackId = currentId
+        sleepAfterTrack = true
+    }
+
+    fun clearSleep() {
+        sleepEndMs = 0L
+        sleepAfterTrack = false
+    }
+
+    fun pauseNow() {
+        controller?.pause()
+    }
+
+    /** 播放佇列：目前這一首之後的歌（最多 30 首） */
+    fun upcoming(): List<Pair<Int, String>> {
+        val c = controller ?: return emptyList()
+        val out = ArrayList<Pair<Int, String>>()
+        val start = c.currentMediaItemIndex + 1
+        var i = start
+        while (i < c.mediaItemCount && out.size < 30) {
+            val m = c.getMediaItemAt(i).mediaMetadata
+            val t = m.title?.toString() ?: ""
+            val a = m.artist?.toString() ?: ""
+            out.add(i to (if (a.isBlank()) t else "$t · $a"))
+            i++
+        }
+        return out
+    }
+
+    fun playIndex(i: Int) {
+        val c = controller ?: return
+        c.seekTo(i, 0L)
+        c.play()
     }
 
     fun stopAndClear() {

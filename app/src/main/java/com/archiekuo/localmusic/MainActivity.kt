@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +32,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -65,7 +69,15 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             AppTheme {
-                App(vm, conn, ::requestDelete, version)
+                val base = androidx.compose.ui.platform.LocalDensity.current
+                CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(
+                        base.density,
+                        base.fontScale * (if (vm.bigFont) 1.25f else 1f),
+                    ),
+                ) {
+                    App(vm, conn, ::requestDelete, version)
+                }
             }
         }
     }
@@ -107,14 +119,11 @@ fun App(
     }
 
     var tab by rememberSaveable { mutableStateOf(0) }
-    var filter by rememberSaveable { mutableStateOf("all") }
     var sub by rememberSaveable { mutableStateOf(0) }
-    var showTags by remember { mutableStateOf(false) }
     var selecting by remember { mutableStateOf(false) }
     var showPlayer by remember { mutableStateOf(false) }
-    var showTidy by remember { mutableStateOf(false) }
-    var showFolders by remember { mutableStateOf(false) }
     var showHidden by remember { mutableStateOf(false) }
+    var showCovers by remember { mutableStateOf(false) }
 
     LaunchedEffect(granted) {
         if (granted) vm.refresh(ctx)
@@ -138,9 +147,26 @@ fun App(
         vm.recordRecent(id)
         val x = vm.speeds[id]
         conn.applySpeed(if (x != null) x / 100f else conn.sessionSpeed)
+        // 「播完這首就暫停」：換到下一首時暫停
+        if (conn.sleepAfterTrack && conn.sleepTrackId != null && conn.sleepTrackId != id) {
+            conn.pauseNow()
+            conn.clearSleep()
+        }
     }
 
-    // 播滿一段時間才算聽過一次（常聽的記憶）
+    // 睡眠計時
+    LaunchedEffect(conn.sleepEndMs) {
+        val end = conn.sleepEndMs
+        if (end > 0) {
+            while (System.currentTimeMillis() < end && conn.sleepEndMs == end) delay(1000)
+            if (conn.sleepEndMs == end) {
+                conn.pauseNow()
+                conn.clearSleep()
+            }
+        }
+    }
+
+    // 播滿一段時間才算聽過一次
     LaunchedEffect(conn.currentId) {
         val id = conn.currentId ?: return@LaunchedEffect
         var played = 0L
@@ -158,100 +184,86 @@ fun App(
     }
 
     BackHandler(enabled = showPlayer) { showPlayer = false }
-    // 整理畫面自己有 BackHandler
     BackHandler(enabled = selecting && !showPlayer) { selecting = false }
 
     val ready = granted && vm.scanned && !vm.scanning && vm.onboarded
     val current = vm.songs.firstOrNull { it.id == conn.currentId }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(p.bg)
-            .systemBarsPadding()
-            .imePadding(),
-    ) {
-        Column(Modifier.fillMaxSize()) {
-        CreditBar(version)
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-        when {
-            !granted -> PermissionScreen(version) {
-                val perms = if (Build.VERSION.SDK_INT >= 33) {
-                    arrayOf(audioPerm, Manifest.permission.POST_NOTIFICATIONS)
-                } else {
-                    arrayOf(audioPerm)
-                }
-                permLauncher.launch(perms)
-            }
+    Box(Modifier.fillMaxSize().background(p.bg)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .systemBarsPadding()
+                .imePadding(),
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                CreditBar(version)
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when {
+                        !granted -> PermissionScreen(version) {
+                            val perms = if (Build.VERSION.SDK_INT >= 33) {
+                                arrayOf(audioPerm, Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                arrayOf(audioPerm)
+                            }
+                            permLauncher.launch(perms)
+                        }
 
-            vm.scanning || !vm.scanned -> ScanningScreen(version)
+                        vm.scanning || !vm.scanned -> ScanningScreen(version)
 
-            !vm.onboarded -> ScanDoneScreen(
-                vm = vm,
-                version = version,
-                onEnter = { vm.markOnboarded() },
-                onTidy = {
-                    vm.markOnboarded()
-                    showTidy = true
-                },
-            )
+                        !vm.onboarded -> ScanDoneScreen(vm = vm, version = version, onEnter = { vm.markOnboarded() })
 
-            else -> Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f)) {
-                    when (tab) {
-                        0 -> HomeScreen(
-                            vm = vm,
-                            conn = conn,
-                            filter = filter,
-                            onFilter = { filter = it },
-                            sub = sub,
-                            onSub = { sub = it },
-                            selecting = selecting,
-                            onSelecting = { selecting = it },
-                            onDelete = onDelete,
-                            onFolders = { showFolders = true },
-                        )
+                        else -> Column(Modifier.fillMaxSize()) {
+                            Box(Modifier.weight(1f)) {
+                                when (tab) {
+                                    0 -> HomeScreen(
+                                        vm = vm,
+                                        conn = conn,
+                                        sub = sub,
+                                        onSub = { sub = it },
+                                        selecting = selecting,
+                                        onSelecting = { selecting = it },
+                                        onDelete = onDelete,
+                                    )
 
-                        1 -> CategoriesScreen(
-                            vm = vm,
-                            onOpen = { id ->
-                                filter = id
-                                sub = 0
-                                tab = 0
-                            },
-                            onManage = { tab = 2 },
-                            onTidy = { showTidy = true },
-                        )
+                                    1 -> ListsTab(vm, conn)
 
-                        else -> ManageScreen(vm, { showHidden = true }, { showTags = true })
+                                    else -> SettingsScreen(vm, { showCovers = true }, { showHidden = true })
+                                }
+                            }
+                            if (!selecting) {
+                                if (current != null) MiniPlayer(conn, current) { showPlayer = true }
+                                BottomNav(tab) {
+                                    tab = it
+                                    selecting = false
+                                }
+                            }
+                        }
                     }
-                }
-                if (!selecting) {
-                    if (current != null) MiniPlayer(conn, current) { showPlayer = true }
-                    BottomNav(tab) {
-                        tab = it
-                        selecting = false
-                    }
+                    if (showHidden && ready) HiddenScreen(vm) { showHidden = false }
+                    if (showCovers && ready) CoversScreen(vm) { showCovers = false }
                 }
             }
-        }
-
-        if (showFolders && ready) {
-            FolderScreen(vm, conn) { showFolders = false }
-        }
-        if (showTags && ready) {
-            TagCheckScreen(vm) { showTags = false }
-        }
-        if (showHidden && ready) {
-            HiddenScreen(vm) { showHidden = false }
-        }
-        if (showTidy && ready) {
-            TidyScreen(vm) { showTidy = false }
         }
         if (showPlayer && ready) {
             PlayerScreen(vm, conn, version) { showPlayer = false }
         }
-        }
+    }
+}
+
+/** 清單：自動清單＋自己的清單 */
+@Composable
+private fun ListsTab(vm: LibraryViewModel, conn: PlayerConnection) {
+    val p = LocalPal.current
+    var detail by remember { mutableStateOf<Detail?>(null) }
+    BackHandler(enabled = detail != null) { detail = null }
+    val d = detail
+    if (d != null) {
+        DetailScreen(vm, conn, d) { detail = null }
+    } else {
+        Column(Modifier.fillMaxSize()) {
+            Text("清單", style = SerifBold, color = p.text, fontSize = 26.sp, modifier = Modifier.padding(start = 20.dp, top = 12.dp))
+            PlaylistsPane(vm) { detail = it }
         }
     }
 }

@@ -5,6 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,7 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-val BrowseTabs = listOf("歌曲", "專輯", "演出者", "資料夾", "類型", "清單", "最近播放")
+val BrowseTabs = listOf("歌曲", "專輯", "演出者", "資料夾", "最近播放")
 
 /** 頂端可左右滑的分頁 */
 @Composable
@@ -112,31 +119,73 @@ private fun CountText(text: String) {
     Text(text, color = p.muted, fontSize = 13.sp, style = NumStyle, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 6.dp))
 }
 
+private fun Modifier.pinchColumns(cols: Int, onCols: (Int) -> Unit): Modifier = pointerInput(cols) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        var acc = 1f
+        do {
+            val ev = awaitPointerEvent(PointerEventPass.Initial)
+            if (ev.changes.size >= 2) {
+                acc *= ev.calculateZoom()
+                if (acc > 1.25f && cols > 2) {
+                    onCols(cols - 1)
+                    return@awaitEachGesture
+                }
+                if (acc < 0.8f && cols < 4) {
+                    onCols(cols + 1)
+                    return@awaitEachGesture
+                }
+            }
+        } while (ev.changes.any { it.pressed })
+    }
+}
+
+/** 專輯：預設一排 3 張；右上角「大／中／小」或兩指張開、捏合可以改一排幾張 */
 @Composable
 fun AlbumGrid(vm: LibraryViewModel, onOpen: (Detail) -> Unit) {
     val p = LocalPal.current
     val w = LocalConfiguration.current.screenWidthDp
-    val size = ((w - 32 - 14) / 2).dp
+    val cols = vm.albumCols
+    val pad = when (cols) { 2 -> 16; 3 -> 14; else -> 12 }
+    val gap = when (cols) { 2 -> 14; 3 -> 10; else -> 8 }
+    val size = ((w - pad * 2 - gap * (cols - 1)) / cols).dp
+    val nameSize = if (cols == 2) 15.sp else 13.5.sp
+    val subSize = if (cols == 2) 13.sp else 12.sp
+    val radius = if (cols == 2) 16.dp else 12.dp
     val albumList = vm.albums
-    Column(Modifier.fillMaxSize()) {
-        CountText("${fmtCount(albumList.size)} 張專輯")
+    Column(Modifier.fillMaxSize().pinchColumns(cols) { vm.setAlbumCols(it) }) {
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${fmtCount(albumList.size)} 張專輯", color = p.muted, fontSize = 14.sp, style = NumStyle, modifier = Modifier.weight(1f))
+            Row(Modifier.clip(RoundedCornerShape(17.dp)).border(1.dp, p.border, RoundedCornerShape(17.dp))) {
+                listOf("大" to 2, "中" to 3, "小" to 4).forEach { (label, n) ->
+                    Box(
+                        Modifier
+                            .height(34.dp)
+                            .background(if (cols == n) p.accent else Color.Transparent)
+                            .clickable { vm.setAlbumCols(n) }
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(label, color = if (cols == n) p.onAccent else p.muted, fontSize = 14.sp, fontWeight = if (cols == n) FontWeight.Bold else FontWeight.Normal) }
+                }
+            }
+        }
         if (albumList.isEmpty()) {
             Text("歌曲檔裡沒有專輯資料", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(32.dp))
         }
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
+            columns = GridCells.Fixed(cols),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = pad.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(gap.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             items(albumList, key = { it.first }) { (name, songs) ->
                 Column(Modifier.clickable { onOpen(Detail("album", name, name)) }) {
-                    CoverArt(songs.first(), size, 16.dp)
-                    Text(name, color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))
+                    CoverArt(songs.first(), size, radius)
+                    Text(name, color = p.text, fontSize = nameSize, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
                     Text(
-                        (songs.firstOrNull { it.artist.isNotBlank() }?.artist ?: "未知歌手") + " · ${songs.size} 首",
-                        color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        songs.firstOrNull { it.artist.isNotBlank() }?.artist ?: "未知歌手",
+                        color = p.muted, fontSize = subSize, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -385,10 +434,20 @@ fun DetailScreen(
                 Column(Modifier.weight(1f).clickable(enabled = isList) { renaming = true }) {
                     Text(curName, style = SerifBold, color = p.text, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        "${fmtCount(songs.size)} 首" + if (isList) " · 點名稱可改名" else "",
+                        "${fmtCount(songs.size)} 首" + if (isList) " · 長按歌曲上下拖動可排序" else "",
                         color = p.muted, fontSize = 12.sp, style = NumStyle,
                     )
                 }
+            }
+            if (isList && songs.isNotEmpty()) {
+                Box(
+                    Modifier.height(36.dp).clip(RoundedCornerShape(18.dp)).border(1.dp, if (selecting) p.accent else p.border, RoundedCornerShape(18.dp))
+                        .clickable {
+                            selecting = !selecting
+                            selected = emptySet()
+                        }.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text(if (selecting) "完成" else "選取", color = if (selecting) p.accent else p.text, fontSize = 13.sp) }
             }
             if (isList) {
                 IconTap(IcTrash, "刪除清單", p.red, { delList = true }, 20.dp)
@@ -419,28 +478,47 @@ fun DetailScreen(
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (songs.isEmpty()) {
                 Text(
-                    if (isList) "清單是空的，到 歌曲 長按選歌再加入" else "沒有歌",
+                    if (isList) "清單是空的，到 音樂 把歌拖進來" else "沒有歌",
                     color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center,
                     modifier = Modifier.align(Alignment.Center).padding(32.dp),
                 )
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
+                val lstate = rememberLazyListState()
+                var dragIdx by remember { mutableStateOf(-1) }
+                val dragMod = if (isList && !selecting) {
+                    Modifier.pointerInput(d.key) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = { off ->
+                                dragIdx = lstate.layoutInfo.visibleItemsInfo
+                                    .firstOrNull { off.y >= it.offset && off.y <= it.offset + it.size }?.index ?: -1
+                            },
+                            onDrag = { change, _ ->
+                                change.consume()
+                                val y = change.position.y
+                                val target = lstate.layoutInfo.visibleItemsInfo
+                                    .firstOrNull { y >= it.offset && y <= it.offset + it.size }?.index
+                                if (dragIdx >= 0 && target != null && target != dragIdx) {
+                                    vm.moveInList(d.key, dragIdx, target)
+                                    dragIdx = target
+                                }
+                            },
+                            onDragEnd = { dragIdx = -1 },
+                            onDragCancel = { dragIdx = -1 },
+                        )
+                    }
+                } else Modifier
+                LazyColumn(Modifier.fillMaxSize().then(dragMod), state = lstate) {
                     itemsIndexed(songs, key = { _, s -> s.id }) { index, s ->
                         SongRow(
                             song = s,
                             playing = conn.currentId == s.id,
                             selecting = selecting,
-                            selected = s.id in selected,
+                            selected = s.id in selected || index == dragIdx,
                             onClick = {
                                 if (selecting) selected = if (s.id in selected) selected - s.id else selected + s.id
                                 else conn.playList(songs, index)
                             },
-                            onLongClick = {
-                                if (isList) {
-                                    selecting = true
-                                    selected = selected + s.id
-                                }
-                            },
+                            onLongClick = { },
                             fav = vm.isFav(s.id),
                             onFav = { vm.toggleFav(s.id) },
                         )

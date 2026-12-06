@@ -101,11 +101,14 @@ fun CoverArt(song: Song?, size: Dp, radius: Dp) {
     val ctx = LocalContext.current
     val density = LocalDensity.current
     val px = with(density) { size.roundToPx() }.coerceAtLeast(64)
-    val bmp by produceState<ImageBitmap?>(null, song?.id, px) {
+    val fetched = if (song == null) null else CoverStore.map[coverKey(song)]
+    val bmp by produceState<ImageBitmap?>(null, song?.id, px, fetched) {
         value = if (song == null) {
             null
         } else {
-            withContext(Dispatchers.IO) { CoverCache.get(ctx, song, px)?.asImageBitmap() }
+            withContext(Dispatchers.IO) {
+                (fetched?.let { CoverFile.load(it, px) } ?: CoverCache.get(ctx, song, px))?.asImageBitmap()
+            }
         }
     }
     val idx = Math.floorMod(song?.id ?: 0L, Grads.size.toLong()).toInt()
@@ -406,11 +409,11 @@ fun BottomNav(tab: Int, onTab: (Int) -> Unit) {
         Modifier
             .fillMaxWidth()
             .background(p.navBg)
-            .height(60.dp),
+            .height(62.dp),
     ) {
-        NavItem("歌曲", IcNote, tab == 0, Modifier.weight(1f)) { onTab(0) }
-        NavItem("分類", IcGrid, tab == 1, Modifier.weight(1f)) { onTab(1) }
-        NavItem("管理", IcSliders, tab == 2, Modifier.weight(1f)) { onTab(2) }
+        NavItem("音樂", IcNote, tab == 0, Modifier.weight(1f)) { onTab(0) }
+        NavItem("清單", IcList, tab == 1, Modifier.weight(1f)) { onTab(1) }
+        NavItem("設定", IcSliders, tab == 2, Modifier.weight(1f)) { onTab(2) }
     }
 }
 
@@ -425,7 +428,7 @@ private fun NavItem(label: String, icon: ImageVector, active: Boolean, modifier:
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Ico(icon, c, 22.dp)
-        Text(label, color = c, fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.padding(top = 3.dp))
+        Ico(icon, c, 24.dp)
+        Text(label, color = c, fontSize = 13.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.padding(top = 3.dp))
     }
 }

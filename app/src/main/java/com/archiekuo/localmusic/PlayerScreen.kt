@@ -1,9 +1,11 @@
 package com.archiekuo.localmusic
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,37 +14,48 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.graphics.Color
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
+/** 全螢幕播放：整頁鋪滿，背景用封面的顏色；往下滑收起 */
 @Composable
 fun PlayerScreen(
     vm: LibraryViewModel,
@@ -51,127 +64,85 @@ fun PlayerScreen(
     onClose: () -> Unit,
 ) {
     val p = LocalPal.current
+    val ctx = LocalContext.current
     val song = vm.songs.firstOrNull { it.id == conn.currentId }
-    var adding by remember { mutableStateOf(false) }
     var drag by remember { mutableStateOf<Float?>(null) }
+    var sheet by remember { mutableStateOf(0) } // 0 無, 1 速度, 2 睡眠, 3 加入清單, 4 接下來
 
-    Column(
+    BackHandler(enabled = sheet != 0) { sheet = 0 }
+
+    val fetched = if (song == null) null else CoverStore.map[coverKey(song)]
+    val tint by produceState(Color(0xFF2F6F6A), song?.id, fetched) {
+        if (song != null) {
+            val c = withContext(Dispatchers.IO) {
+                val b = (fetched?.let { CoverFile.load(it, 64) } ?: CoverCache.get(ctx, song, 64))
+                if (b == null) null else {
+                    val px = android.graphics.Bitmap.createScaledBitmap(b, 1, 1, true).getPixel(0, 0)
+                    Color(px)
+                }
+            }
+            if (c != null) value = c
+        }
+    }
+    val top = lerp(tint, Color.Black, 0.45f)
+    val bg = Brush.verticalGradient(listOf(top, lerp(tint, Color(0xFF0A0F16), 0.8f), Color(0xFF0A0F16)))
+
+    Box(
         Modifier
             .fillMaxSize()
-            .background(p.bg)
-            .pointerInput(Unit) { detectTapGestures { } },
+            .background(bg)
+            .pointerInput(Unit) { detectTapGestures { } }
+            .pointerInput(Unit) {
+                var total = 0f
+                detectVerticalDragGestures(
+                    onDragStart = { total = 0f },
+                    onVerticalDrag = { _, dy -> total += dy },
+                    onDragEnd = { if (total > 180f) onClose() },
+                )
+            },
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconTap(IcChevDown, "收起", p.text, onClose, 26.dp)
-            Text(
-                "播放中",
-                color = p.muted,
-                fontSize = 13.sp,
-                letterSpacing = 1.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f),
-            )
-            Box(Modifier.size(44.dp))
-        }
-
-        if (song == null) {
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text("目前沒有在播放的歌", color = p.muted, fontSize = 14.sp)
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            CreditBar(version)
+            Box(Modifier.fillMaxWidth().padding(top = 2.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.35f)))
             }
-            return@Column
-        }
+            if (song == null) {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text("目前沒有在播放的歌", color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
+                }
+                return@Column
+            }
 
-        val screenW = LocalConfiguration.current.screenWidthDp
-        val art = minOf(290, screenW - 80).dp
-        val memberOf = vm.cats.filter { c -> vm.byCat[c.id]?.any { it.id == song.id } == true }
-        val plays = vm.playCount(song.id)
-        val dur = conn.durationMs.coerceAtLeast(1L)
-        val value = drag ?: (conn.positionMs.toFloat() / dur).coerceIn(0f, 1f)
+            val screenW = LocalConfiguration.current.screenWidthDp
+            val art = minOf(320, screenW - 64).dp
+            val dur = conn.durationMs.coerceAtLeast(1L)
+            val value = drag ?: (conn.positionMs.toFloat() / dur).coerceIn(0f, 1f)
+            val soft = Color.White.copy(alpha = 0.7f)
 
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
+            Text(
+                "播放中" + if (song.album.isNotBlank()) " · ${song.album}" else "",
+                color = soft, fontSize = 13.sp, letterSpacing = 1.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            Box(Modifier.fillMaxWidth().padding(top = 6.dp), contentAlignment = Alignment.Center) {
                 CoverArt(song, art, 28.dp)
             }
-
-            Column(Modifier.padding(start = 28.dp, end = 28.dp, top = 20.dp)) {
-                Text(
-                    song.title,
-                    style = SerifBold,
-                    color = p.text,
-                    fontSize = 24.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+            Row(Modifier.fillMaxWidth().padding(start = 26.dp, end = 14.dp, top = 22.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(song.title, style = SerifBold, color = Color.White, fontSize = 24.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(song.artistLabel, color = soft, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+                }
+                val fav = vm.isFav(song.id)
+                IconTap(
+                    if (fav) IcHeartFill else IcHeart,
+                    if (fav) "取消最愛" else "加入最愛",
+                    if (fav) Color(0xFFE5677D) else soft,
+                    { vm.toggleFav(song.id) },
+                    28.dp, 52.dp,
                 )
-                Text(song.artistLabel, color = p.muted, fontSize = 15.sp, modifier = Modifier.padding(top = 4.dp))
-                Row(
-                    Modifier.padding(top = 8.dp).fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Ico(IcStar, p.amber, 14.dp)
-                    Text("已播放 $plays 次", color = p.amber, fontSize = 13.sp, style = NumStyle, modifier = Modifier.weight(1f))
-                    val fav = vm.isFav(song.id)
-                    IconTap(
-                        if (fav) IcHeartFill else IcHeart,
-                        if (fav) "取消最愛" else "加入最愛",
-                        if (fav) Color(0xFFE5677D) else p.muted,
-                        { vm.toggleFav(song.id) },
-                        26.dp,
-                    )
-                }
             }
-
-            Row(
-                Modifier
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 28.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                memberOf.forEach { c ->
-                    Box(
-                        Modifier
-                            .height(32.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(p.surface)
-                            .border(1.dp, if (c.isSystem) p.amber.copy(alpha = 0.4f) else p.border, RoundedCornerShape(16.dp))
-                            .padding(horizontal = 14.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(c.name, color = if (c.isSystem) p.amber else p.sub, fontSize = 13.sp)
-                    }
-                }
-                Chip(if (adding) "完成" else "分類", adding, { adding = !adding }, icon = if (adding) null else IcPlus)
-            }
-            if (adding) {
-                Row(
-                    Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 28.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    vm.cats.filter { !it.isSystem }.forEach { c ->
-                        val inCat = memberOf.any { it.id == c.id }
-                        Chip(
-                            c.name,
-                            inCat,
-                            {
-                                if (inCat) vm.unassign(setOf(song.id), c.id) else vm.assign(setOf(song.id), c.id)
-                            },
-                        )
-                    }
-                }
-            }
-
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp)) {
                 Slider(
                     value = value,
                     onValueChange = { drag = it },
@@ -181,87 +152,152 @@ fun PlayerScreen(
                         drag = null
                     },
                     colors = SliderDefaults.colors(
-                        thumbColor = p.text,
+                        thumbColor = Color.White,
                         activeTrackColor = p.accent,
-                        inactiveTrackColor = p.border,
+                        inactiveTrackColor = Color.White.copy(alpha = 0.2f),
                     ),
                 )
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                    Text(fmtTime((value * dur).toLong()), color = p.muted, fontSize = 12.sp, style = NumStyle, modifier = Modifier.weight(1f))
-                    Text(fmtTime(conn.durationMs), color = p.muted, fontSize = 12.sp, style = NumStyle)
+                    Text(fmtTime((value * dur).toLong()), color = soft, fontSize = 13.sp, style = NumStyle, modifier = Modifier.weight(1f))
+                    Text(fmtTime(conn.durationMs), color = soft, fontSize = 13.sp, style = NumStyle)
                 }
             }
-
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconTap(IcShuffle, "隨機播放", if (conn.shuffle) p.accent else p.muted, { conn.toggleShuffle() })
-                IconTap(IcPrev, "上一首", p.text, { conn.prev() }, 28.dp, 52.dp)
+                IconTap(IcShuffle, "隨機播放", if (conn.shuffle) p.accent else soft, { conn.toggleShuffle() }, 24.dp, 48.dp)
+                IconTap(IcPrev, "上一首", Color.White, { conn.prev() }, 32.dp, 56.dp)
                 Box(
-                    Modifier
-                        .size(72.dp)
-                        .clip(CircleShape)
-                        .background(p.accent)
-                        .clickable { conn.toggle() },
+                    Modifier.size(72.dp).clip(CircleShape).background(p.accent).clickable { conn.toggle() },
                     contentAlignment = Alignment.Center,
-                ) {
-                    Ico(if (conn.isPlaying) IcPause else IcPlay, p.onAccent, 32.dp)
-                }
-                IconTap(IcNext, "下一首", p.text, { conn.next() }, 28.dp, 52.dp)
+                ) { Ico(if (conn.isPlaying) IcPause else IcPlay, p.onAccent, 34.dp) }
+                IconTap(IcNext, "下一首", Color.White, { conn.next() }, 32.dp, 56.dp)
                 IconTap(
                     IcRepeat,
                     "重複播放",
-                    if (conn.repeatMode != Player.REPEAT_MODE_OFF) p.accent else p.muted,
+                    if (conn.repeatMode != Player.REPEAT_MODE_OFF) p.accent else soft,
                     { conn.cycleRepeat() },
+                    24.dp, 48.dp,
                 )
             }
             if (conn.repeatMode == Player.REPEAT_MODE_ONE) {
-                Text(
-                    "單曲重複",
-                    color = p.accent,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Text("單曲重複", color = p.accent, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
-
-            SpeedCard(vm, conn, song)
-
-            if (conn.nextLabel.isNotBlank()) {
-                Row(
-                    Modifier
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                        .fillMaxWidth()
-                        .height(60.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(p.surface)
-                        .border(1.dp, p.border, RoundedCornerShape(16.dp))
-                        .padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("接下來", color = p.muted, fontSize = 12.sp)
-                        Text(
-                            conn.nextLabel,
-                            color = p.text,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 1.dp),
-                        )
-                    }
-                    Ico(IcChevRight, p.muted, 20.dp)
-                }
+            Box(Modifier.weight(1f))
+            val sleepLeft = if (conn.sleepEndMs > 0) ((conn.sleepEndMs - System.currentTimeMillis()) / 60000L + 1).toInt() else 0
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 18.dp)) {
+                BottomAction(IcSpeed, "速度 " + String.format(java.util.Locale.US, "%.2f", conn.speed) + "×", conn.speed != 1f, Modifier.weight(1f)) { sheet = 1 }
+                BottomAction(
+                    IcMoon,
+                    if (sleepLeft > 0) "睡眠 $sleepLeft 分" else if (conn.sleepAfterTrack) "播完這首" else "睡眠計時",
+                    sleepLeft > 0 || conn.sleepAfterTrack,
+                    Modifier.weight(1f),
+                ) { sheet = 2 }
+                BottomAction(IcList, "加入清單", false, Modifier.weight(1f)) { sheet = 3 }
+                BottomAction(IcQueue, "接下來", false, Modifier.weight(1f)) { sheet = 4 }
             }
         }
 
+        if (sheet != 0 && song != null) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.5f))
+                    .pointerInput(Unit) { detectTapGestures { sheet = 0 } },
+            )
+            Column(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .background(Color(0xFF18212B))
+                    .pointerInput(Unit) { detectTapGestures { } }
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+            ) {
+                Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.width(40.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(p.border))
+                }
+                when (sheet) {
+                    1 -> SpeedCard(vm, conn, song)
+                    2 -> SleepSheet(conn) { sheet = 0 }
+                    3 -> ListAddPanel(vm, listOf(song)) { sheet = 0 }
+                    else -> QueueSheet(conn) { sheet = 0 }
+                }
+            }
+        }
     }
 }
 
+@Composable
+private fun BottomAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPal.current
+    val c = if (on) p.accent else Color.White
+    Column(
+        modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(Modifier.size(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+            Ico(icon, c, 24.dp)
+        }
+        Text(label, color = c, fontSize = 13.sp, maxLines = 1)
+    }
+}
+
+@Composable
+private fun SleepSheet(conn: PlayerConnection, onDone: () -> Unit) {
+    val p = LocalPal.current
+    Text("睡眠計時", color = p.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 10.dp))
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(15, 30, 45, 60).forEach { m ->
+            Chip("$m 分鐘", false, { conn.setSleepMinutes(m); onDone() })
+        }
+        Chip("播完這首", conn.sleepAfterTrack, { conn.setSleepAfterTrack(); onDone() })
+    }
+    if (conn.sleepEndMs > 0 || conn.sleepAfterTrack) {
+        Box(Modifier.padding(top = 12.dp)) {
+            PillButton("取消計時", enabled = true, primary = false, modifier = Modifier.fillMaxWidth()) {
+                conn.clearSleep()
+                onDone()
+            }
+        }
+    }
+    Box(Modifier.height(8.dp))
+}
+
+@Composable
+private fun QueueSheet(conn: PlayerConnection, onDone: () -> Unit) {
+    val p = LocalPal.current
+    val q = conn.upcoming()
+    Text("接下來", color = p.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
+    if (q.isEmpty()) {
+        Text("後面沒有歌了", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(vertical = 12.dp))
+    } else {
+        LazyColumn(Modifier.height(320.dp)) {
+            items(q, key = { it.first }) { (idx, label) ->
+                Text(
+                    label,
+                    color = p.text,
+                    fontSize = 15.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable {
+                            conn.playIndex(idx)
+                            onDone()
+                        }
+                        .padding(horizontal = 6.dp)
+                        .wrapContentHeight(Alignment.CenterVertically),
+                )
+            }
+        }
+    }
+}
 
 /** 播放速度：只有微調（每次 0.01），沒有 0.75、1.5 那種預設按鈕 */
 @Composable

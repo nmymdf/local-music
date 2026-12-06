@@ -46,6 +46,27 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     /** 每首歌記住的播放速度（×100，例如 95 = 0.95 倍） */
     var speeds by mutableStateOf<Map<Long, Int>>(emptyMap())
         private set
+    var covers by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+    var coverMiss by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var autoCover by mutableStateOf(true)
+        private set
+    var wifiOnly by mutableStateOf(true)
+        private set
+    var albumCols by mutableStateOf(3)
+        private set
+    var bigFont by mutableStateOf(false)
+        private set
+    var coverBusy by mutableStateOf(false)
+        private set
+    var coverDone by mutableStateOf(0)
+        private set
+    var coverTotal by mutableStateOf(0)
+        private set
+    var coverMessage by mutableStateOf("")
+        private set
+    private var coverJob: Job? = null
     var cats by mutableStateOf<List<Category>>(Store.defaultCats())
         private set
     var added by mutableStateOf<Map<Long, Set<String>>>(emptyMap())
@@ -86,6 +107,14 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         lists = d.lists
         recent = d.recent
         speeds = d.speeds
+        covers = d.covers
+        coverMiss = d.coverMiss
+        autoCover = d.autoCover
+        wifiOnly = d.wifiOnly
+        albumCols = d.albumCols
+        bigFont = d.bigFont
+        CoverStore.dir = File(app.filesDir, "covers").also { it.mkdirs() }
+        CoverStore.map = d.covers
         onboarded = d.onboarded
     }
 
@@ -114,11 +143,7 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
             val add = added[s.id]
             for (c in cats) {
                 val folderHit = fr[c.id]?.any { inFolder(s.folder, it) } == true
-                val auto = folderHit || (if (c.rule == RuleType.SMART) {
-                    SmartMatcher.matches(c.param, s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE, s.id in favs)
-                } else {
-                    Classifier.match(c, kw[c.id] ?: emptyList(), s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE)
-                })
+                val auto = folderHit || Classifier.match(c, kw[c.id] ?: emptyList(), s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE)
                 val inCat = (auto && rem?.contains(c.id) != true) || add?.contains(c.id) == true
                 if (inCat) res[c.id]?.add(s)
             }
@@ -150,6 +175,11 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     // ---- 最愛、清單、最近播放、速度 ----
 
     fun isFav(id: Long): Boolean = id in favs
+
+    fun setFav(id: Long, on: Boolean) {
+        favs = if (on) favs + id else favs - id
+        persist()
+    }
 
     fun toggleFav(id: Long) {
         favs = if (id in favs) favs - id else favs + id
@@ -226,28 +256,24 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         val out = LinkedHashSet<String>()
         val month = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH) + 1
         val n = picked.size
-        for (c in cats) {
-            if (c.isSystem) continue
-            val have = byCat[c.id]?.map { it.id }?.toSet() ?: continue
-            if (picked.count { it.id in have } * 10 >= n * 6) out.add("${c.name} $month 月")
-        }
         picked.groupBy { it.artist }.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value.size }
             ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
         picked.groupBy { it.album }.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value.size }
             ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
         picked.groupBy { folderName(it.folder) }.entries.maxByOrNull { it.value.size }
             ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
+        val g = picked.groupBy { it.genre }.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value.size }
+        if (g != null && g.value.size * 10 >= n * 6) out.add("${g.key} $month 月")
         out.add("我的清單 $month 月")
         return out.filter { name -> lists.none { it.name == name } }.take(4)
     }
 
-    /** 從標籤檢查建分類：類型包含某個字就歸進去 */
-    fun addGenreCategory(genre: String): Boolean {
-        if (cats.any { it.name.equals(genre, ignoreCase = true) }) return false
-        val id = "c" + System.currentTimeMillis()
-        cats = cats + Category(id, genre, RuleType.SMART, smartEncode(true, listOf(Cond("類型", "包含", genre))))
+    fun moveInList(listId: String, from: Int, to: Int) {
+        lists = lists.map { l ->
+            if (l.id != listId || from !in l.ids.indices || to !in l.ids.indices) l
+            else l.copy(ids = l.ids.toMutableList().also { it.add(to, it.removeAt(from)) })
+        }
         persist()
-        return true
     }
 
     // ---- 資料夾歸類與隱藏 ----
@@ -309,12 +335,130 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
             scanned = true
             scanning = false
             refreshing = false
-            startAnalysis(ctx.applicationContext)
+            startCoverFetch(ctx.applicationContext)
+        }
+    }
+
+    // ---- 封面 ----
+
+    fun setAutoCover(ctx: Context, on: Boolean) {
+        autoCover = on
+        persist()
+        if (on) startCoverFetch(ctx.applicationContext) else {
+            coverJob?.cancel()
+            coverBusy = false
+        }
+    }
+
+    fun setWifiOnly(on: Boolean) {
+        wifiOnly = on
+        persist()
+    }
+
+    fun setAlbumCols(n: Int) {
+        albumCols = n.coerceIn(2, 4)
+        persist()
+    }
+
+    fun setBigFont(on: Boolean) {
+        bigFont = on
+        persist()
+    }
+
+    /** 找過、但沒找到的封面（一張專輯只列一首代表） */
+    fun missingCovers(): List<Song> {
+        val seen = HashSet<String>()
+        val out = ArrayList<Song>()
+        for (s in songs) {
+            val k = coverKey(s)
+            if (k in coverMiss && k !in covers && seen.add(k)) out.add(s)
+        }
+        return out
+    }
+
+    fun retryCover(ctx: Context, key: String) {
+        coverMiss = coverMiss - key
+        persist()
+        startCoverFetch(ctx.applicationContext, force = true)
+    }
+
+    fun retryAllCovers(ctx: Context) {
+        coverMiss = emptySet()
+        persist()
+        startCoverFetch(ctx.applicationContext, force = true)
+    }
+
+    fun setCover(ctx: Context, key: String, uri: android.net.Uri) {
+        viewModelScope.launch {
+            val name = CoverFile.nameFor(key)
+            val ok = withContext(Dispatchers.IO) { saveCoverFromUri(ctx.applicationContext, name, uri) }
+            if (ok) {
+                covers = covers + (key to name)
+                coverMiss = coverMiss - key
+                CoverStore.map = covers
+                persist()
+            }
+        }
+    }
+
+    /** 手機裡沒有封面的歌，一張一張上網找（慢慢找，避免被對方擋）；找過的記起來，不再重找 */
+    fun startCoverFetch(ctx: Context, force: Boolean = false) {
+        if (!autoCover && !force) return
+        if (coverJob?.isActive == true) return
+        coverJob = viewModelScope.launch {
+            if (!hasNetwork(ctx)) {
+                coverMessage = "沒有網路"
+                return@launch
+            }
+            if (wifiOnly && !onUnmeteredNetwork(ctx)) {
+                coverMessage = "等連上 Wi-Fi 再找"
+                return@launch
+            }
+            coverMessage = ""
+            val todo = withContext(Dispatchers.IO) {
+                val seen = HashSet<String>()
+                val list = ArrayList<Song>()
+                for (s in songs) {
+                    val k = coverKey(s)
+                    if (k in covers || k in coverMiss || !seen.add(k)) continue
+                    if (CoverCache.get(ctx, s, 48) != null) continue
+                    list.add(s)
+                }
+                list
+            }
+            if (todo.isEmpty()) return@launch
+            coverBusy = true
+            coverTotal = todo.size
+            coverDone = 0
+            for (s in todo) {
+                val k = coverKey(s)
+                val result: ByteArray? = try {
+                    withContext(Dispatchers.IO) { CoverFetcher.find(s) }
+                } catch (e: java.io.IOException) {
+                    coverMessage = "網路不穩，先停在這裡"
+                    break
+                } catch (e: Throwable) {
+                    null
+                }
+                val name = CoverFile.nameFor(k)
+                val saved = result != null && withContext(Dispatchers.IO) { saveCoverBytes(name, result) }
+                if (saved) {
+                    covers = covers + (k to name)
+                    CoverStore.map = covers
+                } else {
+                    coverMiss = coverMiss + k
+                }
+                coverDone++
+                persist()
+            }
+            coverBusy = false
         }
     }
 
     /** 有分類用到節拍時，在背景一首一首算；算過的不再算（0 代表算不出來，也不重試） */
     fun startAnalysis(ctx: Context) {
+        analyzing = 0
+        if (true) return
         if (cats.none { it.isTempo || it.rule == RuleType.AUDIO_QUIET }) {
             analyzing = 0
             return
@@ -441,7 +585,10 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun persist() {
-        val d = StoreData(cats, added, removed, plays, onboarded, bpm, loud, folderCats, hiddenFolders, hiddenSongs, favs, lists, recent, speeds)
+        val d = StoreData(
+            cats, added, removed, plays, onboarded, bpm, loud, folderCats, hiddenFolders, hiddenSongs, favs, lists, recent, speeds,
+            covers, coverMiss, autoCover, wifiOnly, albumCols, bigFont,
+        )
         viewModelScope.launch(Dispatchers.IO) { store.save(d) }
     }
 }
