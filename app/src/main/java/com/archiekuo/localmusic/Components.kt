@@ -303,6 +303,8 @@ fun SongRow(
     selected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    fav: Boolean? = null,
+    onFav: () -> Unit = {},
 ) {
     val p = LocalPal.current
     Row(
@@ -336,6 +338,11 @@ fun SongRow(
             )
         }
         if (playing && !selecting) Ico(IcBars, p.accent, 16.dp)
+        if (fav != null && !selecting) {
+            Box(Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onFav), contentAlignment = Alignment.Center) {
+                Ico(if (fav) IcHeartFill else IcHeart, if (fav) Color(0xFFE5677D) else p.muted.copy(alpha = 0.6f), 20.dp)
+            }
+        }
         Text(
             fmtTime(song.durationMs),
             color = p.muted,

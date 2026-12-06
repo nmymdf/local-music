@@ -26,6 +26,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -108,12 +112,20 @@ fun PlayerScreen(
                 )
                 Text(song.artistLabel, color = p.muted, fontSize = 15.sp, modifier = Modifier.padding(top = 4.dp))
                 Row(
-                    Modifier.padding(top = 8.dp),
+                    Modifier.padding(top = 8.dp).fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Ico(IcStar, p.amber, 14.dp)
-                    Text("已播放 $plays 次", color = p.amber, fontSize = 13.sp, style = NumStyle)
+                    Text("已播放 $plays 次", color = p.amber, fontSize = 13.sp, style = NumStyle, modifier = Modifier.weight(1f))
+                    val fav = vm.isFav(song.id)
+                    IconTap(
+                        if (fav) IcHeartFill else IcHeart,
+                        if (fav) "取消最愛" else "加入最愛",
+                        if (fav) Color(0xFFE5677D) else p.muted,
+                        { vm.toggleFav(song.id) },
+                        26.dp,
+                    )
                 }
             }
 
@@ -215,6 +227,8 @@ fun PlayerScreen(
                 )
             }
 
+            SpeedCard(vm, conn, song)
+
             if (conn.nextLabel.isNotBlank()) {
                 Row(
                     Modifier
@@ -245,5 +259,116 @@ fun PlayerScreen(
             }
         }
 
+    }
+}
+
+
+/** 播放速度：只有微調（每次 0.01），沒有 0.75、1.5 那種預設按鈕 */
+@Composable
+private fun SpeedCard(vm: LibraryViewModel, conn: PlayerConnection, song: Song) {
+    val p = LocalPal.current
+    val scope = rememberCoroutineScope()
+    val remembered = song.id in vm.speeds
+
+    fun change(x: Float) {
+        conn.setSpeed(x)
+        if (remembered) vm.setSpeed(song.id, Math.round(conn.speed * 100)) else conn.sessionSpeed = conn.speed
+    }
+
+    @Composable
+    fun StepButton(label: String, delta: Float) {
+        Box(
+            Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .border(1.dp, p.border, CircleShape)
+                .pointerInput(delta) {
+                    detectTapGestures(onPress = {
+                        change(conn.speed + delta)
+                        val job = scope.launch {
+                            delay(450)
+                            while (true) {
+                                change(conn.speed + delta)
+                                delay(90)
+                            }
+                        }
+                        tryAwaitRelease()
+                        job.cancel()
+                    })
+                },
+            contentAlignment = Alignment.Center,
+        ) { Text(label, color = p.text, fontSize = 24.sp) }
+    }
+
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(p.surface)
+            .border(1.dp, p.border, RoundedCornerShape(18.dp))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("播放速度", color = p.muted, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Box(
+                Modifier
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .border(1.dp, p.border, RoundedCornerShape(18.dp))
+                    .clickable { change(1f) }
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text("回到 1.00", color = p.accent, fontSize = 13.sp) }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(top = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            StepButton("−", -0.01f)
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.Bottom) {
+                Text(String.format(java.util.Locale.US, "%.2f", conn.speed), color = p.text, fontSize = 30.sp, fontWeight = FontWeight.Bold, style = NumStyle)
+                Text(" ×", color = p.muted, fontSize = 16.sp, modifier = Modifier.padding(bottom = 5.dp))
+            }
+            StepButton("＋", 0.01f)
+        }
+        Slider(
+            value = conn.speed,
+            onValueChange = { change(it) },
+            valueRange = 0.5f..2f,
+            colors = SliderDefaults.colors(
+                thumbColor = p.text,
+                activeTrackColor = p.accent,
+                inactiveTrackColor = p.border,
+            ),
+        )
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
+            Text("0.50", color = p.muted, fontSize = 11.sp, style = NumStyle, modifier = Modifier.weight(1f))
+            Text("1.00", color = p.muted, fontSize = 11.sp, style = NumStyle)
+            Text("2.00", color = p.muted, fontSize = 11.sp, style = NumStyle, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable {
+                    if (remembered) {
+                        vm.setSpeed(song.id, null)
+                        conn.sessionSpeed = conn.speed
+                    } else {
+                        vm.setSpeed(song.id, Math.round(conn.speed * 100))
+                    }
+                },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CheckBox(checked = remembered, onToggle = {
+                if (remembered) {
+                    vm.setSpeed(song.id, null)
+                    conn.sessionSpeed = conn.speed
+                } else {
+                    vm.setSpeed(song.id, Math.round(conn.speed * 100))
+                }
+            })
+            Text("這首歌記住速度", color = p.sub, fontSize = 14.sp)
+        }
     }
 }

@@ -229,9 +229,23 @@ fun FolderScreen(vm: LibraryViewModel, conn: PlayerConnection, onClose: () -> Un
 @Composable
 private fun ColumnScope.FolderOpen(vm: LibraryViewModel, conn: PlayerConnection, folder: String, onBack: () -> Unit) {
     val p = LocalPal.current
+    val ctx = LocalContext.current
     var adding by remember { mutableStateOf(false) }
-    val list = vm.songs.filter { it.folder == folder }
+    var selecting by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf(setOf<Long>()) }
+    var showPicks by remember { mutableStateOf(false) }
+    var listPanel by remember { mutableStateOf(false) }
+    val all = vm.songs.filter { it.folder == folder }
+    val picks = vm.picksOf(folder)
+    val pickSongs = if (picks == null) emptyList() else vm.listSongs(picks)
+    val list = if (showPicks) pickSongs else all
     val direct = (vm.folderCats[folder] ?: emptySet()).mapNotNull { id -> vm.cats.firstOrNull { it.id == id } }
+
+    BackHandler(enabled = selecting) {
+        selecting = false
+        selected = emptySet()
+        listPanel = false
+    }
 
     Row(
         Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 4.dp),
@@ -242,6 +256,7 @@ private fun ColumnScope.FolderOpen(vm: LibraryViewModel, conn: PlayerConnection,
             Text(folderName(folder), style = SerifBold, color = p.text, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(folder.ifBlank { "（沒有資料夾）" }, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+        if (selecting) Text("已選 ${selected.size} 首", color = p.accent, fontSize = 13.sp, style = NumStyle)
     }
     Row(
         Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
@@ -278,11 +293,39 @@ private fun ColumnScope.FolderOpen(vm: LibraryViewModel, conn: PlayerConnection,
             }
         }
     }
+    // 我挑的：只限這個資料夾的清單，挑過的歌會自動記在這裡
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp),
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .fillMaxWidth()
+            .height(54.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (showPicks) p.selected else p.surface)
+            .border(1.dp, if (showPicks) p.accent.copy(alpha = 0.5f) else p.border, RoundedCornerShape(14.dp))
+            .clickable {
+                showPicks = !showPicks
+                selecting = false
+                selected = emptySet()
+            }
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Ico(IcStar, p.amber, 18.dp)
+        Column(Modifier.weight(1f)) {
+            Text("我挑的", color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text("只限這個資料夾 · 挑過的歌自動記在這裡", color = p.muted, fontSize = 11.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text("${fmtCount(pickSongs.size)} 首", color = p.sub, fontSize = 13.sp, style = NumStyle)
+    }
+    Row(
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 6.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text("這個資料夾的歌", color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Text(
+            if (showPicks) "我挑的" else "這個資料夾的歌（長按選幾首來播）",
+            color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f),
+        )
         Text("${fmtCount(list.size)} 首", color = p.muted, fontSize = 13.sp, style = NumStyle)
     }
     LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
@@ -290,11 +333,50 @@ private fun ColumnScope.FolderOpen(vm: LibraryViewModel, conn: PlayerConnection,
             SongRow(
                 song = s,
                 playing = conn.currentId == s.id,
-                selecting = false,
-                selected = false,
-                onClick = { conn.playList(list, index) },
-                onLongClick = { },
+                selecting = selecting,
+                selected = s.id in selected,
+                onClick = {
+                    if (selecting) selected = if (s.id in selected) selected - s.id else selected + s.id
+                    else conn.playList(list, index)
+                },
+                onLongClick = {
+                    selecting = true
+                    selected = selected + s.id
+                },
+                fav = vm.isFav(s.id),
+                onFav = { vm.toggleFav(s.id) },
             )
+        }
+    }
+    if (selecting) {
+        val chosen = list.filter { it.id in selected }
+        Column(Modifier.fillMaxWidth().background(p.navBg)) {
+            if (listPanel) ListAddPanel(vm, chosen) {
+                listPanel = false
+                selecting = false
+                selected = emptySet()
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PillButton("播放所選", chosen.isNotEmpty(), true, Modifier.weight(1.2f)) {
+                    vm.addToPicks(folder, chosen.map { it.id })
+                    conn.playList(chosen, 0)
+                    Toast.makeText(ctx, "播放 ${chosen.size} 首，已記在「我挑的」", Toast.LENGTH_SHORT).show()
+                    selecting = false
+                    selected = emptySet()
+                }
+                if (!showPicks) {
+                    PillButton("加入「我挑的」", chosen.isNotEmpty(), false, Modifier.weight(1.4f)) {
+                        vm.addToPicks(folder, chosen.map { it.id })
+                        Toast.makeText(ctx, "已加入「我挑的」${chosen.size} 首", Toast.LENGTH_SHORT).show()
+                        selecting = false
+                        selected = emptySet()
+                    }
+                }
+                PillButton(if (listPanel) "收起" else "加入清單", chosen.isNotEmpty(), false, Modifier.weight(1f)) { listPanel = !listPanel }
+            }
         }
     }
 }

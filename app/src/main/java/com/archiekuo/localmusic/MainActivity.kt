@@ -108,6 +108,8 @@ fun App(
 
     var tab by rememberSaveable { mutableStateOf(0) }
     var filter by rememberSaveable { mutableStateOf("all") }
+    var sub by rememberSaveable { mutableStateOf(0) }
+    var showTags by remember { mutableStateOf(false) }
     var selecting by remember { mutableStateOf(false) }
     var showPlayer by remember { mutableStateOf(false) }
     var showTidy by remember { mutableStateOf(false) }
@@ -128,6 +130,14 @@ fun App(
             conn.refreshPosition()
             delay(500)
         }
+    }
+
+    // 換歌：記進「最近播放」，套用這首歌記住的速度（沒有就用最後手動調的速度）
+    LaunchedEffect(conn.currentId) {
+        val id = conn.currentId ?: return@LaunchedEffect
+        vm.recordRecent(id)
+        val x = vm.speeds[id]
+        conn.setSpeed(if (x != null) x / 100f else conn.sessionSpeed)
     }
 
     // 播滿一段時間才算聽過一次（常聽的記憶）
@@ -194,6 +204,8 @@ fun App(
                             conn = conn,
                             filter = filter,
                             onFilter = { filter = it },
+                            sub = sub,
+                            onSub = { sub = it },
                             selecting = selecting,
                             onSelecting = { selecting = it },
                             onDelete = onDelete,
@@ -204,13 +216,14 @@ fun App(
                             vm = vm,
                             onOpen = { id ->
                                 filter = id
+                                sub = 0
                                 tab = 0
                             },
                             onManage = { tab = 2 },
                             onTidy = { showTidy = true },
                         )
 
-                        else -> ManageScreen(vm) { showHidden = true }
+                        else -> ManageScreen(vm, { showHidden = true }, { showTags = true })
                     }
                 }
                 if (!selecting) {
@@ -225,6 +238,9 @@ fun App(
 
         if (showFolders && ready) {
             FolderScreen(vm, conn) { showFolders = false }
+        }
+        if (showTags && ready) {
+            TagCheckScreen(vm) { showTags = false }
         }
         if (showHidden && ready) {
             HiddenScreen(vm) { showHidden = false }

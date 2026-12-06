@@ -51,7 +51,7 @@ private val NameW = 88.dp
 private val CountW = 52.dp
 
 @Composable
-fun ManageScreen(vm: LibraryViewModel, onHidden: () -> Unit) {
+fun ManageScreen(vm: LibraryViewModel, onHidden: () -> Unit, onTagCheck: () -> Unit) {
     val p = LocalPal.current
     var editing by remember { mutableStateOf<Pair<String, Int>?>(null) }
     var checked by remember { mutableStateOf(setOf<String>()) }
@@ -183,6 +183,23 @@ fun ManageScreen(vm: LibraryViewModel, onHidden: () -> Unit) {
                     }
                 }
             }
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp)
+                .height(48.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(p.surface)
+                .border(1.dp, p.border, RoundedCornerShape(14.dp))
+                .clickable(onClick = onTagCheck)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("標籤檢查", color = p.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+            Text("看歌帶了多少資料", color = p.muted, fontSize = 13.sp)
+            Ico(IcChevRight, p.muted, 18.dp)
         }
         val hiddenN = vm.allSongs.count { it.id in vm.hiddenSongs || vm.hiddenFolders.any { f -> inFolder(it.folder, f) } }
         Row(
@@ -322,7 +339,7 @@ private fun CategoryRow(
                                 text = { Text(t.label) },
                                 onClick = {
                                     vm.setRule(c.id, t, if (t == RuleType.KEYWORDS) c.param else "")
-                                    if (t == RuleType.TEMPO_FAST || t == RuleType.TEMPO_SLOW || t == RuleType.AUDIO_QUIET) onEdit(c.id to 1)
+                                    if (t == RuleType.TEMPO_FAST || t == RuleType.TEMPO_SLOW || t == RuleType.AUDIO_QUIET || t == RuleType.SMART) onEdit(c.id to 1)
                                     menu = false
                                 },
                             )
@@ -363,6 +380,10 @@ private fun CategoryRow(
         val ne = nameErr
         if (ne != null) {
             Text(ne, color = p.red, fontSize = 12.sp, modifier = Modifier.padding(start = 60.dp, bottom = 8.dp))
+        }
+
+        if (editRule && c.rule == RuleType.SMART) {
+            SmartEditor(vm, c)
         }
 
         if (editRule && (c.rule == RuleType.KEYWORDS || c.rule == RuleType.FREQUENT || c.isTempo || c.rule == RuleType.AUDIO_QUIET)) {

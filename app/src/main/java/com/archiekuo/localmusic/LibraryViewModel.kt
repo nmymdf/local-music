@@ -37,6 +37,15 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
             rawSongs.filter { s -> s.id !in hiddenSongs && hiddenFolders.none { inFolder(s.folder, it) } }
         }
     }
+    var favs by mutableStateOf<Set<Long>>(emptySet())
+        private set
+    var lists by mutableStateOf<List<UserList>>(emptyList())
+        private set
+    var recent by mutableStateOf<List<Long>>(emptyList())
+        private set
+    /** 每首歌記住的播放速度（×100，例如 95 = 0.95 倍） */
+    var speeds by mutableStateOf<Map<Long, Int>>(emptyMap())
+        private set
     var cats by mutableStateOf<List<Category>>(Store.defaultCats())
         private set
     var added by mutableStateOf<Map<Long, Set<String>>>(emptyMap())
@@ -73,6 +82,10 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         folderCats = d.folderCats
         hiddenFolders = d.hiddenFolders
         hiddenSongs = d.hiddenSongs
+        favs = d.favs
+        lists = d.lists
+        recent = d.recent
+        speeds = d.speeds
         onboarded = d.onboarded
     }
 
@@ -101,7 +114,11 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
             val add = added[s.id]
             for (c in cats) {
                 val folderHit = fr[c.id]?.any { inFolder(s.folder, it) } == true
-                val auto = folderHit || Classifier.match(c, kw[c.id] ?: emptyList(), s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE)
+                val auto = folderHit || (if (c.rule == RuleType.SMART) {
+                    SmartMatcher.matches(c.param, s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE, s.id in favs)
+                } else {
+                    Classifier.match(c, kw[c.id] ?: emptyList(), s, p, bpm[s.id] ?: 0, loud[s.id] ?: LOUD_NONE)
+                })
                 val inCat = (auto && rem?.contains(c.id) != true) || add?.contains(c.id) == true
                 if (inCat) res[c.id]?.add(s)
             }
@@ -113,6 +130,124 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         return res
+    }
+
+    // ---- 瀏覽：專輯、演出者、類型 ----
+
+    val albums: List<Pair<String, List<Song>>> by derivedStateOf {
+        songs.filter { it.album.isNotBlank() }.groupBy { it.album }.entries
+            .sortedBy { it.key.lowercase() }.map { it.key to it.value.sortedBy { s -> s.title.lowercase() } }
+    }
+    val artists: List<Pair<String, List<Song>>> by derivedStateOf {
+        songs.groupBy { it.artistLabel }.entries
+            .sortedBy { it.key.lowercase() }.map { it.key to it.value }
+    }
+    val genres: List<Pair<String, List<Song>>> by derivedStateOf {
+        songs.groupBy { it.genre.ifBlank { "未標類型" } }.entries
+            .sortedByDescending { it.value.size }.map { it.key to it.value }
+    }
+
+    // ---- 最愛、清單、最近播放、速度 ----
+
+    fun isFav(id: Long): Boolean = id in favs
+
+    fun toggleFav(id: Long) {
+        favs = if (id in favs) favs - id else favs + id
+        persist()
+    }
+
+    private fun byId(ids: List<Long>): List<Song> {
+        val m = HashMap<Long, Song>()
+        for (s in songs) m[s.id] = s
+        return ids.mapNotNull { m[it] }
+    }
+
+    fun favSongs(): List<Song> = songs.filter { it.id in favs }
+    fun recentSongs(): List<Song> = byId(recent)
+    fun topSongs(): List<Song> = songs.filter { (plays[it.id] ?: 0) > 0 }.sortedByDescending { plays[it.id] ?: 0 }.take(50)
+    fun newestSongs(): List<Song> = songs.sortedByDescending { it.dateAdded }.take(50)
+    fun listSongs(l: UserList): List<Song> = byId(l.ids)
+
+    /** 資料夾裡自己挑的清單（只限那個資料夾） */
+    fun picksOf(folder: String): UserList? = lists.firstOrNull { it.folder == folder }
+
+    fun createList(name: String, ids: List<Long>): String {
+        val id = "l" + System.currentTimeMillis()
+        lists = lists + UserList(id, name.trim().ifEmpty { "我的清單" }, ids.distinct())
+        persist()
+        return id
+    }
+
+    fun addToList(listId: String, ids: List<Long>) {
+        lists = lists.map { if (it.id == listId) it.copy(ids = (it.ids + ids).distinct()) else it }
+        persist()
+    }
+
+    /** 加進這個資料夾的「我挑的」（沒有就自動建立） */
+    fun addToPicks(folder: String, ids: List<Long>) {
+        val ex = picksOf(folder)
+        lists = if (ex == null) {
+            lists + UserList("pick:$folder", "我挑的", ids.distinct(), folder)
+        } else {
+            lists.map { if (it.id == ex.id) it.copy(ids = (it.ids + ids).distinct()) else it }
+        }
+        persist()
+    }
+
+    fun removeFromList(listId: String, ids: Set<Long>) {
+        lists = lists.map { if (it.id == listId) it.copy(ids = it.ids.filter { x -> x !in ids }) else it }
+        persist()
+    }
+
+    fun renameList(listId: String, name: String) {
+        if (name.isBlank()) return
+        lists = lists.map { if (it.id == listId) it.copy(name = name.trim()) else it }
+        persist()
+    }
+
+    fun deleteLists(ids: Set<String>) {
+        lists = lists.filter { it.id !in ids }
+        persist()
+    }
+
+    fun recordRecent(id: Long) {
+        recent = (listOf(id) + recent.filter { it != id }).take(100)
+        persist()
+    }
+
+    fun setSpeed(id: Long, x100: Int?) {
+        speeds = if (x100 == null) speeds - id else speeds + (id to x100)
+        persist()
+    }
+
+    /** 依這批歌的共同點，給清單幾個建議名稱 */
+    fun suggestNames(picked: List<Song>): List<String> {
+        if (picked.isEmpty()) return listOf("我的清單")
+        val out = LinkedHashSet<String>()
+        val month = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH) + 1
+        val n = picked.size
+        for (c in cats) {
+            if (c.isSystem) continue
+            val have = byCat[c.id]?.map { it.id }?.toSet() ?: continue
+            if (picked.count { it.id in have } * 10 >= n * 6) out.add("${c.name} $month 月")
+        }
+        picked.groupBy { it.artist }.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value.size }
+            ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
+        picked.groupBy { it.album }.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value.size }
+            ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
+        picked.groupBy { folderName(it.folder) }.entries.maxByOrNull { it.value.size }
+            ?.let { if (it.value.size * 10 >= n * 6) out.add(it.key) }
+        out.add("我的清單 $month 月")
+        return out.filter { name -> lists.none { it.name == name } }.take(4)
+    }
+
+    /** 從標籤檢查建分類：類型包含某個字就歸進去 */
+    fun addGenreCategory(genre: String): Boolean {
+        if (cats.any { it.name.equals(genre, ignoreCase = true) }) return false
+        val id = "c" + System.currentTimeMillis()
+        cats = cats + Category(id, genre, RuleType.SMART, smartEncode(true, listOf(Cond("類型", "包含", genre))))
+        persist()
+        return true
     }
 
     // ---- 資料夾歸類與隱藏 ----
@@ -298,11 +433,15 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         plays = plays - ids
         bpm = bpm - ids
         loud = loud - ids
+        favs = favs - ids
+        recent = recent.filter { it !in ids }
+        speeds = speeds - ids
+        lists = lists.map { it.copy(ids = it.ids.filter { x -> x !in ids }) }
         persist()
     }
 
     private fun persist() {
-        val d = StoreData(cats, added, removed, plays, onboarded, bpm, loud, folderCats, hiddenFolders, hiddenSongs)
+        val d = StoreData(cats, added, removed, plays, onboarded, bpm, loud, folderCats, hiddenFolders, hiddenSongs, favs, lists, recent, speeds)
         viewModelScope.launch(Dispatchers.IO) { store.save(d) }
     }
 }

@@ -18,6 +18,8 @@ data class Song(
     val durationMs: Long,
     val folder: String,
     val genre: String,
+    val year: Int = 0,
+    val dateAdded: Long = 0,
 ) {
     val uri: Uri
         get() = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
@@ -38,7 +40,16 @@ enum class RuleType(val label: String) {
     TEMPO_FAST("節拍：快歌"),
     TEMPO_SLOW("節拍：慢歌"),
     AUDIO_QUIET("音訊：安靜"),
+    SMART("多條件規則"),
 }
+
+/** 自己建的清單；folder 不是 null 代表「只限那個資料夾」的「我挑的」 */
+data class UserList(
+    val id: String,
+    val name: String,
+    val ids: List<Long>,
+    val folder: String? = null,
+)
 
 data class Category(
     val id: String,
@@ -72,6 +83,7 @@ data class Category(
         RuleType.TEMPO_FAST -> "節拍 ≥ $bpmLimit"
         RuleType.TEMPO_SLOW -> "節拍 ≤ $bpmLimit"
         RuleType.FREQUENT -> "播放 ≥ $minPlays 次"
+        RuleType.SMART -> smartText(param)
         RuleType.KEYWORDS -> if (keywords.isEmpty()) "資料夾／關鍵字" else "關鍵字：" + keywords.joinToString("、")
         else -> rule.label
     }
@@ -88,6 +100,10 @@ data class StoreData(
     val folderCats: Map<String, Set<String>> = emptyMap(),
     val hiddenFolders: Set<String> = emptySet(),
     val hiddenSongs: Set<Long> = emptySet(),
+    val favs: Set<Long> = emptySet(),
+    val lists: List<UserList> = emptyList(),
+    val recent: List<Long> = emptyList(),
+    val speeds: Map<Long, Int> = emptyMap(),
 )
 
 /** 資料夾規則：歌在這個資料夾，或它的子資料夾 */
@@ -161,6 +177,10 @@ class Store(private val file: File) {
                 folderCats = readFolderCats(o.optJSONObject("folderCats")),
                 hiddenFolders = readStrSet(o.optJSONArray("hiddenFolders")),
                 hiddenSongs = readStrSet(o.optJSONArray("hiddenSongs")).mapNotNull { it.toLongOrNull() }.toSet(),
+                favs = readStrSet(o.optJSONArray("favs")).mapNotNull { it.toLongOrNull() }.toSet(),
+                lists = readLists(o.optJSONArray("lists")),
+                recent = readLongList(o.optJSONArray("recent")),
+                speeds = readPlays(o.optJSONObject("speeds")),
             )
         } catch (e: Exception) {
             fallback
@@ -170,7 +190,7 @@ class Store(private val file: File) {
     fun save(d: StoreData) {
         try {
             val o = JSONObject()
-            o.put("v", 4)
+            o.put("v", 5)
             o.put("onboarded", d.onboarded)
             val ca = JSONArray()
             for (c in d.cats) {
@@ -207,6 +227,25 @@ class Store(private val file: File) {
             val hs = JSONArray()
             for (x in d.hiddenSongs) hs.put(x.toString())
             o.put("hiddenSongs", hs)
+            val fv = JSONArray()
+            for (x in d.favs) fv.put(x.toString())
+            o.put("favs", fv)
+            val la = JSONArray()
+            for (l in d.lists) {
+                val lo2 = JSONObject().put("id", l.id).put("name", l.name)
+                val ia = JSONArray()
+                for (x in l.ids) ia.put(x.toString())
+                lo2.put("ids", ia)
+                if (l.folder != null) lo2.put("folder", l.folder)
+                la.put(lo2)
+            }
+            o.put("lists", la)
+            val ra = JSONArray()
+            for (x in d.recent) ra.put(x.toString())
+            o.put("recent", ra)
+            val so = JSONObject()
+            for ((k, v) in d.speeds) so.put(k.toString(), v)
+            o.put("speeds", so)
             val tmp = File(file.parentFile, file.name + ".tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) {
@@ -222,6 +261,30 @@ class Store(private val file: File) {
         val out = HashSet<String>()
         if (a == null) return out
         for (i in 0 until a.length()) out.add(a.getString(i))
+        return out
+    }
+
+    private fun readLongList(a: JSONArray?): List<Long> {
+        val out = ArrayList<Long>()
+        if (a == null) return out
+        for (i in 0 until a.length()) a.getString(i).toLongOrNull()?.let { out.add(it) }
+        return out
+    }
+
+    private fun readLists(a: JSONArray?): List<UserList> {
+        val out = ArrayList<UserList>()
+        if (a == null) return out
+        for (i in 0 until a.length()) {
+            val o = a.optJSONObject(i) ?: continue
+            out.add(
+                UserList(
+                    id = o.getString("id"),
+                    name = o.getString("name"),
+                    ids = readLongList(o.optJSONArray("ids")),
+                    folder = if (o.has("folder")) o.getString("folder") else null,
+                )
+            )
+        }
         return out
     }
 
@@ -309,6 +372,7 @@ object Classifier {
         RuleType.TEMPO_FAST -> bpm > 0 && bpm >= c.bpmLimit
         RuleType.TEMPO_SLOW -> bpm > 0 && bpm <= c.bpmLimit
         RuleType.AUDIO_QUIET -> loud != LOUD_NONE && loud <= c.loudLimit * 10
+        RuleType.SMART -> false
     }
 }
 
@@ -325,6 +389,8 @@ object Scanner {
             MediaStore.Audio.Media.RELATIVE_PATH,
             MediaStore.Audio.Media.DISPLAY_NAME,
             MediaStore.Audio.Media.GENRE,
+            MediaStore.Audio.Media.YEAR,
+            MediaStore.Audio.Media.DATE_ADDED,
         )
         val sel = "${MediaStore.Audio.Media.DURATION} >= 20000 AND " +
             "${MediaStore.Audio.Media.IS_RINGTONE} = 0 AND " +
@@ -339,6 +405,8 @@ object Scanner {
             val iPath = c.getColumnIndexOrThrow(MediaStore.Audio.Media.RELATIVE_PATH)
             val iName = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DISPLAY_NAME)
             val iGenre = c.getColumnIndexOrThrow(MediaStore.Audio.Media.GENRE)
+            val iYear = c.getColumnIndexOrThrow(MediaStore.Audio.Media.YEAR)
+            val iAdded = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
             while (c.moveToNext()) {
                 val name = c.getString(iName) ?: ""
                 var title = c.getString(iTitle) ?: ""
@@ -356,6 +424,8 @@ object Scanner {
                         durationMs = c.getLong(iDur),
                         folder = c.getString(iPath) ?: "",
                         genre = c.getString(iGenre) ?: "",
+                        year = c.getInt(iYear),
+                        dateAdded = c.getLong(iAdded),
                     )
                 )
             }

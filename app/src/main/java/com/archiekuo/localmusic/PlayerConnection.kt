@@ -3,6 +3,7 @@ package com.archiekuo.localmusic
 import android.content.ComponentName
 import android.content.Context
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,10 @@ class PlayerConnection(private val context: Context) {
         private set
     var nextLabel by mutableStateOf("")
         private set
+    var speed by mutableFloatStateOf(1f)
+        private set
+    /** 沒有「記住速度」的歌，用這個（最後一次手動調的速度） */
+    var sessionSpeed: Float = 1f
 
     private var future: ListenableFuture<MediaController>? = null
 
@@ -51,6 +56,7 @@ class PlayerConnection(private val context: Context) {
         positionMs = p.currentPosition
         shuffle = p.shuffleModeEnabled
         repeatMode = p.repeatMode
+        speed = p.playbackParameters.speed
         val n = p.nextMediaItemIndex
         nextLabel = if (n != C.INDEX_UNSET && n < p.mediaItemCount) {
             val m = p.getMediaItemAt(n).mediaMetadata
@@ -137,6 +143,14 @@ class PlayerConnection(private val context: Context) {
             Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
             else -> Player.REPEAT_MODE_OFF
         }
+    }
+
+    /** 播放速度：只微調，0.50～2.00，每次 0.01；音高不變 */
+    fun setSpeed(x: Float) {
+        val c = controller ?: return
+        val v = (Math.round(x.coerceIn(0.5f, 2f) * 100) / 100f)
+        c.setPlaybackSpeed(v)
+        speed = v
     }
 
     fun stopAndClear() {
