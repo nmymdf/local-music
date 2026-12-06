@@ -137,7 +137,7 @@ fun App(
         val id = conn.currentId ?: return@LaunchedEffect
         vm.recordRecent(id)
         val x = vm.speeds[id]
-        conn.setSpeed(if (x != null) x / 100f else conn.sessionSpeed)
+        conn.applySpeed(if (x != null) x / 100f else conn.sessionSpeed)
     }
 
     // 播滿一段時間才算聽過一次（常聽的記憶）

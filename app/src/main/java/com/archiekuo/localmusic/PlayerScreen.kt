@@ -271,7 +271,7 @@ private fun SpeedCard(vm: LibraryViewModel, conn: PlayerConnection, song: Song) 
     val remembered = song.id in vm.speeds
 
     fun change(x: Float) {
-        conn.setSpeed(x)
+        conn.applySpeed(x)
         if (remembered) vm.setSpeed(song.id, Math.round(conn.speed * 100)) else conn.sessionSpeed = conn.speed
     }
 

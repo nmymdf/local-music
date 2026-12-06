@@ -146,7 +146,7 @@ class PlayerConnection(private val context: Context) {
     }
 
     /** 播放速度：只微調，0.50～2.00，每次 0.01；音高不變 */
-    fun setSpeed(x: Float) {
+    fun applySpeed(x: Float) {
         val c = controller ?: return
         val v = (Math.round(x.coerceIn(0.5f, 2f) * 100) / 100f)
         c.setPlaybackSpeed(v)
