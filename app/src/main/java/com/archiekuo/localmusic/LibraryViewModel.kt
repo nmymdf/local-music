@@ -350,17 +350,17 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setWifiOnly(on: Boolean) {
+    fun applyWifiOnly(on: Boolean) {
         wifiOnly = on
         persist()
     }
 
-    fun setAlbumCols(n: Int) {
+    fun applyAlbumCols(n: Int) {
         albumCols = n.coerceIn(2, 4)
         persist()
     }
 
-    fun setBigFont(on: Boolean) {
+    fun applyBigFont(on: Boolean) {
         bigFont = on
         persist()
     }

@@ -153,7 +153,7 @@ fun AlbumGrid(vm: LibraryViewModel, onOpen: (Detail) -> Unit) {
     val subSize = if (cols == 2) 13.sp else 12.sp
     val radius = if (cols == 2) 16.dp else 12.dp
     val albumList = vm.albums
-    Column(Modifier.fillMaxSize().pinchColumns(cols) { vm.setAlbumCols(it) }) {
+    Column(Modifier.fillMaxSize().pinchColumns(cols) { vm.applyAlbumCols(it) }) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("${fmtCount(albumList.size)} 張專輯", color = p.muted, fontSize = 14.sp, style = NumStyle, modifier = Modifier.weight(1f))
             Row(Modifier.clip(RoundedCornerShape(17.dp)).border(1.dp, p.border, RoundedCornerShape(17.dp))) {
@@ -162,7 +162,7 @@ fun AlbumGrid(vm: LibraryViewModel, onOpen: (Detail) -> Unit) {
                         Modifier
                             .height(34.dp)
                             .background(if (cols == n) p.accent else Color.Transparent)
-                            .clickable { vm.setAlbumCols(n) }
+                            .clickable { vm.applyAlbumCols(n) }
                             .padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
                     ) { Text(label, color = if (cols == n) p.onAccent else p.muted, fontSize = 14.sp, fontWeight = if (cols == n) FontWeight.Bold else FontWeight.Normal) }

@@ -287,7 +287,7 @@ fun CoversScreen(vm: LibraryViewModel, onClose: () -> Unit) {
                 "只會把歌名、專輯和歌手送去查封面，歌曲內容不會上傳。找到的圖存在手機裡，之後不用再查。",
                 color = p.muted, fontSize = 13.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 8.dp),
             )
-            Row(Modifier.padding(top = 12.dp).clickable { vm.setWifiOnly(!vm.wifiOnly) }, verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(top = 12.dp).clickable { vm.applyWifiOnly(!vm.wifiOnly) }, verticalAlignment = Alignment.CenterVertically) {
                 CheckCircle(vm.wifiOnly)
                 Text("只在 Wi-Fi 時找", color = p.text, fontSize = 15.sp, modifier = Modifier.padding(start = 10.dp))
             }

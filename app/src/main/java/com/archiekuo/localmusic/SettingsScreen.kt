@@ -73,7 +73,7 @@ fun SettingsScreen(vm: LibraryViewModel, onCovers: () -> Unit, onHidden: () -> U
                                 Modifier
                                     .height(38.dp)
                                     .background(if (vm.bigFont == big) p.accent else androidx.compose.ui.graphics.Color.Transparent)
-                                    .clickable { vm.setBigFont(big) }
+                                    .clickable { vm.applyBigFont(big) }
                                     .padding(horizontal = 14.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
