@@ -175,7 +175,7 @@ fun HomeScreen(
     if (f != null) {
         Column(Modifier.fillMaxSize()) {
             CreditBar(version)
-            Box(Modifier.weight(1f)) { FolderOpenScreen(vm, conn, f) { openFolder = null } }
+            Box(Modifier.weight(1f)) { FolderOpenScreen(vm, conn, f, onDelete) { openFolder = null } }
         }
         return
     }
@@ -403,7 +403,7 @@ fun HomeScreen(
                 when (sub) {
                     1 -> AlbumGrid(vm) { detail = it }
                     2 -> GroupList(vm, "artist") { detail = it }
-                    3 -> FolderList(vm) { openFolder = it }
+                    3 -> FolderList(vm, onDelete) { openFolder = it }
                     else -> RecentPane(vm, conn)
                 }
             }

@@ -44,29 +44,74 @@ import androidx.compose.ui.unit.sp
 fun folderName(folder: String): String =
     folder.trim('/').substringAfterLast('/').ifBlank { "（沒有資料夾）" }
 
-/** 音樂 → 資料夾：列出手機裡有歌的資料夾 */
+/** 音樂 → 資料夾：列出手機裡有歌的資料夾；可以「選取」整個資料夾來加入清單或刪除 */
 @Composable
-fun FolderList(vm: LibraryViewModel, onOpen: (String) -> Unit) {
+fun FolderList(vm: LibraryViewModel, onDelete: (List<Song>) -> Unit, onOpen: (String) -> Unit) {
     val p = LocalPal.current
     val folders = remember(vm.songs) {
         vm.songs.groupBy { it.folder }.entries.sortedBy { it.key.lowercase() }.map { it.key to it.value }
     }
+    var selecting by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf(setOf<String>()) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var listPanel by remember { mutableStateOf(false) }
+    val chosenSongs = folders.filter { it.first in selected }.flatMap { it.second }
+    fun exit() {
+        selecting = false
+        selected = emptySet()
+        confirmDelete = false
+        listPanel = false
+    }
+    BackHandler(enabled = selecting) { exit() }
     Column(Modifier.fillMaxSize()) {
-        Text(
-            "${fmtCount(folders.size)} 個資料夾 · 點進去可以挑幾首來播",
-            color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 6.dp),
-        )
-        LazyColumn(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                if (selecting) "已選 ${fmtCount(selected.size)} 個資料夾 · ${fmtCount(chosenSongs.size)} 首"
+                else "${fmtCount(folders.size)} 個資料夾 · 點進去可以挑幾首來播",
+                color = if (selecting) p.accent else p.muted, fontSize = 14.sp, style = NumStyle,
+                modifier = Modifier.weight(1f),
+            )
+            if (selecting) {
+                Box(
+                    Modifier.height(40.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, p.border, RoundedCornerShape(20.dp))
+                        .clickable {
+                            val all = folders.map { it.first }.toSet()
+                            selected = if (selected.containsAll(all)) emptySet() else all
+                        }.padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text("全選", color = p.text, fontSize = 14.sp) }
+                Box(Modifier.width(8.dp))
+                Box(
+                    Modifier.height(40.dp).clip(RoundedCornerShape(20.dp)).clickable { exit() }.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text("取消", color = p.muted, fontSize = 14.sp) }
+            } else if (folders.isNotEmpty()) {
+                Box(
+                    Modifier.height(40.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, p.border, RoundedCornerShape(20.dp))
+                        .clickable { selecting = true }.padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text("選取", color = p.text, fontSize = 14.sp) }
+            }
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
             items(folders, key = { it.first }) { (path, songs) ->
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .height(72.dp)
-                        .clickable { onOpen(path) }
+                        .background(if (path in selected) p.selected else Color.Transparent)
+                        .clickable {
+                            if (selecting) selected = if (path in selected) selected - path else selected + path
+                            else onOpen(path)
+                        }
                         .padding(horizontal = 20.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
+                    if (selecting) CheckCircle(path in selected)
                     Box(
                         Modifier.size(50.dp).clip(RoundedCornerShape(12.dp)).background(p.surface2),
                         contentAlignment = Alignment.Center,
@@ -80,12 +125,39 @@ fun FolderList(vm: LibraryViewModel, onOpen: (String) -> Unit) {
                 }
             }
         }
+        if (selecting) {
+            Column(Modifier.fillMaxWidth().background(p.navBg)) {
+                if (confirmDelete) {
+                    ConfirmBar(
+                        message = "刪除 ${fmtCount(selected.size)} 個資料夾裡的 ${fmtCount(chosenSongs.size)} 首歌？會從手機刪掉檔案，無法復原",
+                        okText = "確定刪除",
+                        onCancel = { confirmDelete = false },
+                        onOk = {
+                            val toDelete = chosenSongs
+                            exit()
+                            onDelete(toDelete)
+                        },
+                    )
+                }
+                if (listPanel) ListAddPanel(vm, chosenSongs) { exit() }
+                Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PillButton(if (listPanel) "收起" else "加入清單", selected.isNotEmpty(), true, Modifier.weight(1f)) {
+                        listPanel = !listPanel
+                        confirmDelete = false
+                    }
+                    PillButton("刪除", selected.isNotEmpty(), false, Modifier.weight(1f)) {
+                        confirmDelete = true
+                        listPanel = false
+                    }
+                }
+            }
+        }
     }
 }
 
 /** 資料夾裡面：長按選幾首來播，挑過的歌自動記進這個資料夾的「我挑的」 */
 @Composable
-fun FolderOpenScreen(vm: LibraryViewModel, conn: PlayerConnection, folder: String, onBack: () -> Unit) {
+fun FolderOpenScreen(vm: LibraryViewModel, conn: PlayerConnection, folder: String, onDelete: (List<Song>) -> Unit, onBack: () -> Unit) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     var selecting by remember { mutableStateOf(false) }
@@ -93,6 +165,7 @@ fun FolderOpenScreen(vm: LibraryViewModel, conn: PlayerConnection, folder: Strin
     var showPicks by remember { mutableStateOf(false) }
     var listPanel by remember { mutableStateOf(false) }
     var confirmHide by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     val all = vm.songs.filter { it.folder == folder }
     val picks = vm.picksOf(folder)
     val pickSongs = if (picks == null) emptyList() else vm.listSongs(picks)
@@ -118,7 +191,22 @@ fun FolderOpenScreen(vm: LibraryViewModel, conn: PlayerConnection, folder: Strin
             }
             if (selecting) {
                 Text("已選 ${selected.size} 首", color = p.accent, fontSize = 14.sp, style = NumStyle)
+                Box(Modifier.width(8.dp))
+                Box(
+                    Modifier.height(36.dp).clip(RoundedCornerShape(18.dp)).border(1.dp, p.border, RoundedCornerShape(18.dp))
+                        .clickable {
+                            val ids = list.map { it.id }.toSet()
+                            selected = if (selected.containsAll(ids)) emptySet() else ids
+                        }.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text("全選", color = p.text, fontSize = 13.sp) }
             } else {
+                Box(
+                    Modifier.height(36.dp).clip(RoundedCornerShape(18.dp)).border(1.dp, p.border, RoundedCornerShape(18.dp))
+                        .clickable { selecting = true; selected = list.map { it.id }.toSet() }.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text("全選", color = p.text, fontSize = 13.sp) }
+                Box(Modifier.width(8.dp))
                 Box(
                     Modifier.height(36.dp).clip(RoundedCornerShape(18.dp)).border(1.dp, p.border, RoundedCornerShape(18.dp))
                         .clickable { confirmHide = true }.padding(horizontal = 12.dp),
@@ -189,10 +277,35 @@ fun FolderOpenScreen(vm: LibraryViewModel, conn: PlayerConnection, folder: Strin
         if (selecting) {
             val chosen = list.filter { it.id in selected }
             Column(Modifier.fillMaxWidth().background(p.navBg)) {
+                if (confirmDelete) {
+                    ConfirmBar(
+                        message = "刪除 ${selected.size} 首？會從手機刪掉檔案，無法復原",
+                        okText = "確定刪除",
+                        onCancel = { confirmDelete = false },
+                        onOk = {
+                            confirmDelete = false
+                            selecting = false
+                            selected = emptySet()
+                            onDelete(chosen)
+                        },
+                    )
+                }
                 if (listPanel) ListAddPanel(vm, chosen) {
                     listPanel = false
                     selecting = false
                     selected = emptySet()
+                }
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PillButton("取消", true, false, Modifier.weight(1f)) {
+                        selecting = false
+                        selected = emptySet()
+                        listPanel = false
+                        confirmDelete = false
+                    }
+                    PillButton("刪除", chosen.isNotEmpty(), false, Modifier.weight(1f)) {
+                        confirmDelete = true
+                        listPanel = false
+                    }
                 }
                 Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PillButton("播放所選", chosen.isNotEmpty(), true, Modifier.weight(1.2f)) {

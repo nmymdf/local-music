@@ -359,7 +359,7 @@ class UiFlowTest {
         val credit = compose.onAllNodesWithText("作者：ArchieKUO", substring = true).onFirst().fetchSemanticsNode().boundsInRoot
         assertTrue("作者字要在『手機音樂』後面", credit.left >= title.right - 2f)
         assertTrue("作者字要和標題同一排", Math.abs(credit.center.y - title.center.y) < title.height)
-        assertTrue("版本是 3.1", compose.onAllNodesWithText("v3.1", substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue("版本是 3.2", compose.onAllNodesWithText("v3.2", substring = true).fetchSemanticsNodes().isNotEmpty())
         shot("credit")
     }
 
@@ -378,5 +378,49 @@ class UiFlowTest {
         shot("order-panel-after")
         compose.onNodeWithText("恢復原位").performClick()
         compose.waitUntil(5_000) { LayoutOrder.tabs?.isEmpty() == true }
+    }
+
+    @Test
+    fun m_folderListSelectAndDeleteConfirm() {
+        enterApp()
+        clickText("資料夾")
+        waitText("選取")
+        compose.onAllNodesWithText("選取").onFirst().performClick()
+        waitText("全選")
+        compose.onAllNodesWithText("全選").onFirst().performClick()
+        waitContains("已選")
+        shot("folders-selected")
+        clickText("加入清單")
+        waitContains("加入")
+        clickText("加入清單")
+        clickText("刪除")
+        waitContains("會從手機刪掉檔案")
+        shot("folders-delete-confirm")
+        compose.onAllNodesWithText("取消").onLast().performClick()
+        assertTrue("取消後歌還在", vm_hasSongs())
+    }
+
+    @Test
+    fun n_folderInsideSelectAllAndDeleteConfirm() {
+        enterApp()
+        clickText("資料夾")
+        clickText("測試音樂")
+        waitText("全選")
+        compose.onAllNodesWithText("全選").onFirst().performClick()
+        waitContains("已選 3 首")
+        shot("folder-open-selected")
+        clickText("刪除")
+        waitContains("會從手機刪掉檔案")
+        shot("folder-open-delete-confirm")
+        compose.onAllNodesWithText("取消").onLast().performClick()
+        assertTrue("取消後歌還在", vm_hasSongs())
+    }
+
+    private fun vm_hasSongs(): Boolean {
+        val c = ctx.contentResolver.query(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Audio.Media._ID),
+            "${MediaStore.Audio.Media.DISPLAY_NAME} LIKE ?", arrayOf("ui_%"), null,
+        )
+        return c!!.use { it.count >= 3 }
     }
 }
