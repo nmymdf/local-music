@@ -89,36 +89,67 @@ object Lyrics {
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
-    /** 上網找（LRCLIB，免費、只送歌名／歌手／專輯／長度）。找不到回傳空結果並記住；網路出問題丟 IOException。 */
-    fun fetch(ctx: Context, song: Song): LyricsResult {
-        val artist = song.artist.trim()
-        val title = song.title.trim()
+    /** 把「01 歌名 (官方版)」「歌名 - 歌手」這類雜訊去掉，找歌詞比較容易中 */
+    fun cleanTitle(t: String): String {
+        var s = t.trim()
+        s = s.replace(Regex("^\\s*\\d{1,3}\\s*[-_.、)）]?\\s+"), "")
+        s = s.replace(Regex("[\\(（\\[【].*?[\\)）\\]】]"), " ")
+        s = s.replace(Regex("\\s+"), " ").trim()
+        return s.ifBlank { t.trim() }
+    }
+
+    private fun pick(arr: JSONArray, secs: Int, tol: Int): JSONObject? {
+        var best: JSONObject? = null
+        var bestDiff = Int.MAX_VALUE
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val hasLyrics = o.optString("syncedLyrics", "").isNotBlank() || o.optString("plainLyrics", "").isNotBlank()
+            if (!hasLyrics) continue
+            val diff = if (secs <= 0) 0 else Math.abs(o.optDouble("duration", 0.0).toInt() - secs)
+            if (diff <= tol && diff < bestDiff) { best = o; bestDiff = diff }
+        }
+        return best
+    }
+
+    private fun save(ctx: Context, songId: Long, synced: String, plain: String): LyricsResult {
+        File(dir(ctx), "$songId.json").writeText(JSONObject().put("synced", synced).put("plain", plain).toString())
+        return LyricsResult(parseLrc(synced), plain)
+    }
+
+    /** 自己貼上的歌詞：有 [00:12.30] 時間標記就當同步歌詞，沒有就當整段文字 */
+    fun savePasted(ctx: Context, songId: Long, text: String): LyricsResult {
+        val t = text.trim()
+        return if (parseLrc(t).isNotEmpty()) save(ctx, songId, t, "") else save(ctx, songId, "", t)
+    }
+
+    /** 上網找（LRCLIB，免費、只送歌名／歌手／專輯／長度）。title／artist 可手動指定。找不到回傳空結果並記住；網路出問題丟 IOException。 */
+    fun fetch(ctx: Context, song: Song, title0: String = song.title, artist0: String = song.artist, manual: Boolean = false): LyricsResult {
+        val artist = artist0.trim()
+        val title = title0.trim()
         val secs = (song.durationMs / 1000).toInt()
         var body: JSONObject? = null
-        val exact = "https://lrclib.net/api/get?track_name=${enc(title)}&artist_name=${enc(artist)}" +
-            (if (song.album.isNotBlank()) "&album_name=${enc(song.album)}" else "") + "&duration=$secs"
-        get(exact)?.let { body = JSONObject(it) }
+        if (!manual) {
+            val exact = "https://lrclib.net/api/get?track_name=${enc(title)}&artist_name=${enc(artist)}" +
+                (if (song.album.isNotBlank()) "&album_name=${enc(song.album)}" else "") + "&duration=$secs"
+            get(exact)?.let { body = JSONObject(it) }
+        }
         if (body == null) {
-            // 沒有精準符合：用搜尋，挑長度最接近（差 4 秒內）的
-            val q = if (artist.isBlank()) enc(title) else enc("$title $artist")
-            get("https://lrclib.net/api/search?q=$q")?.let { txt ->
-                val arr = JSONArray(txt)
-                var best: JSONObject? = null
-                var bestDiff = Int.MAX_VALUE
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    val hasLyrics = o.optString("syncedLyrics", "").isNotBlank() || o.optString("plainLyrics", "").isNotBlank()
-                    if (!hasLyrics) continue
-                    val diff = Math.abs(o.optDouble("duration", 0.0).toInt() - secs)
-                    if (diff <= 4 && diff < bestDiff) { best = o; bestDiff = diff }
-                }
-                body = best
+            // 沒有精準符合：用搜尋（先用清理過的歌名，再試只用歌名），挑長度最接近的
+            val clean = cleanTitle(title)
+            val queries = listOfNotNull(
+                if (artist.isBlank()) clean else "$clean $artist",
+                if (artist.isNotBlank()) clean else null,
+                if (clean != title) title else null,
+            ).distinct()
+            val tol = if (manual) 20 else 4
+            for (q in queries) {
+                val txt = get("https://lrclib.net/api/search?q=${enc(q)}") ?: continue
+                body = pick(JSONArray(txt), secs, tol)
+                if (body != null) break
             }
         }
         val synced = body?.optString("syncedLyrics", "")?.takeIf { it != "null" } ?: ""
         val plain = body?.optString("plainLyrics", "")?.takeIf { it != "null" } ?: ""
-        val res = LyricsResult(parseLrc(synced), plain)
-        File(dir(ctx), "${song.id}.json").writeText(JSONObject().put("synced", synced).put("plain", plain).toString())
-        return res
+        return save(ctx, song.id, synced, plain)
     }
 }

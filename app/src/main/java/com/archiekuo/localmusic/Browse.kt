@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -59,37 +60,42 @@ val BrowseTabs = listOf("歌曲", "專輯", "演出者", "資料夾", "最近播
 @Composable
 fun BrowseTabRow(active: Int, onTab: (Int) -> Unit) {
     val p = LocalPal.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 6.dp),
-    ) {
-        BrowseTabs.forEachIndexed { i, name ->
-            val on = i == active
-            Column(
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LayoutOrder.load(ctx)
+    val order = LayoutOrder.apply(LayoutOrder.tabs, BrowseTabs.indices.map { it.toString() })
+    ReorderRow(
+        order = order,
+        onOrder = { LayoutOrder.saveTabs(ctx, it) },
+        modifier = Modifier.fillMaxWidth(),
+        padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp),
+    ) { key, dragging, m ->
+        val i = key.toInt()
+        val name = BrowseTabs[i]
+        val on = i == active
+        Column(
+            m
+                .height(44.dp)
+                .alpha(if (dragging) 0.5f else 1f)
+                .then(if (dragging) Modifier.background(p.selected, RoundedCornerShape(10.dp)) else Modifier)
+                .clickable { onTab(i) }
+                .padding(horizontal = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(
+                name,
+                color = if (on) p.accent else p.muted,
+                fontSize = 15.sp,
+                fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                maxLines = 1,
+            )
+            Box(
                 Modifier
-                    .height(44.dp)
-                    .clickable { onTab(i) }
-                    .padding(horizontal = 14.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(
-                    name,
-                    color = if (on) p.accent else p.muted,
-                    fontSize = 15.sp,
-                    fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
-                    maxLines = 1,
-                )
-                Box(
-                    Modifier
-                        .padding(top = 6.dp)
-                        .width(if (on) 22.dp else 0.dp)
-                        .height(2.5.dp)
-                        .background(p.accent),
-                )
-            }
+                    .padding(top = 6.dp)
+                    .width(if (on) 22.dp else 0.dp)
+                    .height(2.5.dp)
+                    .background(p.accent),
+            )
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(p.border))

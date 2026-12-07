@@ -132,7 +132,7 @@ fun PlayerScreen(
             }
             Row(Modifier.fillMaxWidth().padding(start = 26.dp, end = 14.dp, top = 22.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(song.title, style = SerifBold, color = Color.White, fontSize = 24.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(song.title, style = SerifBold, color = Color.White, fontSize = 24.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     Text(song.artistLabel, color = soft, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
                 }
                 val fav = vm.isFav(song.id)

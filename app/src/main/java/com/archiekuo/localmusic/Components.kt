@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -254,22 +256,28 @@ fun CheckBox(checked: Boolean, enabled: Boolean = true, onToggle: () -> Unit) {
     }
 }
 
-/** 作者與版本：放在每一頁抬頭的右上角 */
+/** 作者與版本（金色斜體）：標題列後面用 */
+@Composable
+fun CreditText(version: String, size: androidx.compose.ui.unit.TextUnit = 16.sp, modifier: Modifier = Modifier) {
+    val p = LocalPal.current
+    Text(
+        "作者：ArchieKUO　v$version",
+        color = p.gold,
+        fontSize = size,
+        fontStyle = FontStyle.Italic,
+        maxLines = 1,
+        modifier = modifier,
+    )
+}
+
+/** 其他頁面抬頭的右上角 */
 @Composable
 fun CreditBar(version: String) {
-    val p = LocalPal.current
     Row(
         Modifier.fillMaxWidth().padding(end = 14.dp, top = 4.dp),
         horizontalArrangement = Arrangement.End,
     ) {
-        Text(
-            "作者：ArchieKUO　v$version",
-            color = p.gold,
-            fontSize = 10.sp,
-            fontStyle = FontStyle.Italic,
-            letterSpacing = 0.4.sp,
-            maxLines = 1,
-        )
+        CreditText(version, 14.sp)
     }
 }
 
@@ -316,10 +324,10 @@ fun SongRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .heightIn(min = 64.dp)
             .background(if (selected || (playing && !selecting)) p.selected else Color.Transparent)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = 20.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -329,9 +337,9 @@ fun SongRow(
             Text(
                 song.title,
                 color = if (playing) p.accent else p.text,
-                fontSize = 15.sp,
+                fontSize = 16.sp,
                 fontWeight = if (playing) FontWeight.Bold else FontWeight.Medium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
@@ -394,8 +402,8 @@ fun MiniPlayer(conn: PlayerConnection, song: Song, onOpen: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 CoverArt(song, 40.dp, 10.dp)
-                Column {
-                    Text(song.title, color = p.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Column(Modifier.weight(1f)) {
+                    Text(song.title, color = p.text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Clip, modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500))
                     Text(song.artistLabel, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

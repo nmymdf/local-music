@@ -19,6 +19,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.center
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -98,6 +101,7 @@ class UiFlowTest {
         // 重新開始：清掉 app 資料
         File(ctx.filesDir, "data.json").delete()
         Prefs.saveModes(ctx, false, 0)
+        LayoutOrder.reset(ctx)
         if (inserted.isEmpty()) {
             val dir = ctx.cacheDir
             insertSong(TestAudio.makeMp3(File(dir, "a.mp3"), 0, 40_000), "ui_a", "audio/mpeg", "ui_a.mp3")
@@ -238,8 +242,8 @@ class UiFlowTest {
         clickText("歌詞")
         // 有網路就會去找（可能找不到），沒網路會說明；三種結果都算正常
         compose.waitUntil(30_000) {
-            compose.has("這首歌找不到歌詞") || compose.has("現在沒有網路，找不到歌詞。") ||
-                compose.has("再試一次") || compose.has("重新找")
+            compose.has("未知") ||
+                compose.has("重新搜尋")
         }
         shot("lyrics")
     }
@@ -314,5 +318,43 @@ class UiFlowTest {
         compose.onNodeWithText("儲存").performClick()
         compose.waitUntil(10_000) { !compose.has("修改歌曲資料") && compose.has("改過的歌名") }
         shot("edit-done")
+    }
+
+    @Test
+    fun j_dragTabsToReorder() {
+        enterApp()
+        shot("tabs-before")
+        val c1 = compose.onAllNodesWithText("專輯").onFirst().fetchSemanticsNode().boundsInRoot.center
+        val c2 = compose.onAllNodesWithText("演出者").onFirst().fetchSemanticsNode().boundsInRoot.center
+        val dx = c1.x - c2.x - 12f
+        compose.onAllNodesWithText("演出者").onFirst().performTouchInput {
+            down(center)
+            advanceEventTime(900)
+            moveBy(Offset(dx / 3, 0f))
+            advanceEventTime(100)
+            moveBy(Offset(dx / 3, 0f))
+            advanceEventTime(100)
+            moveBy(Offset(dx / 3, 0f))
+            advanceEventTime(100)
+            up()
+        }
+        compose.waitUntil(5_000) { LayoutOrder.tabs?.firstOrNull() != null }
+        val t = LayoutOrder.tabs!!
+        assertTrue("演出者(2) 應排在 專輯(1) 前面，實際 $t", t.indexOf("2") < t.indexOf("1"))
+        shot("tabs-after")
+        // 點「演出者」仍然能切過去
+        compose.onAllNodesWithText("演出者").onFirst().performClick()
+        shot("tabs-artist")
+    }
+
+    @Test
+    fun k_creditNextToTitle() {
+        enterApp()
+        val title = compose.onAllNodesWithText("手機音樂").onFirst().fetchSemanticsNode().boundsInRoot
+        val credit = compose.onAllNodesWithText("作者：ArchieKUO", substring = true).onFirst().fetchSemanticsNode().boundsInRoot
+        assertTrue("作者字要在『手機音樂』後面", credit.left >= title.right - 2f)
+        assertTrue("作者字要和標題同一排", Math.abs(credit.center.y - title.center.y) < title.height)
+        assertTrue("版本是 3.1", compose.onAllNodesWithText("v3.1", substring = true).fetchSemanticsNodes().isNotEmpty())
+        shot("credit")
     }
 }

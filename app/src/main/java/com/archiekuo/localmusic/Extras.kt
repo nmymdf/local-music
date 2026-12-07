@@ -195,14 +195,42 @@ private sealed interface LyricState {
 }
 
 @Composable
+private fun LyricField(label: String, value: String, onChange: (String) -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier) {
+    val p = LocalPal.current
+    Text(label, color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+    Box(
+        modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(12.dp)).background(p.selected)
+            .border(1.dp, p.border, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicTextField(
+            value = value, onValueChange = onChange, singleLine = true,
+            textStyle = TextStyle(color = p.text, fontSize = 18.sp),
+            cursorBrush = SolidColor(p.accent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
 fun LyricsSheet(vm: LibraryViewModel, conn: PlayerConnection, song: Song) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     var retry by remember { mutableIntStateOf(0) }
+    // 0 = 看歌詞；1 = 重新搜尋；2 = 貼上歌詞
+    var mode by remember { mutableIntStateOf(0) }
+    var qTitle by remember { mutableStateOf(Lyrics.cleanTitle(song.title)) }
+    var qArtist by remember { mutableStateOf(song.artist) }
+    var pasted by remember { mutableStateOf("") }
+    var manualQuery by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var override by remember { mutableStateOf<LyricsResult?>(null) }
+
     val state by produceState<LyricState>(LyricState.Loading, song.id, retry) {
         value = LyricState.Loading
         val c = withContext(Dispatchers.IO) { Lyrics.cached(ctx, song.id) }
-        if (c != null) {
+        if (c != null && manualQuery == null) {
             value = LyricState.Done(c)
             return@produceState
         }
@@ -211,57 +239,123 @@ fun LyricsSheet(vm: LibraryViewModel, conn: PlayerConnection, song: Song) {
             value = LyricState.Offline
             return@produceState
         }
+        val mq = manualQuery
         value = try {
-            LyricState.Done(withContext(Dispatchers.IO) { Lyrics.fetch(ctx, song) })
+            LyricState.Done(withContext(Dispatchers.IO) {
+                if (mq != null) Lyrics.fetch(ctx, song, mq.first, mq.second, manual = true) else Lyrics.fetch(ctx, song)
+            })
         } catch (e: Exception) {
             LyricState.Offline
         }
     }
-    Text("歌詞", color = p.text, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-    Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) {
-        when (val s = state) {
-            LyricState.Loading -> Text("找歌詞中…", color = p.muted, fontSize = 17.sp)
-            LyricState.Offline -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    if (vm.wifiOnly && hasNetwork(ctx) && !onUnmeteredNetwork(ctx)) "現在不是 Wi‑Fi，所以沒有上網找歌詞。\n（設定裡可以改成行動網路也找）" else "現在沒有網路，找不到歌詞。",
-                    color = p.muted, fontSize = 16.sp, textAlign = TextAlign.Center,
-                )
-                PillButton("再試一次", enabled = true, primary = true, modifier = Modifier.padding(top = 14.dp).width(180.dp)) { retry++ }
-            }
+    val shown: LyricState = override?.let { LyricState.Done(it) } ?: state
 
-            is LyricState.Done -> {
-                val r = s.r
-                if (!r.found) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("這首歌找不到歌詞", color = p.muted, fontSize = 17.sp)
-                        PillButton("重新找", enabled = true, primary = false, modifier = Modifier.padding(top = 14.dp).width(160.dp)) {
-                            Lyrics.clearCache(ctx, song.id)
-                            retry++
+    Text("歌詞", color = p.text, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
+    when (mode) {
+        1 -> Column(Modifier.fillMaxWidth().height(380.dp)) {
+            Text("改成正確的歌名、歌手再找一次", color = p.muted, fontSize = 15.sp)
+            fun go() {
+                if (qTitle.isBlank()) return
+                override = null
+                manualQuery = qTitle to qArtist
+                Lyrics.clearCache(ctx, song.id)
+                retry++
+                mode = 0
+            }
+            LyricField("歌名", qTitle, { qTitle = it }, { go() })
+            LyricField("歌手", qArtist, { qArtist = it }, { go() })
+            Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PillButton("取消", enabled = true, primary = false, modifier = Modifier.weight(1f)) { mode = 0 }
+                PillButton("搜尋", enabled = qTitle.isNotBlank(), primary = true, modifier = Modifier.weight(1f)) { go() }
+            }
+        }
+
+        2 -> Column(Modifier.fillMaxWidth().height(380.dp)) {
+            Text("把歌詞貼在下面（有 [00:12.30] 時間的也可以）", color = p.muted, fontSize = 15.sp)
+            Box(
+                Modifier.fillMaxWidth().weight(1f).padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).background(p.selected)
+                    .border(1.dp, p.border, RoundedCornerShape(12.dp)).padding(14.dp),
+            ) {
+                BasicTextField(
+                    value = pasted, onValueChange = { pasted = it },
+                    textStyle = TextStyle(color = p.text, fontSize = 18.sp, lineHeight = 26.sp),
+                    cursorBrush = SolidColor(p.accent),
+                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                )
+            }
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PillButton("取消", enabled = true, primary = false, modifier = Modifier.weight(1f)) { mode = 0 }
+                PillButton("儲存", enabled = pasted.isNotBlank(), primary = true, modifier = Modifier.weight(1f)) {
+                    override = Lyrics.savePasted(ctx, song.id, pasted)
+                    mode = 0
+                }
+            }
+        }
+
+        else -> Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) {
+            when (val s = shown) {
+                LyricState.Loading -> Text("找歌詞中…", color = p.muted, fontSize = 17.sp)
+                LyricState.Offline -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("未知", color = p.muted, fontSize = 40.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (vm.wifiOnly && hasNetwork(ctx) && !onUnmeteredNetwork(ctx)) "現在不是 Wi‑Fi，沒有上網找" else "現在沒有網路",
+                        color = p.muted, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp),
+                    )
+                    LyricButtons(onSearch = { mode = 1 }, onPaste = { mode = 2 }, extra = "再試一次" to { retry++ })
+                }
+
+                is LyricState.Done -> {
+                    val r = s.r
+                    if (!r.found) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("未知", color = p.muted, fontSize = 40.sp, fontWeight = FontWeight.Bold)
+                            LyricButtons(onSearch = { mode = 1 }, onPaste = { mode = 2 }, extra = null)
                         }
-                    }
-                } else if (r.lines.isNotEmpty()) {
-                    val idx = Lyrics.currentIndex(r.lines, conn.positionMs)
-                    val ls = rememberLazyListState()
-                    LaunchedEffect(idx) { if (idx >= 0) ls.animateScrollToItem((idx - 2).coerceAtLeast(0)) }
-                    LazyColumn(Modifier.fillMaxSize(), state = ls) {
-                        itemsIndexed(r.lines) { i, l ->
-                            Text(
-                                l.text.ifBlank { "♪" },
-                                color = if (i == idx) p.accent else p.text.copy(alpha = 0.75f),
-                                fontSize = if (i == idx) 24.sp else 20.sp,
-                                fontWeight = if (i == idx) FontWeight.Bold else FontWeight.Normal,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth().clickable { conn.seekTo(l.timeMs) }.padding(vertical = 9.dp),
-                            )
+                    } else {
+                        Column(Modifier.fillMaxSize()) {
+                            Box(Modifier.weight(1f).fillMaxWidth()) {
+                                if (r.lines.isNotEmpty()) {
+                                    val idx = Lyrics.currentIndex(r.lines, conn.positionMs)
+                                    val ls = rememberLazyListState()
+                                    LaunchedEffect(idx) { if (idx >= 0) ls.animateScrollToItem((idx - 2).coerceAtLeast(0)) }
+                                    LazyColumn(Modifier.fillMaxSize(), state = ls) {
+                                        itemsIndexed(r.lines) { i, l ->
+                                            Text(
+                                                l.text.ifBlank { "♪" },
+                                                color = if (i == idx) p.accent else p.text.copy(alpha = 0.75f),
+                                                fontSize = if (i == idx) 24.sp else 20.sp,
+                                                fontWeight = if (i == idx) FontWeight.Bold else FontWeight.Normal,
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier.fillMaxWidth().clickable { conn.seekTo(l.timeMs) }.padding(vertical = 9.dp),
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                                        Text(r.plain, color = p.text, fontSize = 20.sp, lineHeight = 32.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                                    }
+                                }
+                            }
+                            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                PillButton("重新搜尋", enabled = true, primary = false, modifier = Modifier.weight(1f)) { mode = 1 }
+                                PillButton("貼上歌詞", enabled = true, primary = false, modifier = Modifier.weight(1f)) { mode = 2 }
+                            }
                         }
-                    }
-                } else {
-                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                        Text(r.plain, color = p.text, fontSize = 20.sp, lineHeight = 32.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun LyricButtons(onSearch: () -> Unit, onPaste: () -> Unit, extra: Pair<String, () -> Unit>?) {
+    Row(Modifier.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        PillButton("重新搜尋", enabled = true, primary = true, modifier = Modifier.width(150.dp)) { onSearch() }
+        PillButton("貼上歌詞", enabled = true, primary = false, modifier = Modifier.width(150.dp)) { onPaste() }
+    }
+    if (extra != null) {
+        PillButton(extra.first, enabled = true, primary = false, modifier = Modifier.padding(top = 10.dp).width(150.dp)) { extra.second() }
     }
 }
 

@@ -89,6 +89,14 @@ fun SettingsScreen(vm: LibraryViewModel, onCovers: () -> Unit, onHidden: () -> U
                 },
             )
             SettingRow(
+                "上面兩排的順序", "在「歌曲 專輯 演出者…」或「我的最愛」那一排按住不放，左右拖動就能調整",
+                right = { Text("恢復原位", color = p.accent, fontSize = 14.sp) },
+                onClick = {
+                    LayoutOrder.reset(ctx)
+                    Toast.makeText(ctx, "已恢復原本的順序", Toast.LENGTH_SHORT).show()
+                },
+            )
+            SettingRow(
                 "已隱藏", "不是歌的資料夾和檔案",
                 right = { Text("$hiddenN 個資料夾", color = p.muted, fontSize = 13.sp) },
                 onClick = onHidden,

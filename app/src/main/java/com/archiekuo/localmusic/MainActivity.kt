@@ -208,7 +208,7 @@ fun App(
                 .imePadding(),
         ) {
             Column(Modifier.fillMaxSize()) {
-                CreditBar(version)
+                if (!(ready && tab == 0)) CreditBar(version)
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     when {
                         !granted -> PermissionScreen(version) {
@@ -235,6 +235,7 @@ fun App(
                                         selecting = selecting,
                                         onSelecting = { selecting = it },
                                         onDelete = onDelete,
+                                        version = version,
                                     )
 
                                     1 -> ListsTab(vm, conn)

@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -123,6 +124,7 @@ fun HomeScreen(
     selecting: Boolean,
     onSelecting: (Boolean) -> Unit,
     onDelete: (List<Song>) -> Unit,
+    version: String = "",
 ) {
     val p = LocalPal.current
     val ctx = LocalContext.current
@@ -170,20 +172,27 @@ fun HomeScreen(
 
     val f = openFolder
     if (f != null) {
-        FolderOpenScreen(vm, conn, f) { openFolder = null }
+        Column(Modifier.fillMaxSize()) {
+            CreditBar(version)
+            Box(Modifier.weight(1f)) { FolderOpenScreen(vm, conn, f) { openFolder = null } }
+        }
         return
     }
     val d = detail
     if (d != null && !selecting) {
-        DetailScreen(vm, conn, d) { detail = null }
+        Column(Modifier.fillMaxSize()) {
+            CreditBar(version)
+            Box(Modifier.weight(1f)) { DetailScreen(vm, conn, d) { detail = null } }
+        }
         return
     }
 
     Box(Modifier.fillMaxSize().onGloballyPositioned { homeOrigin = it.positionInRoot() }) {
     Column(Modifier.fillMaxSize()) {
         if (selecting) {
+            CreditBar(version)
             Row(
-                Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
@@ -211,7 +220,8 @@ fun HomeScreen(
                 Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("手機音樂", style = SerifBold, color = p.text, fontSize = 26.sp, modifier = Modifier.weight(1f))
+                Text("手機音樂", style = SerifBold, color = p.text, fontSize = 24.sp, maxLines = 1)
+                CreditText(version, 15.sp, Modifier.weight(1f).padding(start = 10.dp, top = 6.dp))
                 if (sub == 0) {
                     IconTap(IcSearch, "搜尋", if (searching) p.accent else p.text, {
                         searching = !searching
@@ -228,21 +238,15 @@ fun HomeScreen(
             }
             if (sub == 0) {
                 // 我的清單：點一下打開；把歌拖到這裡就加進去
-                Row(
-                    Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DropChip("我的最愛", hoverKey == "fav", IcHeartFill, Modifier.onGloballyPositioned { chipRects["fav"] = it.boundsInRoot() }) {
-                        detail = Detail("auto", "fav", "我的最愛")
-                    }
-                    myLists.forEach { l ->
-                        DropChip(l.name, hoverKey == l.id, null, Modifier.onGloballyPositioned { chipRects[l.id] = it.boundsInRoot() }) {
-                            detail = Detail("list", l.id, l.name)
-                        }
-                    }
+                LayoutOrder.load(ctx)
+                val chipOrder = LayoutOrder.apply(LayoutOrder.chips, listOf("fav") + myLists.map { it.id })
+                ReorderRow(
+                    order = chipOrder,
+                    onOrder = { LayoutOrder.saveChips(ctx, it) },
+                    modifier = Modifier.fillMaxWidth(),
+                    padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                    spacing = 8.dp,
+                    trailing = {
                         Box(
                             Modifier
                                 .height(44.dp)
@@ -253,6 +257,21 @@ fun HomeScreen(
                                 .padding(horizontal = 18.dp),
                             contentAlignment = Alignment.Center,
                         ) { Ico(IcPlus, p.muted, 18.dp) }
+                    },
+                ) { key, dragging, m ->
+                    val dm = m.then(if (dragging) Modifier.alpha(0.55f) else Modifier)
+                    if (key == "fav") {
+                        DropChip("我的最愛", hoverKey == "fav", IcHeartFill, dm.onGloballyPositioned { chipRects["fav"] = it.boundsInRoot() }) {
+                            detail = Detail("auto", "fav", "我的最愛")
+                        }
+                    } else {
+                        val l = myLists.firstOrNull { it.id == key }
+                        if (l != null) {
+                            DropChip(l.name, hoverKey == l.id, null, dm.onGloballyPositioned { chipRects[l.id] = it.boundsInRoot() }) {
+                                detail = Detail("list", l.id, l.name)
+                            }
+                        }
+                    }
                 }
             }
         }
