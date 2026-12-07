@@ -65,6 +65,7 @@ jobs:
           cp -r "$GITHUB_WORKSPACE/app/build/outputs/androidTest-results" ./results 2>/dev/null || true
           grep -E "AndroidRuntime|FATAL|UITREE|LocalMusic|lame" "$GITHUB_WORKSPACE/logcat.txt" 2>/dev/null | tail -n 300 > logcat-app.txt || true
           cp -r "$GITHUB_WORKSPACE/shots" ./shots 2>/dev/null || true
+          mkdir -p shots; find "$GITHUB_WORKSPACE/app/build/outputs" -name "*.png" -exec cp {} shots/ \; 2>/dev/null || true
           cp "$GITHUB_WORKSPACE/shots-debug.txt" . 2>/dev/null || true
           git config user.name "github-actions"
           git config user.email "actions@github.com"

@@ -115,7 +115,9 @@ class UiFlowTest {
         compose.waitForIdle()
         Thread.sleep(400)
         val bmp = inst.uiAutomation.takeScreenshot() ?: return
-        val dir = File(ctx.filesDir, "shots").also { it.mkdirs() }
+        // 測試平台會把這個資料夾的檔案收回來（app 在測試結束後會被移除，所以不能存在 app 自己的資料夾）
+        val outDir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+        val dir = (if (outDir != null) File(outDir) else File(ctx.filesDir, "shots")).also { it.mkdirs() }
         shotN++
         FileOutputStream(File(dir, "%02d-%s.png".format(shotN, name))).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
     }
