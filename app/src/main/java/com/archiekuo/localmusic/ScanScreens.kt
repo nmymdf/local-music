@@ -50,7 +50,7 @@ fun PermissionScreen(version: String, onAllow: () -> Unit) {
             ) { Ico(IcNote, p.accent, 34.dp) }
             Text("手機音樂", style = SerifBold, color = p.text, fontSize = 28.sp, modifier = Modifier.padding(top = 18.dp))
             Text(
-                "要先允許讀取手機裡的音樂，才能找到你的歌。\n只會讀音樂，不會看照片或其他檔案，也不需要網路。",
+                "要先允許讀取手機裡的音樂，才能找到你的歌。\n只會讀音樂，不會看照片或其他檔案。\n網路只用來找封面和歌詞，而且只送歌名、歌手。",
                 color = p.muted,
                 fontSize = 14.sp,
                 lineHeight = 22.sp,

@@ -1,0 +1,278 @@
+package com.archiekuo.localmusic
+
+import android.Manifest
+import android.content.ContentValues
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.junit4.AndroidComposeTestRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.rule.GrantPermissionRule
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.runner.RunWith
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * 在模擬器上把 app 真的跑起來：掃描歌曲、播放、播放畫面、重複、清單、剪輯、歌詞、音效、A-B…
+ * 每個重要畫面都截圖（存在 app 的 files/shots，CI 會收走）。
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class UiFlowTest {
+
+    private val grant = GrantPermissionRule.grant(
+        Manifest.permission.READ_MEDIA_AUDIO,
+        Manifest.permission.POST_NOTIFICATIONS,
+    )
+    private val compose = createAndroidComposeRule<MainActivity>()
+
+    @get:Rule
+    val chain: RuleChain = RuleChain.outerRule(grant).around(compose)
+
+    private val inst = InstrumentationRegistry.getInstrumentation()
+    private val ctx = inst.targetContext
+
+    companion object {
+        private val inserted = ArrayList<android.net.Uri>()
+        private var shotN = 0
+    }
+
+    private fun insertSong(file: File, title: String, mime: String, name: String) {
+        val v = ContentValues().apply {
+            put(MediaStore.Audio.Media.DISPLAY_NAME, name)
+            put(MediaStore.Audio.Media.MIME_TYPE, mime)
+            put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/測試音樂")
+            put(MediaStore.Audio.Media.TITLE, title)
+            put(MediaStore.Audio.Media.ARTIST, "測試歌手")
+            put(MediaStore.Audio.Media.ALBUM, "測試專輯")
+            put(MediaStore.Audio.Media.IS_MUSIC, 1)
+            put(MediaStore.Audio.Media.IS_PENDING, 1)
+        }
+        val r = ctx.contentResolver
+        val uri = r.insert(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v)!!
+        r.openOutputStream(uri)!!.use { o -> file.inputStream().use { it.copyTo(o) } }
+        r.update(uri, ContentValues().apply { put(MediaStore.Audio.Media.IS_PENDING, 0) }, null, null)
+        inserted.add(uri)
+    }
+
+    @Before
+    fun setup() {
+        // 重新開始：清掉 app 資料
+        File(ctx.filesDir, "data.json").delete()
+        Prefs.saveModes(ctx, false, 0)
+        if (inserted.isEmpty()) {
+            val dir = ctx.cacheDir
+            insertSong(TestAudio.makeMp3(File(dir, "a.mp3"), 0, 40_000), "測試歌一", "audio/mpeg", "ui_a.mp3")
+            insertSong(TestAudio.makeM4a(File(dir, "b.m4a"), 0, 40_000), "測試歌二", "audio/mp4", "ui_b.m4a")
+            insertSong(TestAudio.makeMp3(File(dir, "c.mp3"), 0, 40_000), "測試歌三", "audio/mpeg", "ui_c.mp3")
+        }
+    }
+
+    @After
+    fun cleanup() {
+        // 留著歌給下一個測試用，最後一個測試之後由 CI 丟棄模擬器
+    }
+
+    private fun shot(name: String) {
+        compose.waitForIdle()
+        Thread.sleep(400)
+        val bmp = inst.uiAutomation.takeScreenshot() ?: return
+        val dir = File(ctx.filesDir, "shots").also { it.mkdirs() }
+        shotN++
+        FileOutputStream(File(dir, "%02d-%s.png".format(shotN, name))).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
+    }
+
+    private fun AndroidComposeTestRule<*, *>.has(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+
+    private fun waitText(text: String, ms: Long = 20_000) {
+        compose.waitUntil(ms) { compose.has(text) }
+    }
+
+    private fun clickText(text: String) {
+        waitText(text)
+        compose.onAllNodesWithText(text).onFirst().performClick()
+    }
+
+    private fun clickDesc(desc: String) {
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription(desc).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithContentDescription(desc).onFirst().performClick()
+    }
+
+    /** 過掃描、按「開始聽歌」，等歌曲出現 */
+    private fun enterApp() {
+        compose.waitUntil(40_000) { compose.has("開始聽歌") || compose.has("測試歌一") }
+        if (compose.has("開始聽歌")) {
+            shot("scan-done")
+            compose.onNodeWithText("開始聽歌").performClick()
+        }
+        waitText("測試歌一")
+    }
+
+    private fun openPlayer() {
+        clickText("測試歌一")
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("mini").performClick()
+        waitText("歌詞")
+    }
+
+    @Test
+    fun a_songsListAndPlay() {
+        enterApp()
+        assertTrue(compose.has("測試歌二") && compose.has("測試歌三"))
+        shot("songs")
+        clickText("測試歌一")
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
+        // 播放服務會把佇列存起來（接著播用）
+        compose.waitUntil(15_000) { Prefs.loadResume(ctx) != null }
+        val r = Prefs.loadResume(ctx)!!
+        assertEquals(3, r.ids.size)
+        shot("playing-mini")
+    }
+
+    @Test
+    fun b_playerScreenAndRepeatModes() {
+        enterApp()
+        openPlayer()
+        shot("player")
+        waitText("不重複")
+        clickDesc("重複播放")
+        waitText("全部重複")
+        clickDesc("重複播放")
+        waitText("單曲重複")
+        shot("player-repeat-one")
+        clickDesc("重複播放")
+        waitText("不重複")
+        clickDesc("隨機播放")
+        waitText("亂數播放")
+        clickDesc("隨機播放")
+    }
+
+    @Test
+    fun c_abRepeatSheet() {
+        enterApp()
+        openPlayer()
+        clickText("A-B 重複")
+        waitText("還沒設定")
+        compose.onNodeWithText("設 A（從現在這裡）").performClick()
+        waitText("起點 A")
+        Thread.sleep(1500)
+        compose.onNodeWithText("設 B（到現在這裡）").performClick()
+        waitText("正在重複")
+        shot("ab")
+        compose.onNodeWithText("取消重複").performClick()
+        waitText("還沒設定")
+    }
+
+    @Test
+    fun d_fxSheetSavesSettings() {
+        enterApp()
+        openPlayer()
+        clickText("音效")
+        waitText("音色")
+        clickText("低音加強")
+        compose.waitUntil(5_000) { Prefs.eqPreset(ctx) == 2 }
+        clickText("更大")
+        compose.waitUntil(5_000) { Prefs.gainDb(ctx) == 6 }
+        shot("fx")
+        clickText("標準")
+        clickText("關")
+        compose.waitUntil(5_000) { Prefs.eqPreset(ctx) == 0 && Prefs.gainDb(ctx) == 0 }
+    }
+
+    @Test
+    fun e_lyricsSheetOpens() {
+        enterApp()
+        openPlayer()
+        clickText("歌詞")
+        // 有網路就會去找（可能找不到），沒網路會說明；三種結果都算正常
+        compose.waitUntil(30_000) {
+            compose.has("這首歌找不到歌詞") || compose.has("現在沒有網路，找不到歌詞。") ||
+                compose.has("再試一次") || compose.has("重新找")
+        }
+        shot("lyrics")
+    }
+
+    @Test
+    fun f_newListFromPlus_emptyNameAndChips() {
+        enterApp()
+        // 「＋」沒有文字，用歌曲頁上方清單列的圖示：點最後一個 chip 區的加號
+        compose.onNodeWithTag("addList").performClick()
+        waitText("新增清單")
+        waitText("點下面的名字，或在這裡打字")
+        shot("new-list")
+        // 沒填名字時，建立鈕不能按（沒有預設名）
+        clickText("早晨")
+        compose.onAllNodesWithText("建立清單").onFirst().performClick()
+        compose.waitUntil(10_000) { !compose.has("點下面的名字，或在這裡打字") && compose.has("早晨") }
+        shot("list-created")
+    }
+
+    @Test
+    fun g_songMenuQueueAndNext() {
+        enterApp()
+        clickText("測試歌一")
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
+        // 打開「測試歌三」那列的 ⋯（第三列）
+        compose.onAllNodesWithContentDescription("更多")[2].performClick()
+        waitText("下一首播放")
+        shot("song-menu")
+        compose.onNodeWithText("下一首播放").performClick()
+        compose.onNodeWithTag("mini").performClick()
+        clickText("接下來")
+        waitText("測試歌三")
+        shot("queue")
+    }
+
+    @Test
+    fun h_clipFromMenu_savesMp3() {
+        enterApp()
+        compose.onAllNodesWithContentDescription("更多")[1].performClick() // 測試歌二（m4a）
+        clickText("剪成 mp3")
+        waitText("剪成 mp3")
+        // 等音波分析完（提示字消失）
+        compose.waitUntil(40_000) { !compose.has("分析聲音中…") }
+        shot("clip-screen")
+        compose.onAllNodesWithText("＋1秒").onFirst().performClick() // 開頭 +1 秒（開頭、結尾各一組，點第一組）
+        compose.onAllNodesWithText("存成 mp3").onFirst().performClick()
+        compose.waitUntil(60_000) { compose.has("已存好") || compose.has("剪輯失敗") }
+        assertTrue("剪輯應該成功", compose.has("已存好"))
+        shot("clip-done")
+        // 檔案真的在媒體庫裡，而且是 mp3
+        val c = ctx.contentResolver.query(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+            arrayOf(MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.MIME_TYPE, MediaStore.Audio.Media.DURATION),
+            "${MediaStore.Audio.Media.DISPLAY_NAME} LIKE ?", arrayOf("測試歌二 剪輯%.mp3"), null,
+        )
+        c!!.use {
+            assertTrue("媒體庫找不到剪好的檔", it.moveToFirst())
+            assertEquals("audio/mpeg", it.getString(1))
+            val d = it.getLong(2)
+            assertTrue("長度 $d 應該約 39 秒", d in 38_000..40_500)
+        }
+    }
+
+    @Test
+    fun i_editDialogOpens() {
+        enterApp()
+        compose.onAllNodesWithContentDescription("更多")[0].performClick()
+        clickText("修改歌名／歌手／專輯")
+        waitText("修改歌曲資料")
+        shot("edit")
+    }
+}
