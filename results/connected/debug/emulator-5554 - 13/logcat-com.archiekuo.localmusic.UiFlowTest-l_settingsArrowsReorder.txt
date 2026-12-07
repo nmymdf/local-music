@@ -1,0 +1,336 @@
+12-07 04:22:28.299  6909  6925 I TestRunner: started: l_settingsArrowsReorder(com.archiekuo.localmusic.UiFlowTest)
+12-07 04:22:28.313   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2330
+12-07 04:22:28.327   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0b90
+12-07 04:22:28.327   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f510
+12-07 04:22:28.328   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2e70
+12-07 04:22:28.328   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99d410
+12-07 04:22:28.329  6909  6925 I UiAutomationPermGranter: Permission: android.permission.READ_MEDIA_AUDIO is already granted!
+12-07 04:22:28.329  6909  6925 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-07 04:22:28.424   488   823 W InputManager-JNI: Input channel object 'b61cfa0 com.archiekuo.localmusic.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:22:28.450   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3b30
+12-07 04:22:28.450   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99e850
+12-07 04:22:28.450   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1490
+12-07 04:22:28.450   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3890
+12-07 04:22:28.450   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1490
+12-07 04:22:28.589  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:22:28.594   757   812 D EGL_emulation: app_time_stats: avg=9599.07ms min=961.90ms max=18236.25ms count=2
+12-07 04:22:28.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:22:28.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:22:28.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:22:28.607   757   812 D EGL_emulation: app_time_stats: avg=9512.47ms min=811.93ms max=18213.01ms count=2
+12-07 04:22:28.610  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:22:28.717   757   765 I ndroid.systemui: NativeAlloc concurrent copying GC freed 111149(6035KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 15MB/31MB, paused 63us,33us total 1.280s
+12-07 04:22:28.734   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99d830
+12-07 04:22:28.954  6909  6909 I ExoPlayerImpl: Release 83cb909 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder]
+12-07 04:22:28.957  6909  6909 I MediaSessionImpl: Release 5c5652f [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder]
+12-07 04:22:28.962  6909  6909 I MediaController: Release f0751f9 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder]
+12-07 04:22:28.963   952   952 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-07 04:22:28.963   952   952 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-07 04:22:28.964   952   952 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-07 04:22:28.969   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:22:28.970   952   952 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-07 04:22:28.970   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=51070, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+12-07 04:22:28.971   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-07 04:22:28.971  6909  6925 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@43e8c3e]
+12-07 04:22:28.974  6909  6925 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-07 04:22:28.983   757   802 D SplashScreenView: Build android.window.SplashScreenView{a034161 V.E...... ......ID 0,0-0,0}
+12-07 04:22:28.983   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:22:28.983   757   802 D SplashScreenView: Branding: view: android.view.View{3549486 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:22:28.984   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:22:28.984   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:22:29.039  1017  1017 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-07 04:22:29.063  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: PRE_ON_CREATE
+12-07 04:22:29.063  6909  6909 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-07 04:22:29.245   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-07 04:22:29.279  6909  6909 I MediaController: Init 2cf2b87 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:22:29.371  1017  1776 D EGL_emulation: app_time_stats: avg=234.78ms min=29.59ms max=527.07ms count=5
+12-07 04:22:29.408   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f510
+12-07 04:22:29.413  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: CREATED
+12-07 04:22:29.414  6909  6909 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.archiekuo.localmusic.MainActivity@7ce5d33
+12-07 04:22:29.414   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1490
+12-07 04:22:29.415  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: STARTED
+12-07 04:22:29.416  6909  6909 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.archiekuo.localmusic.MainActivity@7ce5d33
+12-07 04:22:29.454  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: RESUMED
+12-07 04:22:29.454  6909  6909 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.archiekuo.localmusic.MainActivity@7ce5d33
+12-07 04:22:29.494   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1490
+12-07 04:22:29.494   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f510
+12-07 04:22:29.509  6909  7301 W Parcel  : Expecting binder but got null!
+12-07 04:22:29.566  6909  6909 I ExoPlayerImpl: Init d48047f [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:22:29.646   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-07 04:22:29.653   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f690
+12-07 04:22:29.656   126   126 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-07 04:22:29.656   488  1940 W Gralloc4: allocator 4.x is not supported
+12-07 04:22:29.738  6909  6909 I MediaSessionImpl: Init f785495 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:22:29.740  6909  6909 W MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+12-07 04:22:29.747   952   952 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-07 04:22:29.753   952   952 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-07 04:22:29.753   952   952 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-07 04:22:29.753   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:22:29.753   952   952 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-07 04:22:29.753   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=51070, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+12-07 04:22:29.753   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-07 04:22:29.753   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:22:29.754   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-07 04:22:29.776   952   952 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-07 04:22:29.776   952   952 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-07 04:22:29.776   952   952 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-07 04:22:29.812   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:22:29.813   952   952 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-07 04:22:29.813   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=51070, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+12-07 04:22:29.814   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-07 04:22:29.814   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:22:29.814   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-07 04:22:29.814   952   952 D MediaPlayerList: onActiveSessionsChanged: controller: com.archiekuo.localmusic
+12-07 04:22:29.815   952   952 D MediaPlayerList: Already have a controller for the player: com.archiekuo.localmusic, updating instead
+12-07 04:22:29.819  1696  1696 I A       : Constructor was called
+12-07 04:22:29.836  1696  1696 I A       : No savedInstanceState.
+12-07 04:22:29.872  1696  1696 I A       : makeRequest: subscribing to new source
+12-07 04:22:29.884  1696  2108 W A       : Couldn't calculate ClientInstanceId, no account name
+12-07 04:22:29.889  1696  1696 I A       : OnCreate Was Called
+12-07 04:22:29.890  1696  1696 I A       : getMinusOnePromotion
+12-07 04:22:29.891   488  7669 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-07 04:22:29.944   488  7669 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-07 04:22:29.944  1433  6714 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:29.947   488  7669 D EGL_emulation: eglCreateContext: 0x71c9e55bac90: maj 3 min 0 rcv 3
+12-07 04:22:29.949   488  7669 D EGL_emulation: eglMakeCurrent: 0x71c9e55bac90: ver 3 0 (tinfo 0x71cbf13fb180) (first time)
+12-07 04:22:29.956   488  1940 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-07 04:22:29.969   291  1166 I EffectsFactory: EffectCreate() create_effect
+12-07 04:22:29.974  1433  1433 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:29.978  1433  1433 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.000  1433  1433 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-07 04:22:30.000  1433  1433 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.002  1433  1433 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.003  1433  1433 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.008  1433  1433 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@ef1b052 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.009   291  1166 I EffectsFactory: EffectCreate() create_effect
+12-07 04:22:30.016   291   352 I EffectsFactory: EffectCreate() create_effect
+12-07 04:22:30.023  6909  6909 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-07 04:22:30.026  1433  1433 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@ef1b052 added [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.026  1433  1433 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4981 [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.026  1433  1433 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4981 millis [CONTEXT enable_persistent_logger=true ]
+12-07 04:22:30.027  6909  6909 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-07 04:22:30.050  1696  2174 I A       : #enqueuePeriodicJob: running = false
+12-07 04:22:30.061  1696  2185 I A       : loading data on surface MinusOne.
+12-07 04:22:30.108   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3590
+12-07 04:22:30.108   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1af0
+12-07 04:22:30.109  1696  1696 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-07 04:22:30.120  1696  1696 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=128, right=0, bottom=63}
+12-07 04:22:30.120  1696  1696 I A       : onApplyWindowInsets: Adjusting for display cutouts. Safe insets: left=0, top=128, right=0, bottom=0
+12-07 04:22:30.120  1696  1696 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=128, right=0, bottom=63}
+12-07 04:22:30.171  6479  6500 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-07 04:22:30.173  6479  6500 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:30.185  6909  6951 I OpenGLRenderer: Davey! duration=749ms; Flags=1, FrameTimelineVsyncId=12839, IntendedVsync=274752777893, Vsync=275336111203, InputEventId=0, HandleInputStart=275349739362, AnimationStart=275349741907, PerformTraversalsStart=275349742357, DrawStart=275413533973, FrameDeadline=274769444559, FrameInterval=275349691773, FrameStartTime=16666666, SyncQueued=275485449156, SyncStart=275485753784, IssueDrawCommandsStart=275485782919, SwapBuffers=275486875066, FrameCompleted=275502909446, DequeueBufferDuration=3626, QueueBufferDuration=1305626, GpuCompleted=275502909446, SwapBuffersCompleted=275493988418, DisplayPresentTime=4575657222464138478, CommandSubmissionCompleted=275486875066,
+12-07 04:22:30.236  6909  6909 I MediaController: Init 2dfb1fc [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:22:30.238   488  1940 W InputManager-JNI: Input channel object 'a7979de Splash Screen com.archiekuo.localmusic (client)' was disposed without first being removed with the input manager!
+12-07 04:22:30.252  1696  1696 W A       : Could not collect restore state: The DisplayCoordinator's controller has not taken over yet.
+12-07 04:22:30.265  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:22:30.266  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:22:30.266  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.archiekuo.localmusic fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:22:30.267  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:22:30.270  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a07d0
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a19d0
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a19d0
+12-07 04:22:30.271   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:22:30.278   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:22:30.282   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:22:30.292  1017  1997 D OneSearchSuggestProvider: Shut down the binder channel
+12-07 04:22:30.302  6479  6500 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:30.302  6479  6500 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-07 04:22:30.322   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f030
+12-07 04:22:30.325   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2690
+12-07 04:22:30.338   757   812 D EGL_emulation: app_time_stats: avg=1744.90ms min=1744.90ms max=1744.90ms count=1
+12-07 04:22:30.348  6479  6500 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-07 04:22:30.409   757   812 D EGL_emulation: app_time_stats: avg=1801.73ms min=1801.73ms max=1801.73ms count=1
+12-07 04:22:30.412   488   508 W ziparchive: Unable to open '/data/app/~~15zEgQ2H80HMiJyQDl3D3w==/com.archiekuo.localmusic-X0zlEH0io6EOKCx2d9da5w==/base.dm': No such file or directory
+12-07 04:22:30.427   488   508 I ActivityTaskManager: Displayed com.archiekuo.localmusic/.MainActivity: +1s227ms
+12-07 04:22:30.461  6479  6749 D TrafficStats: tagSocket(189) with statsTag=0x1065fff, statsUid=10145
+12-07 04:22:30.483  6479  6500 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-07 04:22:30.484  6479  6500 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:30.485  6479  6500 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:30.485  6479  6500 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-07 04:22:30.486  6479  6500 I FontLog : Pulling font file for id = 3, cache size = 3 [CONTEXT service_id=132 ]
+12-07 04:22:30.496  1696  2108 W SQLiteLog: (28) double-quoted string literal: "MAIN_FEED"
+12-07 04:22:30.510  1696  2108 W SQLiteLog: (28) double-quoted string literal: "Session::Current"
+12-07 04:22:30.512  1696  2108 W SQLiteLog: (28) double-quoted string literal: "MAIN_FEED"
+12-07 04:22:30.513  1696  2108 W SQLiteLog: (28) double-quoted string literal: "Session::Current"
+12-07 04:22:30.516  1696  2174 I A       : #scheduledRefresh: enable_prod_refresh is true but we have no valid refresh schedule
+12-07 04:22:30.532  1696  2108 W A       : Didn't find the session (MAIN_FEED, true)
+12-07 04:22:30.533  1696  2112 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-07 04:22:30.540  1696  2108 W A       : Didn't find the session (MAIN_FEED, false)
+12-07 04:22:30.541  1696  2249 I A       : Using proto config with mendel
+12-07 04:22:30.545  6479  6479 W SystemServiceRegistry: No service published for: persistent_data_block
+12-07 04:22:30.547  1696  2185 I A       : Creating in-process transport to InProcessServerAddress[com.google.android.googlequicksearchbox/OnDeviceServer[Hash:127107327]]
+12-07 04:22:30.551  1696  2174 W A       : RenderableStreamDataSource#loadData - failed precheck
+12-07 04:22:30.551  1696  2174 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@bd2a761)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-07 04:22:30.551  1696  2174 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-07 04:22:30.551  1696  2174 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-07 04:22:30.551  1696  2174 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-07 04:22:30.551  1696  2174 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-07 04:22:30.551  1696  2174 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-07 04:22:30.551  1696  2174 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-07 04:22:30.551  1696  2174 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-07 04:22:30.551  1696  2174 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-07 04:22:30.555  6530  6530 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-07 04:22:30.555  6530  6530 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-07 04:22:30.561  1696  2249 I A       : Using proto config with mendel
+12-07 04:22:30.563  1696  2327 I PBSessionCacheImpl: Deleted sessionId[7460883499952612] from persistence.
+12-07 04:22:30.569  1696  2249 W SearchServiceCore: Abort, client detached.
+12-07 04:22:30.570  1696  2249 E AttachedClient: Dropping clientEvent = 100 coming from client[7460883499952610]
+12-07 04:22:30.571  1696  2249 E AttachedClient: Dropping clientEvent = 100 coming from client[7460883499952610]
+12-07 04:22:30.571  1696  2249 E AttachedClient: Dropping clientEvent = 114 coming from client[7460883499952610]
+12-07 04:22:30.571  1696  2249 E AttachedClient: Dropping clientEvent = 297 coming from client[7460883499952610]
+12-07 04:22:30.572  1696  2249 E AttachedClient: Dropping clientEvent = 100 coming from client[7460883499952610]
+12-07 04:22:30.572  1696  2249 E AttachedClient: Dropping clientEvent = 114 coming from client[7460883499952610]
+12-07 04:22:30.572  1696  2249 E AttachedClient: Dropping clientEvent = 114 coming from client[7460883499952610]
+12-07 04:22:30.574  1696  2249 E AttachedClient: Dropping clientEvent = 114 coming from client[7460883499952610]
+12-07 04:22:30.575  1696  2185 I A       : GMSCore Auth returned 0 accounts.
+12-07 04:22:30.576  1696  2185 I A       : GoogleOwnersProvider returned 0 accounts.
+12-07 04:22:30.591  1696  2185 I A       : group apa_head_suggest present without account in *
+12-07 04:22:30.592  1696  2185 I A       : incrementApaDataDownloadStoreStatus(latency = PT0.025S, appVersion = 13.17.16.23, status = OK, locale = *, fileGroupnames = apa_head_suggest, accountScoped = false, localGroupsAvailable = false, timeSinceSearchBoot = Optional[PT3M53.273S] (ONE_TO_FIVE_MINUTES), timeSinceDataDownloadInit = PT0.001S (ZERO_TO_TWO_SECONDS))
+12-07 04:22:30.605  6479  6749 D TrafficStats: tagSocket(193) with statsTag=0x1065fff, statsUid=10143
+12-07 04:22:30.645  1017  1035 I s.nexuslauncher: oneway function results for code 2 on binder at 0x71c975603290 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-07 04:22:30.720  6479  6749 D TrafficStats: tagSocket(186) with statsTag=0x1065fff, statsUid=10138
+12-07 04:22:30.878  1594  2276 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:30.910  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-07 04:22:30.912  6479  6522 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-07 04:22:30.925  1832  1832 V ContactsProvider: Scheduled notifyChange started.
+12-07 04:22:30.927   952   952 D BluetoothPbapService:  onChange on contact uri
+12-07 04:22:30.949   952  7679 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-07 04:22:30.958  6909  6933 D BufferPoolAccessor2.0: bufferpool2 0x71ca355b5048 : 0(0 size) total buffers - 0(0 size) used buffers - 1680/1685 (recycle/alloc) - 5/1681 (fetch/transfer)
+12-07 04:22:30.958  6909  6933 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-07 04:22:30.958   440   795 D BufferPoolAccessor2.0: bufferpool2 0x7c3144ed4348 : 0(0 size) total buffers - 0(0 size) used buffers - 1675/1679 (recycle/alloc) - 5/1679 (fetch/transfer)
+12-07 04:22:30.959   440   795 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-07 04:22:30.964  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:5 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-07 04:22:30.969  6479  6522 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:5 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-07 04:22:30.992  6479  6749 D TrafficStats: tagSocket(202) with statsTag=0x1065fff, statsUid=10111
+12-07 04:22:31.404  6479  6486 I .gms.persistent: Background young concurrent copying GC freed 328655(14MB) AllocSpace objects, 46(1740KB) LOS objects, 34% free, 24MB/37MB, paused 31us,17us total 135.899ms
+12-07 04:22:31.441  6909  7301 D EGL_emulation: app_time_stats: avg=212.38ms min=45.25ms max=654.05ms count=6
+12-07 04:22:32.215  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:32.215  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:32.215  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:32.215  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:32.215  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:32.215  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:32.215  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:32.215  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:32.215  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:32.215  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:32.249  1594  2276 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:32.269  6479  6522 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 277 [CONTEXT service_id=218 ]
+12-07 04:22:32.273  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 277 [CONTEXT service_id=218 ]
+12-07 04:22:32.486  6909  7301 D EGL_emulation: app_time_stats: avg=110.76ms min=27.79ms max=556.34ms count=9
+12-07 04:22:32.549  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 6515 uptime_millis: 6515 exec_start_elapsed_seconds: 271 [CONTEXT service_id=218 ]
+12-07 04:22:32.951  1594  2051 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:32.991  6479  7588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 278 [CONTEXT service_id=218 ]
+12-07 04:22:32.994  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 278 [CONTEXT service_id=218 ]
+12-07 04:22:33.125   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:22:33.327   757   802 D SplashScreenView: Build android.window.SplashScreenView{74a7fb1 V.E...... ......ID 0,0-0,0}
+12-07 04:22:33.327   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:22:33.327   757   802 D SplashScreenView: Branding: view: android.view.View{1867c96 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:22:33.351  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: PAUSED
+12-07 04:22:33.351  6909  6909 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.archiekuo.localmusic.MainActivity@7ce5d33
+12-07 04:22:33.352   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:22:33.398  7393  7415 W Parcel  : Expecting binder but got null!
+12-07 04:22:33.454   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1730
+12-07 04:22:33.455   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99def0
+12-07 04:22:33.657   488   508 W ziparchive: Unable to open '/data/app/~~hcFk84ZG1X2k77cUW2AoaQ==/com.archiekuo.localmusic.test-l94IrNhH5J0ljQx6uAVaiw==/base.dm': No such file or directory
+12-07 04:22:33.657   488   508 I ActivityTaskManager: Displayed com.archiekuo.localmusic.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +342ms
+12-07 04:22:33.683   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ec70
+12-07 04:22:33.683   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2ed0
+12-07 04:22:33.683   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99e850
+12-07 04:22:33.684   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99e850
+12-07 04:22:33.769  1017  1017 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-07 04:22:33.772  1696  1696 I A       : StreamFragmentPeer#onPending
+12-07 04:22:33.773  1696  1696 I A       : #fetchAndStoreData() on surface MinusOne.
+12-07 04:22:33.786  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: STOPPED
+12-07 04:22:33.786  6909  6909 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.archiekuo.localmusic.MainActivity@7ce5d33
+12-07 04:22:33.809   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:22:33.810   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:22:33.870  1017  1031 I s.nexuslauncher: NativeAlloc concurrent copying GC freed 31619(1404KB) AllocSpace objects, 3(260KB) LOS objects, 49% free, 6044KB/11MB, paused 35us,14us total 178.360ms
+12-07 04:22:33.883  6909  6909 I MediaController: Release 2cf2b87 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder]
+12-07 04:22:33.888  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@7ce5d33 in: DESTROYED
+12-07 04:22:33.888  6909  6909 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-07 04:22:33.893  1696  2174 W A       : Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-07 04:22:33.893  1696  2174 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@bd2a761)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-07 04:22:33.893  1696  2174 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-07 04:22:33.893  1696  2174 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-07 04:22:33.893  1696  2174 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-07 04:22:33.893  1696  2174 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-07 04:22:33.893  1696  2174 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-07 04:22:33.893  1696  2174 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-07 04:22:33.907   488  1620 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-07 04:22:33.970  1581  2015 I AiAiEcho: Predicting[0]:
+12-07 04:22:33.970  1581  2015 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-07 04:22:33.971  1581  2015 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-07 04:22:33.971  1581  2015 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-07 04:22:34.014   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1f70
+12-07 04:22:34.014   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1070
+12-07 04:22:34.014   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f6f0
+12-07 04:22:34.014   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1f70
+12-07 04:22:34.018  1017  1997 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=13, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@442ee49
+12-07 04:22:34.052  6909  6925 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@43e8c3e]
+12-07 04:22:34.136  1696  1696 W A       : Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+12-07 04:22:34.136  1696  1696 W A       : com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@bd2a761)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+12-07 04:22:34.136  1696  1696 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-07 04:22:34.136  1696  1696 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-07 04:22:34.136  1696  1696 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-07 04:22:34.136  1696  1696 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-07 04:22:34.136  1696  1696 W A       : Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@bd2a761)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-07 04:22:34.136  1696  1696 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-07 04:22:34.136  1696  1696 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-07 04:22:34.136  1696  1696 W A       : 	... 9 more
+12-07 04:22:34.146   488  2191 W InputManager-JNI: Input channel object '54cad54 com.archiekuo.localmusic/com.archiekuo.localmusic.MainActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:22:34.180   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f690
+12-07 04:22:34.190  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:34.191  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:34.191  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:34.198  1696  1696 W FontsContract: Platform version of downloadable fonts is deprecated. Please use androidx version instead.
+12-07 04:22:34.208  6479  6675 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-07 04:22:34.209   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a00b0
+12-07 04:22:34.209   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99eeb0
+12-07 04:22:34.240  6479  6675 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:34.242  6479  6675 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-07 04:22:34.242  6479  6675 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-07 04:22:34.253  6909  6925 I TestRunner: finished: l_settingsArrowsReorder(com.archiekuo.localmusic.UiFlowTest)

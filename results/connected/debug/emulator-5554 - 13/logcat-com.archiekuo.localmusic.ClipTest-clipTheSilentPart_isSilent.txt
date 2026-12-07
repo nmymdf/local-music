@@ -1,0 +1,195 @@
+12-07 04:21:30.704  6909  6925 I TestRunner: started: clipTheSilentPart_isSilent(com.archiekuo.localmusic.ClipTest)
+12-07 04:21:30.878  6479  6623 I Nearby  : [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-07 04:21:30.879  6479  6623 D BluetoothAdapter: isLeEnabled(): ON
+12-07 04:21:30.900   952  1276 D BtGatt.GattService: stopScan() - queue size =2
+12-07 04:21:30.915   488   499 I system_server: Background young concurrent copying GC freed 905947(29MB) AllocSpace objects, 15(300KB) LOS objects, 51% free, 22MB/46MB, paused 68us,59us total 163.181ms
+12-07 04:21:30.918   952  1254 D BtGatt.ScanManager: handling stopping scan  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.google.uid.shared:10120]]
+12-07 04:21:30.918   952  1254 D BtGatt.ScanManager: stop gattClientScanNative
+12-07 04:21:30.923  6909  6925 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-07 04:21:30.930   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(154)] Scan in shim layer stopped
+12-07 04:21:30.932   952  1260 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:190 unregister_client: Client unregistered
+12-07 04:21:30.932   952  1260 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:194 unregister_client: Cancelled address rotation alarm
+12-07 04:21:30.936   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(174)] ScanFilterParamSetup in shim layer
+12-07 04:21:30.936   952  1213 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-07 04:21:30.936   952  1213 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-07 04:21:30.936   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(174)] ScanFilterParamSetup in shim layer
+12-07 04:21:30.936   952  1213 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-07 04:21:30.936   952  1213 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-07 04:21:30.936   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(174)] ScanFilterParamSetup in shim layer
+12-07 04:21:30.936   952  1213 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-07 04:21:30.936   952  1213 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-07 04:21:30.936   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(174)] ScanFilterParamSetup in shim layer
+12-07 04:21:30.936   952  1213 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-07 04:21:30.936   952  1213 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-07 04:21:30.936   952  1254 I bt_stack: [INFO:le_scanning_manager.cc(174)] ScanFilterParamSetup in shim layer
+12-07 04:21:30.936   952  1213 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-07 04:21:30.936   952  1213 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-07 04:21:30.936   952  1254 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-07 04:21:30.936   952  1254 D BtGatt.ScanManager: configureRegularScanParams() - queue empty, scan stopped
+12-07 04:21:30.938   952  1276 D ActivityAttributionService: notifyActivityAttributionInfo UID=1002 packageName=com.google.android.bluetooth deviceAddress=no_active_device_address
+12-07 04:21:30.938   952  1276 I bt_btif : packages/modules/Bluetooth/system/btif/src/bluetooth.cc:465 get_profile_interface: get_profile_interface: id = activity_attribution
+12-07 04:21:30.939   952  1276 D BtGatt.GattService: unregisterScanner() - scannerId=2
+12-07 04:21:30.939   952  1276 I bt_stack: [INFO:le_scanning_manager.cc(148)] Unregister in shim layer, scanner_id:2
+12-07 04:21:30.940  6479  6623 I Nearby  : [MBleClient] M hardware scan: 1 clients, scanMode= OPPORTUNISTIC, filters size = 5 [CONTEXT service_id=49 ]
+12-07 04:21:30.940  6479  6623 D BluetoothAdapter: isLeEnabled(): ON
+12-07 04:21:30.945   952  1276 D BtGatt.GattService: registerScanner() - UUID=db3bb83d-a1e5-455b-9c93-4569be418af5
+12-07 04:21:30.946   952  1276 I bt_stack: [INFO:le_scanning_manager.cc(141)] RegisterScanner in shim layer
+12-07 04:21:30.947   952  1213 D BtGatt.GattService: onScannerRegistered() - UUID=db3bb83d-a1e5-455b-9c93-4569be418af5, scannerId=2, status=0
+12-07 04:21:30.947  6479  6498 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+12-07 04:21:30.955   952  1276 D BtGatt.GattService: start scan with filters
+12-07 04:21:30.960   952  1276 D BtGatt.GattService: enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=224, mManufacturerData=[0, 0, 0], mManufacturerDataMask=[0, 0, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fef3-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000feaa-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fea0-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=76, mManufacturerData=[2, 21], mManufacturerDataMask=[-1, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null]])
+12-07 04:21:30.960  6909  6927 D CCodec  : allocate(c2.android.mp3.decoder)
+12-07 04:21:30.963   952  1276 D BtGatt.ScanManager: startScan()  [ScanClient scanModeApp -1 scanModeUsed -1 [appScanStats com.google.uid.shared:10120]]
+12-07 04:21:30.964   952  1254 D BtGatt.ScanManager: handling starting scan
+12-07 04:21:30.964   952  1276 D ActivityAttributionService: notifyActivityAttributionInfo UID=1002 packageName=com.google.android.bluetooth deviceAddress=no_active_device_address
+12-07 04:21:30.965   952  1276 I bt_btif : packages/modules/Bluetooth/system/btif/src/bluetooth.cc:465 get_profile_interface: get_profile_interface: id = activity_attribution
+12-07 04:21:30.970  6909  6927 I Codec2Client: Available Codec2 services: "default" "software"
+12-07 04:21:30.982  6909  6927 I CCodec  : setting up 'default' as default (vendor) store
+12-07 04:21:31.023   440   817 V C2Store : in init
+12-07 04:21:31.023   440   817 V C2Store : loading dll
+12-07 04:21:31.043  6909  6927 I CCodec  : Created component [c2.android.mp3.decoder]
+12-07 04:21:31.045  6909  6927 D CCodecConfig: read media type: audio/mpeg
+12-07 04:21:31.048  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-07 04:21:31.049  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-07 04:21:31.050  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-07 04:21:31.050  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-07 04:21:31.051  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-07 04:21:31.051  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-07 04:21:31.052  6909  6927 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-07 04:21:31.053  6909  6927 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:21:31.053  6909  6927 D CCodecConfig: c2 config diff is Dict {
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-07 04:21:31.053  6909  6927 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-07 04:21:31.053  6909  6927 D CCodecConfig: }
+12-07 04:21:31.055  6909  6927 D MediaCodec: flushMediametrics
+12-07 04:21:31.056  6909  6927 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-07 04:21:31.057  6909  6927 D CCodecConfig: no c2 equivalents for track-id
+12-07 04:21:31.057  6909  6927 D CCodecConfig: no c2 equivalents for durationUs
+12-07 04:21:31.057  6909  6927 D CCodecConfig: no c2 equivalents for flags
+12-07 04:21:31.058  6909  6927 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
+12-07 04:21:31.059  6909  6927 W Codec2Client: query -- param skipped: index = 1107298332.
+12-07 04:21:31.059  6909  6927 D CCodec  : encoding statistics level = 0
+12-07 04:21:31.059  6909  6927 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-07 04:21:31.059  6909  6927 D CCodec  :   int32_t bitrate = 128000
+12-07 04:21:31.059  6909  6927 D CCodec  :   int32_t channel-count = 2
+12-07 04:21:31.059  6909  6927 D CCodec  :   int32_t max-input-size = 8192
+12-07 04:21:31.059  6909  6927 D CCodec  :   string mime = "audio/mpeg"
+12-07 04:21:31.059  6909  6927 D CCodec  :   int32_t sample-rate = 44100
+12-07 04:21:31.059  6909  6927 D CCodec  : }
+12-07 04:21:31.060  6909  6927 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-07 04:21:31.060  6909  6927 D CCodec  :   int32_t channel-count = 2
+12-07 04:21:31.060  6909  6927 D CCodec  :   string mime = "audio/raw"
+12-07 04:21:31.060  6909  6927 D CCodec  :   int32_t sample-rate = 44100
+12-07 04:21:31.060  6909  6927 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-07 04:21:31.060  6909  6927 D CCodec  : }
+12-07 04:21:31.060  6909  6927 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:21:31.062  6909  6927 W Codec2Client: query -- param skipped: index = 1342179345.
+12-07 04:21:31.063  6909  6927 W Codec2Client: query -- param skipped: index = 2415921170.
+12-07 04:21:31.063  6909  6927 D C2Store : Using DMABUF Heaps
+12-07 04:21:31.065  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-07 04:21:31.067   488   516 D BufferPoolAccessor2.0: bufferpool2 0x71ca356208c8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/18 (fetch/transfer)
+12-07 04:21:31.068   488   841 D BufferPoolAccessor2.0: bufferpool2 0x71ca3561ca58 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/24 (fetch/transfer)
+12-07 04:21:31.068   488   727 D BufferPoolAccessor2.0: bufferpool2 0x71ca35640c78 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/26 (fetch/transfer)
+12-07 04:21:31.069   488   854 D BufferPoolAccessor2.0: bufferpool2 0x71ca35640338 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/24 (fetch/transfer)
+12-07 04:21:31.070   757  1170 D BufferPoolAccessor2.0: bufferpool2 0x71ca355c0de8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/36 (fetch/transfer)
+12-07 04:21:31.070   757  1170 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca355c0de8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 36, 83% unfetched
+12-07 04:21:31.070   757  1170 D BufferPoolAccessor2.0: bufferpool2 0x71ca355bbcf8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/38 (fetch/transfer)
+12-07 04:21:31.071   757  1170 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca355bbcf8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 38, 84% unfetched
+12-07 04:21:31.071   757  1170 D BufferPoolAccessor2.0: bufferpool2 0x71ca355bc638 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/18 (fetch/transfer)
+12-07 04:21:31.071   757  1170 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca355bc638 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 18, 67% unfetched
+12-07 04:21:31.072   488   516 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca356208c8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 18, 67% unfetched
+12-07 04:21:31.073   488   516 D BufferPoolAccessor2.0: bufferpool2 0x71ca35620678 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/34 (fetch/transfer)
+12-07 04:21:31.073   488   516 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca35620678 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 34, 85% unfetched
+12-07 04:21:31.073   488   841 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca3561ca58 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 24, 75% unfetched
+12-07 04:21:31.074   488   727 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca35640c78 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 26, 77% unfetched
+12-07 04:21:31.074   488   854 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca35640338 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 24, 79% unfetched
+12-07 04:21:31.075   488   516 D BufferPoolAccessor2.0: bufferpool2 0x71ca35622b78 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/34 (fetch/transfer)
+12-07 04:21:31.075   488   516 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71ca35622b78 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 34, 82% unfetched
+12-07 04:21:31.076  6909  6927 I CCodecBufferChannel: [c2.android.mp3.decoder#671] Created output block pool with allocatorID 16 => poolID 26 - OK
+12-07 04:21:31.076  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] Configured output block pool ids 26 => OK
+12-07 04:21:31.079  6909  6927 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-07 04:21:31.080   440  6935 D SimpleC2Component: Using output block pool with poolID 26 => got 26 - 0
+12-07 04:21:31.088   440  6935 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-07 04:21:31.165  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] MediaCodec discarded an unknown buffer
+12-07 04:21:31.165  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] MediaCodec discarded an unknown buffer
+12-07 04:21:31.165  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] MediaCodec discarded an unknown buffer
+12-07 04:21:31.165  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] MediaCodec discarded an unknown buffer
+12-07 04:21:31.165  6909  6927 D CCodecBufferChannel: [c2.android.mp3.decoder#671] MediaCodec discarded an unknown buffer
+12-07 04:21:31.171  6909  6927 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.171   440  1172 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.172  6909  6927 D MediaCodec: flushMediametrics
+12-07 04:21:31.173   440  1172 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.173  6909  6927 D MediaCodec: flushMediametrics
+12-07 04:21:31.174   440  1172 V C2Store : in ~ComponentModule
+12-07 04:21:31.174   440  1172 V C2Store : unloading dll
+12-07 04:21:31.179  6909  6925 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-07 04:21:31.180  6909  6939 D CCodec  : allocate(c2.android.mp3.decoder)
+12-07 04:21:31.181  6909  6939 I CCodec  : setting up 'default' as default (vendor) store
+12-07 04:21:31.182   440  1172 V C2Store : in init
+12-07 04:21:31.182   440  1172 V C2Store : loading dll
+12-07 04:21:31.184  6909  6939 I CCodec  : Created component [c2.android.mp3.decoder]
+12-07 04:21:31.184  6909  6939 D CCodecConfig: read media type: audio/mpeg
+12-07 04:21:31.186  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-07 04:21:31.186  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-07 04:21:31.187  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-07 04:21:31.187  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-07 04:21:31.187  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-07 04:21:31.188  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-07 04:21:31.188  6909  6939 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-07 04:21:31.190  6909  6939 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:21:31.190  6909  6939 D CCodecConfig: c2 config diff is Dict {
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-07 04:21:31.190  6909  6939 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-07 04:21:31.190  6909  6939 D CCodecConfig: }
+12-07 04:21:31.191  6909  6939 D MediaCodec: flushMediametrics
+12-07 04:21:31.191  6909  6939 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-07 04:21:31.192  6909  6939 D CCodecConfig: no c2 equivalents for track-id
+12-07 04:21:31.192  6909  6939 D CCodecConfig: no c2 equivalents for durationUs
+12-07 04:21:31.192  6909  6939 D CCodecConfig: no c2 equivalents for flags
+12-07 04:21:31.193  6909  6939 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 192000
+12-07 04:21:31.193  6909  6939 W Codec2Client: query -- param skipped: index = 1107298332.
+12-07 04:21:31.194  6909  6939 D CCodec  : encoding statistics level = 0
+12-07 04:21:31.194  6909  6939 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-07 04:21:31.194  6909  6939 D CCodec  :   int32_t bitrate = 192000
+12-07 04:21:31.194  6909  6939 D CCodec  :   int32_t channel-count = 2
+12-07 04:21:31.194  6909  6939 D CCodec  :   int32_t max-input-size = 8192
+12-07 04:21:31.194  6909  6939 D CCodec  :   string mime = "audio/mpeg"
+12-07 04:21:31.194  6909  6939 D CCodec  :   int32_t sample-rate = 44100
+12-07 04:21:31.194  6909  6939 D CCodec  : }
+12-07 04:21:31.195  6909  6939 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-07 04:21:31.195  6909  6939 D CCodec  :   int32_t channel-count = 2
+12-07 04:21:31.195  6909  6939 D CCodec  :   string mime = "audio/raw"
+12-07 04:21:31.195  6909  6939 D CCodec  :   int32_t sample-rate = 44100
+12-07 04:21:31.195  6909  6939 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-07 04:21:31.195  6909  6939 D CCodec  : }
+12-07 04:21:31.196  6909  6939 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:21:31.197  6909  6939 W Codec2Client: query -- param skipped: index = 1342179345.
+12-07 04:21:31.197  6909  6939 W Codec2Client: query -- param skipped: index = 2415921170.
+12-07 04:21:31.198  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-07 04:21:31.198  6909  6939 I CCodecBufferChannel: [c2.android.mp3.decoder#649] Created output block pool with allocatorID 16 => poolID 27 - OK
+12-07 04:21:31.199  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] Configured output block pool ids 27 => OK
+12-07 04:21:31.201   440  6940 D SimpleC2Component: Using output block pool with poolID 27 => got 27 - 0
+12-07 04:21:31.202   440  6940 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-07 04:21:31.228  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] MediaCodec discarded an unknown buffer
+12-07 04:21:31.229  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] MediaCodec discarded an unknown buffer
+12-07 04:21:31.229  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] MediaCodec discarded an unknown buffer
+12-07 04:21:31.230  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] MediaCodec discarded an unknown buffer
+12-07 04:21:31.230  6909  6939 D CCodecBufferChannel: [c2.android.mp3.decoder#649] MediaCodec discarded an unknown buffer
+12-07 04:21:31.248  6909  6939 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.249   440   821 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.249   440   821 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 04:21:31.250   440   821 V C2Store : in ~ComponentModule
+12-07 04:21:31.250   440   821 V C2Store : unloading dll
+12-07 04:21:31.254  6909  6939 D MediaCodec: flushMediametrics
+12-07 04:21:31.255  6909  6939 D MediaCodec: flushMediametrics
+12-07 04:21:31.258  6909  6925 I TestRunner: finished: clipTheSilentPart_isSilent(com.archiekuo.localmusic.ClipTest)

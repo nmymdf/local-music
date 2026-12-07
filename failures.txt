@@ -1,0 +1,16 @@
+870-Starting 24 tests on emulator-5554 - 13
+871-
+872:emulator-5554 - 13 Tests 10/24 completed. (0 skipped) (0 failed)
+873:emulator-5554 - 13 Tests 11/24 completed. (0 skipped) (0 failed)
+874:emulator-5554 - 13 Tests 12/24 completed. (0 skipped) (0 failed)
+875:emulator-5554 - 13 Tests 13/24 completed. (0 skipped) (0 failed)
+876:emulator-5554 - 13 Tests 16/24 completed. (0 skipped) (0 failed)
+877:emulator-5554 - 13 Tests 18/24 completed. (0 skipped) (0 failed)
+878:emulator-5554 - 13 Tests 19/24 completed. (0 skipped) (0 failed)
+879:emulator-5554 - 13 Tests 21/24 completed. (0 skipped) (0 failed)
+880:emulator-5554 - 13 Tests 23/24 completed. (0 skipped) (0 failed)
+881-Finished 24 tests on emulator-5554 - 13
+882-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796617129422.json
+883-
+884-BUILD SUCCESSFUL in 4m 58s
+885-69 actionable tasks: 69 executed

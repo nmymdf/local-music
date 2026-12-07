@@ -1,0 +1,101 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.archiekuo.localmusic"
+    test_package: "com.archiekuo.localmusic.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.archiekuo.localmusic/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/local-music/local-music/app/build/outputs/apk/debug/app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/local-music/local-music/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/local-music/local-music/app/build/outputs/apk/debug/app-debug.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/local-music/local-music/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/01-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/01-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/02-new-list.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/02-new-list.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/03-list-created.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/03-list-created.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/04-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/04-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/05-clip-screen.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/05-clip-screen.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/06-clip-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/06-clip-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/07-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/07-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/08-order-panel.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/08-order-panel.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/09-order-panel-after.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/09-order-panel-after.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/10-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/10-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/11-ab.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/11-ab.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/12-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/12-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/13-credit.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/13-credit.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/14-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/14-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/15-folders-selected.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/15-folders-selected.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/16-folders-delete-confirm.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/16-folders-delete-confirm.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/17-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/17-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/18-song-menu.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/18-song-menu.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/19-queue.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/19-queue.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/20-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/20-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/21-folder-open-selected.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/21-folder-open-selected.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/22-folder-open-delete-confirm.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/22-folder-open-delete-confirm.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/23-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/23-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/24-edit.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/24-edit.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/25-edit-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/25-edit-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/26-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/26-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/27-tabs-before.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/27-tabs-before.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/28-tabs-after.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/28-tabs-after.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/29-tabs-artist.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/29-tabs-artist.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/30-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/30-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/31-fx.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/31-fx.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/32-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/32-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/33-songs.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/33-songs.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/34-playing-mini.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/34-playing-mini.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/35-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/35-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/36-player.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/36-player.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/37-player-repeat-one.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/37-player-repeat-one.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/38-scan-done.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/38-scan-done.png
+INFO: Copying /sdcard/Android/media/com.archiekuo.localmusic/additional_test_output/39-lyrics.png to /home/runner/work/local-music/local-music/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 13/39-lyrics.png
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.archiekuo.localmusic for device emulator-5554.
+INFO: Uninstalling com.archiekuo.localmusic.test for device emulator-5554.
+INFO: Execute com.archiekuo.localmusic.ClipTest.clipTheSilentPart_isSilent: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.waveformShowsSilenceThenTone: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.clipStartsExactlyAtRequestedTime: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.lameVersion: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.mp3ToMp3_lengthAndContent: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.rejectsBadRange: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.fadeMakesEdgesQuiet: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.monoSourceWorks: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.cancelStopsClip: PASSED
+INFO: Execute com.archiekuo.localmusic.ClipTest.m4aToMp3_lengthAndContent: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.f_newListFromPlus_emptyNameAndChips: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.h_clipFromMenu_savesMp3: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.l_settingsArrowsReorder: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.c_abRepeatSheet: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.k_creditNextToTitle: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.m_folderListSelectAndDeleteConfirm: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.g_songMenuQueueAndNext: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.n_folderInsideSelectAllAndDeleteConfirm: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.i_editDialogOpens: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.j_dragTabsToReorder: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.d_fxSheetSavesSettings: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.a_songsListAndPlay: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.b_playerScreenAndRepeatModes: PASSED
+INFO: Execute com.archiekuo.localmusic.UiFlowTest.e_lyricsSheetOpens: PASSED

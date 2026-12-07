@@ -1,0 +1,277 @@
+12-07 04:23:06.486  6909  6925 I TestRunner: started: j_dragTabsToReorder(com.archiekuo.localmusic.UiFlowTest)
+12-07 04:23:06.518   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(3)
+12-07 04:23:06.520  6909  6925 I UiAutomationPermGranter: Permission: android.permission.READ_MEDIA_AUDIO is already granted!
+12-07 04:23:06.522  6909  6925 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-07 04:23:06.536  6909  6925 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@d13553c]
+12-07 04:23:06.540  6909  6925 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-07 04:23:06.547  1696  1696 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-07 04:23:06.585   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(21)
+12-07 04:23:06.637   488   511 W InputManager-JNI: Input channel object '3acb213 Splash Screen com.archiekuo.localmusic.test (client)' was disposed without first being removed with the input manager!
+12-07 04:23:06.648   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a18b0
+12-07 04:23:06.652   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a18b0
+12-07 04:23:06.686   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(35)
+12-07 04:23:06.687  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:23:06.709   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f5d0
+12-07 04:23:06.712  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:23:06.712  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:23:06.712  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:23:06.734   488  2191 W InputManager-JNI: Input channel object '11cd568 com.archiekuo.localmusic.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:23:06.745  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:23:06.815   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1310
+12-07 04:23:06.815   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1970
+12-07 04:23:06.816   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0c50
+12-07 04:23:06.816   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0770
+12-07 04:23:06.816   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0c50
+12-07 04:23:06.830  1696  2249 I A       : Using proto config with mendel
+12-07 04:23:06.836  1696  2249 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-07 04:23:06.842  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: PRE_ON_CREATE
+12-07 04:23:06.842  6909  6909 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-07 04:23:06.852  6909  6909 I MediaController: Init c9c9696 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:23:06.855  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: CREATED
+12-07 04:23:06.859  6909  6909 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.archiekuo.localmusic.MainActivity@e40fc79
+12-07 04:23:06.862  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: STARTED
+12-07 04:23:06.863  6909  6909 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.archiekuo.localmusic.MainActivity@e40fc79
+12-07 04:23:06.874  1696  2249 I A       : Using proto config with mendel
+12-07 04:23:06.888   757   812 D EGL_emulation: app_time_stats: avg=2144.88ms min=2144.88ms max=2144.88ms count=1
+12-07 04:23:06.892  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: RESUMED
+12-07 04:23:06.892  6909  6909 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.archiekuo.localmusic.MainActivity@e40fc79
+12-07 04:23:06.895  6909  7301 W Parcel  : Expecting binder but got null!
+12-07 04:23:06.960  6909  6909 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-07 04:23:07.036   757   802 D SplashScreenView: Build android.window.SplashScreenView{a9f7807 V.E...... ......ID 0,0-0,0}
+12-07 04:23:07.036   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:23:07.036   757   802 D SplashScreenView: Branding: view: android.view.View{8e26d34 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:23:07.059   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:23:07.064   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(10)
+12-07 04:23:07.095  1017  1017 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-07 04:23:07.268   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(44)
+12-07 04:23:07.316   488   508 W ziparchive: Unable to open '/data/app/~~15zEgQ2H80HMiJyQDl3D3w==/com.archiekuo.localmusic-X0zlEH0io6EOKCx2d9da5w==/base.dm': No such file or directory
+12-07 04:23:07.318   488   508 I ActivityTaskManager: Displayed com.archiekuo.localmusic/.MainActivity: +653ms
+12-07 04:23:07.376   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:07.381   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:07.408   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(60)
+12-07 04:23:07.414   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a39b0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ebb0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ebb0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a39b0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ebb0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ebb0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a39b0
+12-07 04:23:07.415   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a39b0
+12-07 04:23:07.416   757   757 W ndroid.systemui: Long monitor contention with owner wmshell.splashscreen (801) at void android.view.WindowManagerGlobal.removeView(android.view.View, boolean)(WindowManagerGlobal.java:449) waiters=0 in void android.view.WindowManagerGlobal.removeView(android.view.View, boolean) for 444ms
+12-07 04:23:07.577   488  1546 W system_server: Long monitor contention with owner binder:488_14 (1911) at android.window.TaskSnapshot com.android.server.wm.ActivityTaskManagerService.takeTaskSnapshot(int)(ActivityTaskManagerService.java:3762) waiters=0 in void com.android.server.wm.Session.setOnBackInvokedCallbackInfo(android.view.IWindow, android.window.OnBackInvokedCallbackInfo) for 151ms
+12-07 04:23:07.585  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:23:07.593   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a01d0
+12-07 04:23:07.600   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(5)
+12-07 04:23:07.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:23:07.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.archiekuo.localmusic fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:23:07.607  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:23:07.614  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:23:07.634  1017  1997 D OneSearchSuggestProvider: Shut down the binder channel
+12-07 04:23:07.638  1017  1481 I s.nexuslauncher: oneway function results for code 2 on binder at 0x71c9756147b0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-07 04:23:07.638  1493  1755 I SP      : Successfully got manifest for kc_tflite_model-manifest: manifests:kc_tflite_model-20220919
+12-07 04:23:07.640   488  1868 W InputManager-JNI: Input channel object '944b6f4 Toast (client)' was disposed without first being removed with the input manager!
+12-07 04:23:07.652  1696  3031 I PBSessionCacheImpl: Deleted sessionId[7460883499952645] from persistence.
+12-07 04:23:07.671  1696  2249 W SearchServiceCore: Abort, client detached.
+12-07 04:23:07.672   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(5)
+12-07 04:23:07.673   757   801 W ndroid.systemui: Long monitor contention with owner main (757) at void android.view.WindowManagerGlobal.doRemoveView(android.view.ViewRootImpl)(WindowManagerGlobal.java:526) waiters=0 in void android.view.WindowManagerGlobal.removeView(android.view.View, boolean) for 176ms
+12-07 04:23:07.681   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1370
+12-07 04:23:07.681   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f9f0
+12-07 04:23:07.681   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2ed0
+12-07 04:23:07.691  1493  1755 I SP      : Successfully got manifest for next-word-predictor-manifest: manifests:next-word-predictor-20230317
+12-07 04:23:07.701  1493  1755 I SP      : Successfully got manifest for expressive_concepts_triggering-manifest: manifests:expressive_concepts_triggering-2022062400
+12-07 04:23:07.724  1493  1755 I SP      : Successfully got manifest for transformer_expression-manifest: manifests:transformer_expression-2023012522
+12-07 04:23:07.735   488  1733 W InputManager-JNI: Input channel object 'a75b6be Splash Screen com.archiekuo.localmusic (client)' was disposed without first being removed with the input manager!
+12-07 04:23:07.768   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1490
+12-07 04:23:07.769   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1670
+12-07 04:23:07.769   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1190
+12-07 04:23:07.769   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99ec70
+12-07 04:23:07.769   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1190
+12-07 04:23:07.874  1493  1755 I SP      : Syncing kc_tflite_model (20220919) with slices: [{tflite-kc-en_us_secagg-20220805_235142, m:*:*:*, fg}], metadata: false
+12-07 04:23:07.903   757   812 D EGL_emulation: app_time_stats: avg=987.21ms min=987.21ms max=987.21ms count=1
+12-07 04:23:08.018   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(12)
+12-07 04:23:08.020  1493  1755 I SP      : Scheduling job with delay of 0s for {m:b:u:l, fg}, 1 candidates
+12-07 04:23:08.028   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:08.028   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:08.036  1493  1493 I SuperpacksForegroundTaskService: SuperpacksForegroundTaskService.onStartCommand():41 SuperpacksForegroundTaskService.onStartCommand(): 1
+12-07 04:23:08.040  1493  1493 I SP      : ====> Starting job {m:b:u:l, fg}
+12-07 04:23:08.044  1493  1755 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 1 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 * {m:b:u:l, fg}
+12-07 04:23:08.046  1493  1755 I SP      : Syncing next-word-predictor (20230317) with slices: [tflite-nwp-be541314788c7304827a9710c3ac4edb], metadata: false
+12-07 04:23:08.048  1493  1755 I SP      : Syncing expressive_concepts_triggering (2022062400) with slices: [2022011819_en], metadata: false
+12-07 04:23:08.055  1493  1755 I SP      : Scheduling: job start ({m:b:u:l, fg}), 1 started, 0 paused, 0 scheduled, 1 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 @ * {m:b:u:l, fg}
+12-07 04:23:08.056  1493  1755 I SP      : Syncing transformer_expression (2023012522) with slices: [2023012316_en], metadata: false
+12-07 04:23:08.056  1493  1755 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/kc_triggering_model/tflite-kc-en_us_secagg-20220805_235142.zip to tflite-kc-en_us_secagg-20220805_235142.zip.fetched (constraints: m:b:u:l)
+12-07 04:23:08.058   285  7891 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10134 0}
+12-07 04:23:08.059   285  7892 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-07 04:23:08.059   285  7892 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x796ad28e0150
+12-07 04:23:08.060   285  7892 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-07 04:23:08.063   285  7893 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-07 04:23:08.063   285  7893 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x796ac28d9430
+12-07 04:23:08.063   285  7893 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-07 04:23:08.064  1493  7890 D TrafficStats: tagSocket(151) with statsTag=0xffffffff, statsUid=-1
+12-07 04:23:08.077  1493  1755 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+12-07 04:23:08.079  1493  1493 I SpBackgroundTask: SuperpacksBackgroundJobService.onStartJob():23 onStartJob: android.app.job.JobParameters@1deea61
+12-07 04:23:08.080  1493  1493 I SP      : ====> Starting job {m:b:u:l, bg}
+12-07 04:23:08.082  1493  1755 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 2 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 @ {m:b:u:l, fg}, next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb * {m:b:u:l, bg}
+12-07 04:23:08.097  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-07 04:23:08.097  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-07 04:23:08.098  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-07 04:23:08.099  1493  1755 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 2 candidates
+12-07 04:23:08.102  1493  1755 I SP      : Scheduling: download registered, 0 started, 0 paused, 2 scheduled, 3 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 @ {m:b:u:l, fg}, next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb * {m:b:u:l, bg}, expressive_concepts_triggering:2022011819_en * {m:b:u:l, bg}
+12-07 04:23:08.117  1493  1755 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 3 candidates
+12-07 04:23:08.120  1493  1755 I SP      : Scheduling: download registered, 0 started, 0 paused, 3 scheduled, 4 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 @ {m:b:u:l, fg}, next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb * {m:b:u:l, bg}, expressive_concepts_triggering:2022011819_en * {m:b:u:l, bg}, transformer_expression:2023012316_en * {m:b:u:l, bg}
+12-07 04:23:08.124  1493  1755 I SP      : Scheduling: job start ({m:b:u:l, bg}), 3 started, 0 paused, 0 scheduled, 4 pending: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142 @ {m:b:u:l, fg}, next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb @ * {m:b:u:l, bg}, expressive_concepts_triggering:2022011819_en @ * {m:b:u:l, bg}, transformer_expression:2023012316_en @ * {m:b:u:l, bg}
+12-07 04:23:08.124  1493  1755 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/next_word_predictor/prod/tflite-nwp-20230309_154225.zip to tflite-nwp-be541314788c7304827a9710c3ac4edb.zip.fetched (constraints: m:b:u:l)
+12-07 04:23:08.125  1493  1755 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/expressive_concepts_triggering/2022011819/en.zip to 2022011819_en.zip.fetched (constraints: m:b:u:l)
+12-07 04:23:08.125  1493  1755 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/transformer_expression/2023012316/en.zip to 2023012316_en.zip.fetched (constraints: m:b:u:l)
+12-07 04:23:08.189  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:08.190  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:08.190  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:08.190  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:08.190  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:08.190  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:08.190  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:08.190  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:08.190  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:08.190  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:08.213  1594  2041 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:08.235  6479  7842 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 313 [CONTEXT service_id=218 ]
+12-07 04:23:08.238  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 313 [CONTEXT service_id=218 ]
+12-07 04:23:08.440  1493  1755 I SP      : <==== Finishing job {m:b:u:l, fg}, 400 ms. elapsed since start
+12-07 04:23:08.441  1493  1578 W LatinCommonCountersMetricsProcessor: LatinCommonCountersMetricsProcessor.processSuperpacksForegroundDownload():1082 processSuperpacksForegroundDownload(): undesired kc_tflite_model
+12-07 04:23:08.441  1493  1755 I SuperpacksForegroundTaskService: SuperpacksForegroundTaskService.finishJob():54 SuperpacksForegroundTaskService.finishJob()
+12-07 04:23:08.442  1493  7896 D TrafficStats: tagSocket(152) with statsTag=0xffffffff, statsUid=-1
+12-07 04:23:08.452   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:08.452   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:08.455  1493  1755 I SP      : Download stopped: kc_tflite_model:tflite-kc-en_us_secagg-20220805_235142, succeeded foreground, size: 38169
+12-07 04:23:08.478  1493  1755 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 3 pending: next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb @ {m:b:u:l, bg}, expressive_concepts_triggering:2022011819_en @ {m:b:u:l, bg}, transformer_expression:2023012316_en @ {m:b:u:l, bg}
+12-07 04:23:08.504  1493  1755 I SP      : Sync for kc_tflite_model succeeded in 630 ms: {added: [tflite-kc-en_us_secagg-20220805_235142], metadata: false
+12-07 04:23:08.512  1493  1755 I SP      : GC for 'kc_tflite_model' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-07 04:23:08.766  6909  7710 D BufferPoolAccessor2.0: bufferpool2 0x71ca355dd7c8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1206/1211 (recycle/alloc) - 12/2402 (fetch/transfer)
+12-07 04:23:08.908  1594  2041 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:08.928  6479  6586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 314 [CONTEXT service_id=218 ]
+12-07 04:23:08.930  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 314 [CONTEXT service_id=218 ]
+12-07 04:23:09.203  1493  1755 I SP      : Download stopped: next-word-predictor:tflite-nwp-be541314788c7304827a9710c3ac4edb, succeeded, size: 1950106
+12-07 04:23:09.224  1493  1755 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 2 pending: expressive_concepts_triggering:2022011819_en @ {m:b:u:l, bg}, transformer_expression:2023012316_en @ {m:b:u:l, bg}
+12-07 04:23:09.350  1493  1755 I SP      : Download stopped: expressive_concepts_triggering:2022011819_en, succeeded, size: 1097741
+12-07 04:23:09.387  1493  1755 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 1 pending: transformer_expression:2023012316_en @ {m:b:u:l, bg}
+12-07 04:23:09.429   440  7711 D BufferPoolAccessor2.0: bufferpool2 0x7c3144ed4348 : 4(18432 size) total buffers - 1(4608 size) used buffers - 1223/1227 (recycle/alloc) - 12/1226 (fetch/transfer)
+12-07 04:23:09.432  6909  7301 D EGL_emulation: app_time_stats: avg=546.55ms min=83.83ms max=994.01ms count=4
+12-07 04:23:09.442   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=3, position=17585, buffered position=40071, speed=1.0, updated=314763, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:09.443   952   952 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.archiekuo.localmusic
+12-07 04:23:09.443   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:23:09.443   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=17591, buffered position=40071, speed=1.0, updated=314769, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:09.443   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-07 04:23:09.443   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:23:09.443   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-07 04:23:09.670  1493  1755 I SP      : Sync for next-word-predictor succeeded in 1795 ms: {added: [tflite-nwp-be541314788c7304827a9710c3ac4edb], metadata: false
+12-07 04:23:09.679  1493  1755 I SP      : GC for 'next-word-predictor' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-07 04:23:09.679  1493  1755 I SP      : Sync for expressive_concepts_triggering succeeded in 1805 ms: {added: [2022011819_en], metadata: false
+12-07 04:23:09.687  1493  1755 I SP      : <==== Finishing job {m:b:u:l, bg}, 1607 ms. elapsed since start
+12-07 04:23:09.687  1493  1755 I SP      : Download stopped: transformer_expression:2023012316_en, succeeded, size: 2270669
+12-07 04:23:09.698  1493  1755 I SP      : GC for 'expressive_concepts_triggering' (10) with ttl of 0 ms took 1 ms (0/1/0)
+12-07 04:23:09.760  1493  1755 I SP      : Sync for transformer_expression succeeded in 1713 ms: {added: [2023012316_en], metadata: false
+12-07 04:23:09.768  1493  1755 I SP      : GC for 'transformer_expression' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[3]
+12-07 04:23:09.796  1493  1507 W SP      : File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[3]
+12-07 04:23:09.885  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:09.885  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:09.885  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:09.885  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:09.885  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:09.885  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:09.885  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:09.885  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:09.885  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:09.885  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:09.917  1594  2041 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:09.956  6479  6586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 315 [CONTEXT service_id=218 ]
+12-07 04:23:09.959  6479  7842 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 315 [CONTEXT service_id=218 ]
+12-07 04:23:10.061   488  1911 D ConnectivityService: requestNetwork for uid/pid:10113/1433 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10113 RequestorUid: 10113 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-07 04:23:10.070   488   703 D ConnectivityService: NetReassign [153 : null → 100] [c 0] [a 2] [i 6]
+12-07 04:23:10.072   488   696 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10113 RequestorUid: 10113 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-07 04:23:10.072   488   696 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10113 RequestorUid: 10113 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-07 04:23:10.072   488   696 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10113 RequestorUid: 10113 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-07 04:23:10.075   488   696 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10113 RequestorUid: 10113 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-07 04:23:10.076  1433  1433 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-07 04:23:10.078  1433  1467 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-07 04:23:10.079  1433  1467 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-07 04:23:10.135   430  3501 E MetadataRetrieverClient: failed to extract an album art
+12-07 04:23:10.135  1594  5504 E MediaMetadataRetrieverJNI: getEmbeddedPicture: Call to getEmbeddedPicture failed.
+12-07 04:23:10.139  1594  5504 W MediaProvider: java.io.IOException: No album art found
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at android.media.ThumbnailUtils.createAudioThumbnail(ThumbnailUtils.java:201)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at com.android.providers.media.MediaProvider$7.getThumbnailBitmap(MediaProvider.java:6948)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at com.android.providers.media.MediaProvider$Thumbnailer.ensureThumbnail(MediaProvider.java:6916)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at com.android.providers.media.MediaProvider.ensureThumbnail(MediaProvider.java:8200)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFileCommon(MediaProvider.java:8166)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFile(MediaProvider.java:8115)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at android.content.ContentProvider$Transport.openTypedAssetFile(ContentProvider.java:561)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:327)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-07 04:23:10.139  1594  5504 W MediaProvider: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-07 04:23:10.169   285   341 I netd    : tetherGetStats() -> {[]} <0.75ms>
+12-07 04:23:10.185   285   341 I netd    : bandwidthSetGlobalAlert(2097152) <0.25ms>
+12-07 04:23:10.188   285   341 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.63ms>
+12-07 04:23:10.189   285   341 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.50ms>
+12-07 04:23:10.204  6530  6530 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-07 04:23:10.204  6530  6530 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-07 04:23:10.213  6530  6530 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-07 04:23:10.216  6530  6595 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-07 04:23:10.216  6530  6595 E constellation: acwp: Stored private key deleted
+12-07 04:23:10.216  6530  6595 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 04:23:10.216  6530  6595 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-07 04:23:10.216  6530  6595 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-07 04:23:10.216  6530  6595 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-07 04:23:10.216  6530  6595 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-07 04:23:10.216  6530  6595 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-07 04:23:10.216  6530  6595 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 04:23:10.216  6530  6595 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-07 04:23:10.216  6530  6595 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-07 04:23:10.216  6530  6595 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-07 04:23:10.216  6530  6595 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-07 04:23:10.216  6530  6595 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-07 04:23:10.216  6530  6595 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: nkq: 5004:
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-07 04:23:10.219  1433  1468 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-07 04:23:10.226  1433  1467 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-07 04:23:10.227  1433  1464 I WM-WorkerWrapper: Worker result RETRY for Work [ id=33fc3829-0b27-4fc7-9e7d-fe48fd372d49, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-07 04:23:10.392   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(19)
+12-07 04:23:10.776  1594  2276 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:10.796  6479  6586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 316 [CONTEXT service_id=218 ]
+12-07 04:23:10.799  6479  6586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 316 [CONTEXT service_id=218 ]
+12-07 04:23:10.905   757   802 D SplashScreenView: Build android.window.SplashScreenView{87d01cd V.E...... ......ID 0,0-0,0}
+12-07 04:23:10.905   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:23:10.905   757   802 D SplashScreenView: Branding: view: android.view.View{5546a82 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:23:10.906   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:23:10.907  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: PAUSED
+12-07 04:23:10.908  6909  6909 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.archiekuo.localmusic.MainActivity@e40fc79
+12-07 04:23:10.998  7393  7415 W Parcel  : Expecting binder but got null!
+12-07 04:23:11.039   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(13)
+12-07 04:23:11.235  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: STOPPED
+12-07 04:23:11.236  6909  6909 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.archiekuo.localmusic.MainActivity@e40fc79
+12-07 04:23:11.304  6909  6909 I MediaController: Release c9c9696 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+12-07 04:23:11.304  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@e40fc79 in: DESTROYED
+12-07 04:23:11.305  6909  6909 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-07 04:23:11.318   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(48)
+12-07 04:23:11.356   488  1868 W InputManager-JNI: Input channel object '1a9e27d com.archiekuo.localmusic/com.archiekuo.localmusic.MainActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:23:11.381   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f990
+12-07 04:23:11.392   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0350
+12-07 04:23:11.419  6909  6925 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@d13553c]
+12-07 04:23:11.420  6909  6925 I TestRunner: finished: j_dragTabsToReorder(com.archiekuo.localmusic.UiFlowTest)

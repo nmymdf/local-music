@@ -1,0 +1,46 @@
+12-07 04:20:24.811  4398  4398 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:26.042  5453  5453 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:47.345  5647  5647 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:50.509  5706  5706 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:53.231  5765  5765 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:53.803  5812  5812 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:54.854  5847  5847 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:55.598  5865  5865 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:56.239  5885  5885 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:56.721  5904  5904 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:57.176  5923  5923 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:57.441  5941  5941 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:57.743  5958  5958 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:57.977  5976  5976 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:58.221  5994  5994 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:58.442  6013  6013 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:58.583  6031  6031 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:20:58.710  6048  6048 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:04.134  6085  6085 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:04.281  6102  6102 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:04.473  6120  6120 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:04.600  6138  6138 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:04.753  6156  6156 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:16.448  6326  6326 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:17.007  6357  6357 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:17.484  6378  6378 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:17.617  6397  6397 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:28.986  6895  6895 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 04:21:29.019  6895  6895 I AndroidRuntime: Using default boot image
+12-07 04:21:29.019  6895  6895 I AndroidRuntime: Leaving lock profiling enabled
+12-07 04:21:29.436  6895  6895 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-07 04:21:33.158  6909  6925 I TestRunner: started: lameVersion(com.archiekuo.localmusic.ClipTest)
+12-07 04:21:33.159  6909  6925 I TestRunner: finished: lameVersion(com.archiekuo.localmusic.ClipTest)
+12-07 04:21:39.514  7024  7024 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:39.885  7046  7046 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:40.203  7076  7076 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:40.316  7098  7098 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:40.384  7122  7122 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:21:40.441  7139  7139 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:08.205  7430  7430 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:08.709  7449  7449 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:09.334  7467  7467 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:10.025  7486  7486 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:10.222  7510  7510 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:22:10.528  7528  7528 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 04:23:35.673  6895  6895 I AndroidRuntime: VM exiting with result code 0.

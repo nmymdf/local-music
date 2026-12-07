@@ -1,0 +1,127 @@
+12-07 04:22:45.490  6909  6925 I TestRunner: started: m_folderListSelectAndDeleteConfirm(com.archiekuo.localmusic.UiFlowTest)
+12-07 04:22:45.496  6909  6925 I UiAutomationPermGranter: Permission: android.permission.READ_MEDIA_AUDIO is already granted!
+12-07 04:22:45.511  6909  6925 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-07 04:22:45.512  6909  6925 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@f61992c]
+12-07 04:22:45.515  6909  6925 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-07 04:22:45.565   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(11)
+12-07 04:22:45.613   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(11)
+12-07 04:22:45.624   488   512 W system_server: Long monitor contention with owner binder:488_13 (1868) at boolean com.android.server.wm.ActivityClientController.finishActivity(android.os.IBinder, int, android.content.Intent, int)(ActivityClientController.java:487) waiters=0 in void com.android.server.wm.InputMonitor$UpdateInputWindows.run() for 133ms
+12-07 04:22:45.649   488  2191 W system_server: Long monitor contention with owner binder:488_13 (1868) at boolean com.android.server.wm.ActivityClientController.finishActivity(android.os.IBinder, int, android.content.Intent, int)(ActivityClientController.java:487) waiters=2 in void com.android.server.wm.WindowManagerService.finishDrawingWindow(com.android.server.wm.Session, android.view.IWindow, android.view.SurfaceControl$Transaction, int) for 159ms
+12-07 04:22:45.679  6530  6530 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-07 04:22:45.691   757   802 D SplashScreenView: Build android.window.SplashScreenView{75ad8e9 V.E...... ......ID 0,0-0,0}
+12-07 04:22:45.691   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:22:45.691   757   802 D SplashScreenView: Branding: view: android.view.View{cfb896e G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:22:45.692   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:22:45.706  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: PRE_ON_CREATE
+12-07 04:22:45.707  6909  6909 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-07 04:22:45.759   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a32f0
+12-07 04:22:45.789   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(7)
+12-07 04:22:45.814  6909  6909 I MediaController: Init f63bb48 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:22:45.817  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: CREATED
+12-07 04:22:45.819  6909  6909 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.archiekuo.localmusic.MainActivity@1282a9
+12-07 04:22:45.820  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: STARTED
+12-07 04:22:45.822  6909  6909 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.archiekuo.localmusic.MainActivity@1282a9
+12-07 04:22:45.823  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: RESUMED
+12-07 04:22:45.823  6909  6909 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.archiekuo.localmusic.MainActivity@1282a9
+12-07 04:22:45.828   488   512 W InputManager-JNI: Input channel object '65d11e2 Splash Screen com.archiekuo.localmusic.test (client)' was disposed without first being removed with the input manager!
+12-07 04:22:45.840  6909  7301 W Parcel  : Expecting binder but got null!
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2d50
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0b90
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2330
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2450
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2450
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2d50
+12-07 04:22:45.847   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0b90
+12-07 04:22:45.863  6909  6909 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-07 04:22:45.950   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(4)
+12-07 04:22:45.959   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a09b0
+12-07 04:22:45.960   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0650
+12-07 04:22:46.023   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a18b0
+12-07 04:22:46.027   757   812 D EGL_emulation: app_time_stats: avg=2123.58ms min=2123.58ms max=2123.58ms count=1
+12-07 04:22:46.136   488   508 W ziparchive: Unable to open '/data/app/~~15zEgQ2H80HMiJyQDl3D3w==/com.archiekuo.localmusic-X0zlEH0io6EOKCx2d9da5w==/base.dm': No such file or directory
+12-07 04:22:46.137   488   508 I ActivityTaskManager: Displayed com.archiekuo.localmusic/.MainActivity: +451ms
+12-07 04:22:46.164   757   812 D EGL_emulation: app_time_stats: avg=983.69ms min=213.90ms max=2239.59ms count=3
+12-07 04:22:46.169   488  2597 W InputManager-JNI: Input channel object '24ca8f9 Splash Screen com.archiekuo.localmusic (client)' was disposed without first being removed with the input manager!
+12-07 04:22:46.182   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(8)
+12-07 04:22:46.185  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:22:46.187  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:22:46.188  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.archiekuo.localmusic fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:22:46.188  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:22:46.192  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:22:46.245   488  2597 W InputManager-JNI: Input channel object 'b644ed5 com.archiekuo.localmusic.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:22:46.299   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1790
+12-07 04:22:46.299   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a12b0
+12-07 04:22:46.299   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0bf0
+12-07 04:22:46.299   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0e30
+12-07 04:22:46.326   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2450
+12-07 04:22:46.461   488   499 I system_server: NativeAlloc concurrent copying GC freed 183579(7083KB) AllocSpace objects, 4(80KB) LOS objects, 50% free, 20MB/40MB, paused 62us,528us total 365.618ms
+12-07 04:22:46.736  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:46.737  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:46.737  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:46.737  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:46.737  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:46.737  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:46.737  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:46.737  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:46.737  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:46.737  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:46.773  1594  6324 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:46.794  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 292 [CONTEXT service_id=218 ]
+12-07 04:22:46.799  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 292 [CONTEXT service_id=218 ]
+12-07 04:22:46.842   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=3, position=6907, buffered position=40071, speed=1.0, updated=292167, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:22:46.843   952   952 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.archiekuo.localmusic
+12-07 04:22:46.844   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:22:46.844   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=6909, buffered position=40071, speed=1.0, updated=292169, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:22:46.845   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-07 04:22:46.845   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:22:46.845   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-07 04:22:47.151  6909  6909 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-07 04:22:47.151  6909  6909 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-07 04:22:47.309   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(11)
+12-07 04:22:47.334  6909  7301 D EGL_emulation: app_time_stats: avg=119.65ms min=25.79ms max=639.07ms count=10
+12-07 04:22:47.439  6909  7710 D BufferPoolAccessor2.0: bufferpool2 0x71ca355dd7c8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 408/413 (recycle/alloc) - 7/818 (fetch/transfer)
+12-07 04:22:47.848   440  7711 D BufferPoolAccessor2.0: bufferpool2 0x7c3144ed4348 : 4(18432 size) total buffers - 1(4608 size) used buffers - 422/426 (recycle/alloc) - 6/425 (fetch/transfer)
+12-07 04:22:47.859  1594  6324 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:47.903  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 293 [CONTEXT service_id=218 ]
+12-07 04:22:47.907  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 293 [CONTEXT service_id=218 ]
+12-07 04:22:48.329   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(63)
+12-07 04:22:48.365   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(1)
+12-07 04:22:48.379  6909  7301 D EGL_emulation: app_time_stats: avg=92.24ms min=28.35ms max=599.66ms count=11
+12-07 04:22:48.895  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:48.895  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:48.895  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:48.895  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:48.895  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:48.895  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:22:48.895  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:22:48.895  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:22:48.895  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:22:48.895  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:22:48.931  1594  6324 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:22:48.945  6479  6586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 294 [CONTEXT service_id=218 ]
+12-07 04:22:48.947  6479  7250 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 294 [CONTEXT service_id=218 ]
+12-07 04:22:49.110   757   802 D SplashScreenView: Build android.window.SplashScreenView{6a4f715 V.E...... ......ID 0,0-0,0}
+12-07 04:22:49.110   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:22:49.110   757   802 D SplashScreenView: Branding: view: android.view.View{6c3ca2a G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:22:49.123   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:22:49.135  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: PAUSED
+12-07 04:22:49.135  6909  6909 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.archiekuo.localmusic.MainActivity@1282a9
+12-07 04:22:49.263   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(4)
+12-07 04:22:49.301  7393  7415 W Parcel  : Expecting binder but got null!
+12-07 04:22:49.345   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1850
+12-07 04:22:49.348   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a25d0
+12-07 04:22:49.394  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.394  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.394  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.395  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.395  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.395  1017  1033 W System  : A resource failed to call release.
+12-07 04:22:49.433  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: STOPPED
+12-07 04:22:49.433  6909  6909 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.archiekuo.localmusic.MainActivity@1282a9
+12-07 04:22:49.440   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(23)
+12-07 04:22:49.446  6909  6909 I MediaController: Release f63bb48 [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+12-07 04:22:49.447  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@1282a9 in: DESTROYED
+12-07 04:22:49.447  6909  6909 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-07 04:22:49.449   488  2597 W InputManager-JNI: Input channel object 'f5e3ab com.archiekuo.localmusic/com.archiekuo.localmusic.MainActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:22:49.455  6909  6925 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@f61992c]
+12-07 04:22:49.456  6909  6925 I TestRunner: finished: m_folderListSelectAndDeleteConfirm(com.archiekuo.localmusic.UiFlowTest)

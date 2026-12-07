@@ -1,0 +1,1264 @@
+# 2026-12-07T04:23:39.068909931Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 24
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "clipTheSilentPart_isSilent"
+    start_time {
+      seconds: 1796617290
+      nanos: 956000000
+    }
+    end_time {
+      seconds: 1796617291
+      nanos: 489000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-clipTheSilentPart_isSilent.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "waveformShowsSilenceThenTone"
+    start_time {
+      seconds: 1796617291
+      nanos: 516000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 148000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-waveformShowsSilenceThenTone.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "clipStartsExactlyAtRequestedTime"
+    start_time {
+      seconds: 1796617293
+      nanos: 157000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 384000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-clipStartsExactlyAtRequestedTime.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "lameVersion"
+    start_time {
+      seconds: 1796617293
+      nanos: 393000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 397000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-lameVersion.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "mp3ToMp3_lengthAndContent"
+    start_time {
+      seconds: 1796617293
+      nanos: 402000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 604000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-mp3ToMp3_lengthAndContent.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "rejectsBadRange"
+    start_time {
+      seconds: 1796617293
+      nanos: 606000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 632000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-rejectsBadRange.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "fadeMakesEdgesQuiet"
+    start_time {
+      seconds: 1796617293
+      nanos: 634000000
+    }
+    end_time {
+      seconds: 1796617293
+      nanos: 912000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-fadeMakesEdgesQuiet.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "monoSourceWorks"
+    start_time {
+      seconds: 1796617293
+      nanos: 917000000
+    }
+    end_time {
+      seconds: 1796617294
+      nanos: 722000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-monoSourceWorks.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "cancelStopsClip"
+    start_time {
+      seconds: 1796617294
+      nanos: 728000000
+    }
+    end_time {
+      seconds: 1796617294
+      nanos: 906000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-cancelStopsClip.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ClipTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "m4aToMp3_lengthAndContent"
+    start_time {
+      seconds: 1796617294
+      nanos: 912000000
+    }
+    end_time {
+      seconds: 1796617296
+      nanos: 524000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.ClipTest-m4aToMp3_lengthAndContent.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "f_newListFromPlus_emptyNameAndChips"
+    start_time {
+      seconds: 1796617296
+      nanos: 531000000
+    }
+    end_time {
+      seconds: 1796617326
+      nanos: 184000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-f_newListFromPlus_emptyNameAndChips.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "h_clipFromMenu_savesMp3"
+    start_time {
+      seconds: 1796617326
+      nanos: 187000000
+    }
+    end_time {
+      seconds: 1796617348
+      nanos: 540000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-h_clipFromMenu_savesMp3.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "l_settingsArrowsReorder"
+    start_time {
+      seconds: 1796617348
+      nanos: 547000000
+    }
+    end_time {
+      seconds: 1796617354
+      nanos: 555000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-l_settingsArrowsReorder.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "c_abRepeatSheet"
+    start_time {
+      seconds: 1796617354
+      nanos: 563000000
+    }
+    end_time {
+      seconds: 1796617362
+      nanos: 871000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-c_abRepeatSheet.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "k_creditNextToTitle"
+    start_time {
+      seconds: 1796617362
+      nanos: 953000000
+    }
+    end_time {
+      seconds: 1796617365
+      nanos: 733000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-k_creditNextToTitle.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "m_folderListSelectAndDeleteConfirm"
+    start_time {
+      seconds: 1796617365
+      nanos: 745000000
+    }
+    end_time {
+      seconds: 1796617369
+      nanos: 694000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-m_folderListSelectAndDeleteConfirm.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "g_songMenuQueueAndNext"
+    start_time {
+      seconds: 1796617369
+      nanos: 706000000
+    }
+    end_time {
+      seconds: 1796617376
+      nanos: 65000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-g_songMenuQueueAndNext.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "n_folderInsideSelectAllAndDeleteConfirm"
+    start_time {
+      seconds: 1796617376
+      nanos: 69000000
+    }
+    end_time {
+      seconds: 1796617380
+      nanos: 529000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-n_folderInsideSelectAllAndDeleteConfirm.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "i_editDialogOpens"
+    start_time {
+      seconds: 1796617380
+      nanos: 561000000
+    }
+    end_time {
+      seconds: 1796617386
+      nanos: 693000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-i_editDialogOpens.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "j_dragTabsToReorder"
+    start_time {
+      seconds: 1796617386
+      nanos: 727000000
+    }
+    end_time {
+      seconds: 1796617391
+      nanos: 679000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-j_dragTabsToReorder.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "d_fxSheetSavesSettings"
+    start_time {
+      seconds: 1796617391
+      nanos: 835000000
+    }
+    end_time {
+      seconds: 1796617398
+      nanos: 30000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-d_fxSheetSavesSettings.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "a_songsListAndPlay"
+    start_time {
+      seconds: 1796617398
+      nanos: 63000000
+    }
+    end_time {
+      seconds: 1796617402
+      nanos: 431000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-a_songsListAndPlay.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "b_playerScreenAndRepeatModes"
+    start_time {
+      seconds: 1796617402
+      nanos: 484000000
+    }
+    end_time {
+      seconds: 1796617409
+      nanos: 809000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-b_playerScreenAndRepeatModes.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiFlowTest"
+    test_package: "com.archiekuo.localmusic"
+    test_method: "e_lyricsSheetOpens"
+    start_time {
+      seconds: 1796617409
+      nanos: 814000000
+    }
+    end_time {
+      seconds: 1796617415
+      nanos: 183000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/logcat-com.archiekuo.localmusic.UiFlowTest-e_lyricsSheetOpens.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/local-music/local-music/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 13/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

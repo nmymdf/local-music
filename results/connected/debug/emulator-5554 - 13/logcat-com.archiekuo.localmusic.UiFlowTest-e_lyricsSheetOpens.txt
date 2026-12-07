@@ -1,0 +1,331 @@
+12-07 04:23:29.574  6909  6925 I TestRunner: started: e_lyricsSheetOpens(com.archiekuo.localmusic.UiFlowTest)
+12-07 04:23:29.595   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(44)
+12-07 04:23:29.635   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(11)
+12-07 04:23:29.642   488   511 W InputManager-JNI: Input channel object 'db0a852 Splash Screen com.archiekuo.localmusic.test (client)' was disposed without first being removed with the input manager!
+12-07 04:23:29.668   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99e970
+12-07 04:23:29.668   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99f0f0
+12-07 04:23:29.670  6909  6925 I UiAutomationPermGranter: Permission: android.permission.READ_MEDIA_AUDIO is already granted!
+12-07 04:23:29.670  6909  6925 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-07 04:23:29.676  6909  6925 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@30532db]
+12-07 04:23:29.677   757   812 D EGL_emulation: app_time_stats: avg=4079.62ms min=4079.62ms max=4079.62ms count=1
+12-07 04:23:29.689  6909  6925 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-07 04:23:29.705   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(36)
+12-07 04:23:29.748  1696  2249 I A       : Using proto config with mendel
+12-07 04:23:29.748   757   812 D EGL_emulation: app_time_stats: avg=4748.30ms min=4748.30ms max=4748.30ms count=1
+12-07 04:23:29.806  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:23:29.812  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:23:29.812  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:23:29.812  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:23:29.813  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:23:29.861   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(7)
+12-07 04:23:29.870  1696  2249 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-07 04:23:29.933   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(22)
+12-07 04:23:29.934  6909  6934 D BufferPoolAccessor2.0: bufferpool2 0x71ca355dd7c8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 2027/2032 (recycle/alloc) - 16/4004 (fetch/transfer)
+12-07 04:23:29.947   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a29f0
+12-07 04:23:29.982   757   802 D SplashScreenView: Build android.window.SplashScreenView{ea6465a V.E...... ......ID 0,0-0,0}
+12-07 04:23:29.982   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:23:29.982   757   802 D SplashScreenView: Branding: view: android.view.View{9d7908b G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:23:29.982   488  1060 W system_server: Long monitor contention with owner binder:488_1B (2464) at android.window.TaskSnapshot com.android.server.wm.TaskSnapshotCache.getSnapshot(int, int, boolean, boolean)(TaskSnapshotCache.java:68) waiters=1 in void com.android.server.wm.Session.setOnBackInvokedCallbackInfo(android.view.IWindow, android.window.OnBackInvokedCallbackInfo) for 127ms
+12-07 04:23:29.987   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:23:30.156  1696  2249 I A       : Using proto config with mendel
+12-07 04:23:30.178  1017  1017 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-07 04:23:30.190   488   823 W InputManager-JNI: Input channel object '944079b com.archiekuo.localmusic.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:23:30.218  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: PRE_ON_CREATE
+12-07 04:23:30.222   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99d650
+12-07 04:23:30.222   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3770
+12-07 04:23:30.226  6909  6909 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-07 04:23:30.256   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(116)
+12-07 04:23:30.262  6530  6595 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-07 04:23:30.284   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(9)
+12-07 04:23:30.367   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1fd0
+12-07 04:23:30.368   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:23:30.369   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:23:30.370   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1fd0
+12-07 04:23:30.370   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1fd0
+12-07 04:23:30.371   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1fd0
+12-07 04:23:30.371   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:23:30.371   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a03b0
+12-07 04:23:30.378   488   511 W system_server: Long monitor contention with owner android.anim (512) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=1 in void com.android.server.wm.RootWindowContainer$RankTaskLayersRunnable.run() for 110ms
+12-07 04:23:30.385   488   488 W system_server: Long monitor contention with owner binder:488_1D (2597) at void com.android.server.accessibility.AccessibilityManagerService.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent, int)(AccessibilityManagerService.java:973) waiters=0 in void com.android.server.accessibility.AbstractAccessibilityServiceConnection.notifyAccessibilityEventInternal(int, android.view.accessibility.AccessibilityEvent, boolean) for 308ms
+12-07 04:23:30.394  6909  6909 I MediaController: Init 26926fd [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33]
+12-07 04:23:30.410   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(15)
+12-07 04:23:30.422  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: CREATED
+12-07 04:23:30.424  6909  6909 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.archiekuo.localmusic.MainActivity@35e1cbc
+12-07 04:23:30.428  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: STARTED
+12-07 04:23:30.430  6909  6909 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.archiekuo.localmusic.MainActivity@35e1cbc
+12-07 04:23:30.432  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: RESUMED
+12-07 04:23:30.433  6909  6909 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.archiekuo.localmusic.MainActivity@35e1cbc
+12-07 04:23:30.435  6909  7301 W Parcel  : Expecting binder but got null!
+12-07 04:23:30.461   440  7711 D BufferPoolAccessor2.0: bufferpool2 0x7c3144ed4348 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2022/2026 (recycle/alloc) - 18/2025 (fetch/transfer)
+12-07 04:23:30.484   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a21b0
+12-07 04:23:30.485   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a21b0
+12-07 04:23:30.491  6909  6909 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-07 04:23:30.524   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(22)
+12-07 04:23:30.645  1017  1776 D EGL_emulation: app_time_stats: avg=185.37ms min=79.59ms max=545.50ms count=6
+12-07 04:23:30.656   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(22)
+12-07 04:23:30.767   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0f50
+12-07 04:23:30.805   488   508 W ziparchive: Unable to open '/data/app/~~15zEgQ2H80HMiJyQDl3D3w==/com.archiekuo.localmusic-X0zlEH0io6EOKCx2d9da5w==/base.dm': No such file or directory
+12-07 04:23:30.820   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:30.822   952  1254 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-07 04:23:30.829   488  1060 W InputManager-JNI: Input channel object '3cf566a Splash Screen com.archiekuo.localmusic (client)' was disposed without first being removed with the input manager!
+12-07 04:23:30.833   488   508 I ActivityTaskManager: Displayed com.archiekuo.localmusic/.MainActivity: +950ms
+12-07 04:23:30.847  1696  3031 I PBSessionCacheImpl: Deleted sessionId[7460883499952649] from persistence.
+12-07 04:23:30.849   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(22)
+12-07 04:23:30.875  1017  1997 D OneSearchSuggestProvider: Shut down the binder channel
+12-07 04:23:30.876  1017  1539 I s.nexuslauncher: oneway function results for code 2 on binder at 0x71c9756016a0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-07 04:23:30.920  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-07 04:23:30.920  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-07 04:23:30.920  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.archiekuo.localmusic fieldId=-1 fieldName=null extras=null}, false)
+12-07 04:23:30.920  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-07 04:23:30.921  1493  1493 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-07 04:23:30.934  1696  2249 W SearchServiceCore: Abort, client detached.
+12-07 04:23:30.960   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(41)
+12-07 04:23:30.961   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0bf0
+12-07 04:23:30.961   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99d2f0
+12-07 04:23:30.983   757   812 D EGL_emulation: app_time_stats: avg=1305.12ms min=1305.12ms max=1305.12ms count=1
+12-07 04:23:30.987   488   499 I system_server: NativeAlloc concurrent copying GC freed 263133(10186KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 21MB/42MB, paused 59us,3.165ms total 1.924s
+12-07 04:23:31.014   757   812 D EGL_emulation: app_time_stats: avg=632.70ms min=614.97ms max=650.42ms count=2
+12-07 04:23:31.360  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:31.360  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:31.360  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:31.360  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:31.360  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:31.360  6895  6905 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-07 04:23:31.360  6895  6905 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-07 04:23:31.360  6895  6905 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-07 04:23:31.360  6895  6905 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-07 04:23:31.360  6895  6905 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+12-07 04:23:31.398  1594  2276 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:31.427  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 336 [CONTEXT service_id=218 ]
+12-07 04:23:31.443  6479  7249 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 30 uptime_millis: 30 exec_start_elapsed_seconds: 336 [CONTEXT service_id=218 ]
+12-07 04:23:31.698  6909  7710 D CCodecBuffers: [c2.android.mp3.decoder#576:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+12-07 04:23:31.698  6909  7710 D CCodecBuffers: [c2.android.mp3.decoder#576:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+12-07 04:23:31.699  6909  7710 D CCodecBuffers: [c2.android.mp3.decoder#576:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 2
+12-07 04:23:31.699   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.700   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.700  6909  7700 D MediaCodec: keep callback message for reclaim
+12-07 04:23:31.700  6909  7710 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:23:31.701  6909  7710 W Codec2Client: query -- param skipped: index = 1342179345.
+12-07 04:23:31.701  6909  7710 W Codec2Client: query -- param skipped: index = 2415921170.
+12-07 04:23:31.702   952   952 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.archiekuo.localmusic
+12-07 04:23:31.702   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:23:31.702   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=7220, buffered position=40071, speed=1.0, updated=337028, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.702   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-07 04:23:31.702   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:23:31.702   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-07 04:23:31.705   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337031, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.708   952   952 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.archiekuo.localmusic
+12-07 04:23:31.708   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:23:31.708   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337031, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.708   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-07 04:23:31.708   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:23:31.708   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-07 04:23:31.708   757   757 D MediaDataManager: State updated outside of notification
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:31.714   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:31.720   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337045, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.721  1594  3857 I MediaProvider: Open with lower FS for /storage/emulated/0/Music/測試音樂/ui_a.mp3. Uid: 10174
+12-07 04:23:31.724   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.730   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337052, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.730   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.730   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337052, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.730   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.730   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337053, actions=7339703, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.730   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.767  6909  7700 D MediaCodec: keep callback message for reclaim
+12-07 04:23:31.768  6909  7710 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 04:23:31.770  6909  7710 W Codec2Client: query -- param skipped: index = 1342179345.
+12-07 04:23:31.770   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.770   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.771  6909  7710 W Codec2Client: query -- param skipped: index = 2415921170.
+12-07 04:23:31.773   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.773   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.776   952   952 V AudioMediaPlayerWrapper: Trying to update with last sent metadata
+12-07 04:23:31.776   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=337100, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.776   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.784   757   757 D MediaDataManager: State updated outside of notification
+12-07 04:23:31.787   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:31.787   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:31.788   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:31.831   338  5224 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-07 04:23:31.831   338  5224 D AudioFlinger: Client defaulted notificationFrames to 5512 for frameCount 11025
+12-07 04:23:31.833   338  5224 D AF::TrackHandle: OpPlayAudio: track:61 usage:1 not muted
+12-07 04:23:31.851  1594  3857 I MediaProvider: Open with lower FS for /storage/emulated/0/Music/測試音樂/ui_b.m4a. Uid: 10174
+12-07 04:23:31.855  1594  3857 I MediaProvider: Open with lower FS for /storage/emulated/0/Music/測試音樂/ui_b.m4a. Uid: 10174
+12-07 04:23:31.860  1594  3857 I MediaProvider: Open with lower FS for /storage/emulated/0/Music/測試音樂/ui_b.m4a. Uid: 10174
+12-07 04:23:31.880   757   757 D MediaDataManager: State updated outside of notification
+12-07 04:23:31.888   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=3, position=0, buffered position=28342, speed=1.0, updated=337204, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.889   952   952 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.archiekuo.localmusic
+12-07 04:23:31.889   952   952 D MediaPlayerList: sendMediaUpdate
+12-07 04:23:31.889   952   952 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=10, buffered position=28342, speed=1.0, updated=337215, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.889   952   952 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-07 04:23:31.889   952   952 D AvrcpTargetJni: sendMediaUpdateNative
+12-07 04:23:31.889   952   952 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-07 04:23:31.900   952   952 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic : PlaybackState {state=3, position=0, buffered position=28342, speed=1.0, updated=337205, actions=7340031, custom actions=[], active item id=0, error=null}
+12-07 04:23:31.900   952   952 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.900   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.901   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.905   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.906   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:31.908   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:31.908   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:31.908   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:31.908   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:31.908   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:31.909   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:31.914  6909  7700 D AudioTrack: getTimestamp_l(21): device stall time corrected using current time 337240862112
+12-07 04:23:31.952  1594  3857 I MediaProvider: Open with lower FS for /storage/emulated/0/Music/剪輯/ui_b 剪輯1.mp3. Uid: 10174
+12-07 04:23:31.968  6909  7301 D EGL_emulation: app_time_stats: avg=147.02ms min=53.26ms max=599.58ms count=8
+12-07 04:23:31.969  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:31.975   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:31.975   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:32.025   757   812 D EGL_emulation: app_time_stats: avg=1042.51ms min=1042.51ms max=1042.51ms count=1
+12-07 04:23:32.067   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.067  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:32.072   952   952 V AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic
+12-07 04:23:32.073   952   952 W AudioMediaPlayerWrapper: onQueueChanged(): com.archiekuo.localmusic tried to update with no new data
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.074   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.123  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.165   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.166  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:32.210  6909  6909 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-07 04:23:32.210  6909  6909 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-07 04:23:32.226  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.237   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.238   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.238   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.238   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.238   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.261   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(1)
+12-07 04:23:32.268  1581  2106 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.491   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.509   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.512   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.512   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.512   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.512   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.525   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(22)
+12-07 04:23:32.582   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(13)
+12-07 04:23:32.644   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(8)
+12-07 04:23:32.665   757   812 D EGL_emulation: app_time_stats: avg=1650.32ms min=1650.32ms max=1650.32ms count=1
+12-07 04:23:32.805   757   757 W ConstraintSet: id unknown center_vertical_guideline
+12-07 04:23:32.809   757   757 W ConstraintSet: id unknown action_button_guideline
+12-07 04:23:32.809   757   757 W ConstraintSet: id unknown icon
+12-07 04:23:32.809   757   757 W ConstraintSet: id unknown media_seamless
+12-07 04:23:32.831   757   757 W ConstraintSet: id unknown media_action_barrier_start
+12-07 04:23:32.832   757   757 W ConstraintSet: id unknown media_action_barrier_end
+12-07 04:23:32.832   757   757 W ConstraintSet: id unknown media_action_barrier_top
+12-07 04:23:32.833   757   757 W ConstraintSet: id unknown remove_text
+12-07 04:23:32.833   757   757 W ConstraintSet: id unknown settings
+12-07 04:23:32.833   757   757 W ConstraintSet: id unknown dismiss
+12-07 04:23:32.833   757   757 W ConstraintSet: id unknown cancel
+12-07 04:23:32.840   757   765 I ndroid.systemui: Background young concurrent copying GC freed 452874(8428KB) AllocSpace objects, 56(7712KB) LOS objects, 44% free, 19MB/35MB, paused 49us,68us total 144.056ms
+12-07 04:23:32.842   285  8032 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10174 0}
+12-07 04:23:32.849   285  8033 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-07 04:23:32.853   285  8034 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-07 04:23:32.864   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(3)
+12-07 04:23:32.936   285  8033 I resolv  : res_nsend: used send_dg 84 terrno: 0
+12-07 04:23:32.936   285  8033 I resolv  : doQuery: rcode=0, ancount=2, return value=84
+12-07 04:23:32.936   285  8034 I resolv  : res_nsend: used send_dg 60 terrno: 0
+12-07 04:23:32.936   285  8034 I resolv  : doQuery: rcode=0, ancount=2, return value=60
+12-07 04:23:32.937  6909  7317 D TrafficStats: tagSocket(102) with statsTag=0xffffffff, statsUid=-1
+12-07 04:23:33.012  6909  7301 D EGL_emulation: app_time_stats: avg=100.62ms min=62.41ms max=137.50ms count=10
+12-07 04:23:34.084  1594  2041 W MediaProvider: isAppCloneUserPair for user 0: false
+12-07 04:23:34.100  6479  7842 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 339 [CONTEXT service_id=218 ]
+12-07 04:23:34.104  6479  7588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 339 [CONTEXT service_id=218 ]
+12-07 04:23:34.240   757   802 D SplashScreenView: Build android.window.SplashScreenView{c9ec549 V.E...... ......ID 0,0-0,0}
+12-07 04:23:34.240   757   802 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-07 04:23:34.240   757   802 D SplashScreenView: Branding: view: android.view.View{f2c6e4e G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-07 04:23:34.249   757   812 W Parcel  : Expecting binder but got null!
+12-07 04:23:34.249  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: PAUSED
+12-07 04:23:34.250  6909  6909 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.archiekuo.localmusic.MainActivity@35e1cbc
+12-07 04:23:34.356  7393  7415 W Parcel  : Expecting binder but got null!
+12-07 04:23:34.403   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2510
+12-07 04:23:34.403   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0bf0
+12-07 04:23:34.403   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0bf0
+12-07 04:23:34.404   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2510
+12-07 04:23:34.404   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a2510
+12-07 04:23:34.404   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0bf0
+12-07 04:23:34.525   757   812 D EGL_emulation: app_time_stats: avg=1856.67ms min=1856.67ms max=1856.67ms count=1
+12-07 04:23:34.621   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(66)
+12-07 04:23:34.628   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a39b0
+12-07 04:23:34.658   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(10)
+12-07 04:23:34.694   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(10)
+12-07 04:23:34.700  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: STOPPED
+12-07 04:23:34.700  6909  6909 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.archiekuo.localmusic.MainActivity@35e1cbc
+12-07 04:23:34.714  6909  6909 I MediaController: Release 26926fd [AndroidXMedia3/1.4.1] [emu64x, sdk_gphone64_x86_64, Google, 33] [media3.common, media3.session, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+12-07 04:23:34.715  6909  6909 D LifecycleMonitor: Lifecycle status change: com.archiekuo.localmusic.MainActivity@35e1cbc in: DESTROYED
+12-07 04:23:34.715  6909  6909 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-07 04:23:34.716   488   751 W InputManager-JNI: Input channel object 'eeb7f6c com.archiekuo.localmusic/com.archiekuo.localmusic.MainActivity (client)' was disposed without first being removed with the input manager!
+12-07 04:23:34.730   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a0230
+12-07 04:23:34.730   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a1670
+12-07 04:23:34.730   369   394 W TransactionTracing: Could not find layer handle 0x7da10f99e850
+12-07 04:23:34.730   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3830
+12-07 04:23:34.730   369   394 W TransactionTracing: Could not find layer handle 0x7da10f9a3830
+12-07 04:23:34.731   338   472 D AudioFlinger: mixer(0x783bcbe769a0) throttle end: throttle time(18)
+12-07 04:23:34.739  6909  6925 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@30532db]
+12-07 04:23:34.750  1017  1017 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-07 04:23:34.763  6909  6925 I TestRunner: finished: e_lyricsSheetOpens(com.archiekuo.localmusic.UiFlowTest)

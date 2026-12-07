@@ -1,0 +1,2 @@
+12-07 04:21:33.158  6909  6925 I TestRunner: started: lameVersion(com.archiekuo.localmusic.ClipTest)
+12-07 04:21:33.159  6909  6925 I TestRunner: finished: lameVersion(com.archiekuo.localmusic.ClipTest)

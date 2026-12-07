@@ -1,0 +1,200 @@
+C/C++:       |                    ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/machine.h:172:23: note: expanded from macro 'EQ'
+C/C++:   172 |  : (fabs((a)-(b)) <= (fabs(b) * 1e-6f)))
+C/C++:       |                       ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/lame.c:1606:13: note: use function 'abs' instead
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/machine.h:177:20: note: expanded from macro 'NEQ'
+C/C++:   177 | #define NEQ(a,b) (!EQ(a,b))
+C/C++:       |                    ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/machine.h:172:23: note: expanded from macro 'EQ'
+C/C++:   172 |  : (fabs((a)-(b)) <= (fabs(b) * 1e-6f)))
+C/C++:       |                       ^
+C/C++: 4 warnings generated.
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/vbrquantize.c:108:18: warning: unused variable 'MAGIC_INT' [-Wunused-const-variable]
+C/C++:   108 | static int const MAGIC_INT = MAGIC_INT_def;
+C/C++:       |                  ^~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/vbrquantize.c:110:22: warning: unused variable 'ROUNDFAC' [-Wunused-const-variable]
+C/C++:   110 | static DOUBLEX const ROUNDFAC = ROUNDFAC_def;
+C/C++:       |                      ^~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/vbrquantize.c:112:22: warning: unused variable 'MAGIC_FLOAT' [-Wunused-const-variable]
+C/C++:   112 | static DOUBLEX const MAGIC_FLOAT = MAGIC_FLOAT_def;
+C/C++:       |                      ^~~~~~~~~~~
+C/C++: 3 warnings generated.
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/bitstream.c:990:34: warning: unused variable 'cfg' [-Wunused-variable]
+C/C++:   990 |     SessionConfig_t const *const cfg = &gfc->cfg;
+C/C++:       |                                  ^~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/bitstream.c:991:32: warning: unused variable 'rsv' [-Wunused-variable]
+C/C++:   991 |     RpgStateVar_t const *const rsv = &gfc->sv_rpg;
+C/C++:       |                                ^~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/bitstream.c:992:24: warning: unused variable 'rov' [-Wunused-variable]
+C/C++:   992 |     RpgResult_t *const rov = &gfc->ov_rpg;
+C/C++:       |                        ^~~
+C/C++: 3 warnings generated.
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:263:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   263 |     SHIFT_IN_BITS_VALUE(buffer[0], 8u, 0xffu);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:265:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   265 |     SHIFT_IN_BITS_VALUE(buffer[1], 3u, 7);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:266:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   266 |     SHIFT_IN_BITS_VALUE(buffer[1], 1u, (cfg->samplerate_out < 16000) ? 0 : 1);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:267:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   267 |     SHIFT_IN_BITS_VALUE(buffer[1], 1u, cfg->version);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:268:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   268 |     SHIFT_IN_BITS_VALUE(buffer[1], 2u, 4 - 3);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:269:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   269 |     SHIFT_IN_BITS_VALUE(buffer[1], 1u, (!cfg->error_protection) ? 1 : 0);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:271:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   271 |     SHIFT_IN_BITS_VALUE(buffer[2], 4u, eov->bitrate_index);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:272:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   272 |     SHIFT_IN_BITS_VALUE(buffer[2], 2u, cfg->samplerate_index);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:273:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   273 |     SHIFT_IN_BITS_VALUE(buffer[2], 1u, 0);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:274:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   274 |     SHIFT_IN_BITS_VALUE(buffer[2], 1u, cfg->extension);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:276:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   276 |     SHIFT_IN_BITS_VALUE(buffer[3], 2u, cfg->mode);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:277:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   277 |     SHIFT_IN_BITS_VALUE(buffer[3], 2u, eov->mode_ext);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:278:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   278 |     SHIFT_IN_BITS_VALUE(buffer[3], 1u, cfg->copyright);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:279:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   279 |     SHIFT_IN_BITS_VALUE(buffer[3], 1u, cfg->original);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:280:5: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+C/C++:   280 |     SHIFT_IN_BITS_VALUE(buffer[3], 2u, cfg->emphasis);
+C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:254:68: note: expanded from macro 'SHIFT_IN_BITS_VALUE'
+C/C++:   254 | #define SHIFT_IN_BITS_VALUE(x,n,v) ( x = (x << (n)) | ( (v) & ~(-1 << (n)) ) )
+C/C++:       |                                                                 ~~ ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/VbrTag.c:430:23: warning: comparison of array 'pTagData->toc' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+C/C++:   430 |         if (pTagData->toc != NULL) {
+C/C++:       |             ~~~~~~~~~~^~~    ~~~~
+C/C++: 16 warnings generated.
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/quantize_pvt.c:430:46: warning: argument 'pe' of type 'const FLOAT[][2]' (aka 'const float[][2]') with mismatched bound [-Warray-parameter]
+C/C++:   430 | on_pe(lame_internal_flags * gfc, const FLOAT pe[][2], int targ_bits[2], int mean_bits, int gr, int cbr)
+C/C++:       |                                              ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/quantize_pvt.h:84:54: note: previously declared as 'const FLOAT[2][2]' (aka 'const float[2][2]') here
+C/C++:    84 | int     on_pe(lame_internal_flags * gfc, const FLOAT pe[2][2],
+C/C++:       |                                                      ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/psymodel.c:1413:25: warning: argument 'energy' of type 'FLOAT[4]' (aka 'float[4]') with mismatched bound [-Warray-parameter]
+C/C++:  1413 |                   FLOAT energy[4], int blocktype_d[2])
+C/C++:       |                         ^
+C/C++: /home/runner/work/local-music/local-music/app/src/main/cpp/liblame/psymodel.h:36:62: note: previously declared as 'FLOAT[2]' (aka 'float[2]') here
+C/C++:    36 |                           FLOAT pe[2], FLOAT pe_MS[2], FLOAT ener[2], int blocktype_d[2]);
+C/C++:       |                                                              ^
+C/C++: 1 warning generated.
+
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:stripDebugDebugSymbols
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:compileDebugAndroidTestKotlin
+> Task :app:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+[EmulatorConsole]: Failed to start Emulator console for 5554
+
+> Task :app:connectedDebugAndroidTest
+Starting 24 tests on emulator-5554 - 13
+
+emulator-5554 - 13 Tests 10/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 11/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 12/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 13/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 16/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 18/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 19/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 21/24 completed. (0 skipped) (0 failed)
+emulator-5554 - 13 Tests 23/24 completed. (0 skipped) (0 failed)
+Finished 24 tests on emulator-5554 - 13
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796617129422.json
+
+BUILD SUCCESSFUL in 4m 58s
+69 actionable tasks: 69 executed

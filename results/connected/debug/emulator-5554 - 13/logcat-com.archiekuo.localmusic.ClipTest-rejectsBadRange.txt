@@ -1,0 +1,2 @@
+12-07 04:21:33.380  6909  6925 I TestRunner: started: rejectsBadRange(com.archiekuo.localmusic.ClipTest)
+12-07 04:21:33.395  6909  6925 I TestRunner: finished: rejectsBadRange(com.archiekuo.localmusic.ClipTest)

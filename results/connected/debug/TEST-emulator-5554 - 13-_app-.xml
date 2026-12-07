@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.archiekuo.localmusic.ClipTest" tests="24" failures="0" errors="0" skipped="0" time="127.949" timestamp="2026-12-07T04:23:38" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 13" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="clipTheSilentPart_isSilent" classname="com.archiekuo.localmusic.ClipTest" time="0.481" />
+  <testcase name="waveformShowsSilenceThenTone" classname="com.archiekuo.localmusic.ClipTest" time="1.621" />
+  <testcase name="clipStartsExactlyAtRequestedTime" classname="com.archiekuo.localmusic.ClipTest" time="0.229" />
+  <testcase name="lameVersion" classname="com.archiekuo.localmusic.ClipTest" time="0.005" />
+  <testcase name="mp3ToMp3_lengthAndContent" classname="com.archiekuo.localmusic.ClipTest" time="0.204" />
+  <testcase name="rejectsBadRange" classname="com.archiekuo.localmusic.ClipTest" time="0.026" />
+  <testcase name="fadeMakesEdgesQuiet" classname="com.archiekuo.localmusic.ClipTest" time="0.285" />
+  <testcase name="monoSourceWorks" classname="com.archiekuo.localmusic.ClipTest" time="0.808" />
+  <testcase name="cancelStopsClip" classname="com.archiekuo.localmusic.ClipTest" time="0.183" />
+  <testcase name="m4aToMp3_lengthAndContent" classname="com.archiekuo.localmusic.ClipTest" time="1.618" />
+  <testcase name="f_newListFromPlus_emptyNameAndChips" classname="com.archiekuo.localmusic.UiFlowTest" time="29.651" />
+  <testcase name="h_clipFromMenu_savesMp3" classname="com.archiekuo.localmusic.UiFlowTest" time="22.351" />
+  <testcase name="l_settingsArrowsReorder" classname="com.archiekuo.localmusic.UiFlowTest" time="6.004" />
+  <testcase name="c_abRepeatSheet" classname="com.archiekuo.localmusic.UiFlowTest" time="8.315" />
+  <testcase name="k_creditNextToTitle" classname="com.archiekuo.localmusic.UiFlowTest" time="2.774" />
+  <testcase name="m_folderListSelectAndDeleteConfirm" classname="com.archiekuo.localmusic.UiFlowTest" time="3.963" />
+  <testcase name="g_songMenuQueueAndNext" classname="com.archiekuo.localmusic.UiFlowTest" time="6.363" />
+  <testcase name="n_folderInsideSelectAllAndDeleteConfirm" classname="com.archiekuo.localmusic.UiFlowTest" time="4.462" />
+  <testcase name="i_editDialogOpens" classname="com.archiekuo.localmusic.UiFlowTest" time="6.126" />
+  <testcase name="j_dragTabsToReorder" classname="com.archiekuo.localmusic.UiFlowTest" time="4.957" />
+  <testcase name="d_fxSheetSavesSettings" classname="com.archiekuo.localmusic.UiFlowTest" time="6.2" />
+  <testcase name="a_songsListAndPlay" classname="com.archiekuo.localmusic.UiFlowTest" time="4.362" />
+  <testcase name="b_playerScreenAndRepeatModes" classname="com.archiekuo.localmusic.UiFlowTest" time="7.335" />
+  <testcase name="e_lyricsSheetOpens" classname="com.archiekuo.localmusic.UiFlowTest" time="5.368" />
+</testsuite>
