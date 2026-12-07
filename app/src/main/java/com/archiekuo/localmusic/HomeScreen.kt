@@ -48,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -220,8 +221,17 @@ fun HomeScreen(
                 Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("手機音樂", style = SerifBold, color = p.text, fontSize = 24.sp, maxLines = 1)
-                CreditText(version, 17.sp, Modifier.weight(1f).padding(start = 10.dp, top = 6.dp))
+                // 放得下就接在「手機音樂」後面；放不下整句換到下一行，不會被切掉
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow(
+                    Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.Center,
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("手機音樂", style = SerifBold, color = p.text, fontSize = 24.sp, maxLines = 1)
+                    CreditText(version, 17.sp)
+                }
                 if (sub == 0) {
                     IconTap(IcSearch, "搜尋", if (searching) p.accent else p.text, {
                         searching = !searching
@@ -259,7 +269,7 @@ fun HomeScreen(
                         ) { Ico(IcPlus, p.muted, 18.dp) }
                     },
                 ) { key, dragging, m ->
-                    val dm = m.then(if (dragging) Modifier.alpha(0.55f) else Modifier)
+                    val dm = m.then(if (dragging) Modifier.graphicsLayer { scaleX = 1.12f; scaleY = 1.12f; alpha = 0.8f } else Modifier)
                     if (key == "fav") {
                         DropChip("我的最愛", hoverKey == "fav", IcHeartFill, dm.onGloballyPositioned { chipRects["fav"] = it.boundsInRoot() }) {
                             detail = Detail("auto", "fav", "我的最愛")

@@ -266,6 +266,7 @@ fun CreditText(version: String, size: androidx.compose.ui.unit.TextUnit = 16.sp,
         fontSize = size,
         fontStyle = FontStyle.Italic,
         maxLines = 1,
+        softWrap = false,
         modifier = modifier,
     )
 }

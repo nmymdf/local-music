@@ -16,6 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -56,6 +62,7 @@ fun SettingsScreen(vm: LibraryViewModel, onCovers: () -> Unit, onHidden: () -> U
     val p = LocalPal.current
     val ctx = LocalContext.current
     val hiddenN = vm.hiddenFolders.size
+    var orderOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         Text("設定", style = SerifBold, color = p.text, fontSize = 26.sp, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 8.dp))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
@@ -89,13 +96,50 @@ fun SettingsScreen(vm: LibraryViewModel, onCovers: () -> Unit, onHidden: () -> U
                 },
             )
             SettingRow(
-                "上面兩排的順序", "在「歌曲 專輯 演出者…」或「我的最愛」那一排按住不放，左右拖動就能調整",
-                right = { Text("恢復原位", color = p.accent, fontSize = 14.sp) },
-                onClick = {
+                "上面兩排的順序", "在那一排按住不放左右拖動，或在這裡用 ▲▼ 調整",
+                right = { Text(if (orderOpen) "收起" else "調整", color = p.accent, fontSize = 15.sp) },
+                onClick = { orderOpen = !orderOpen },
+            )
+            if (orderOpen) {
+                LayoutOrder.load(ctx)
+                val tabKeys = LayoutOrder.apply(LayoutOrder.tabs, BrowseTabs.indices.map { it.toString() })
+                val chipKeys = LayoutOrder.apply(LayoutOrder.chips, listOf("fav") + vm.lists.filter { it.folder == null }.map { it.id })
+                fun label(k: String): String = when {
+                    k == "fav" -> "我的最愛"
+                    else -> vm.lists.firstOrNull { it.id == k }?.name ?: k
+                }
+                @Composable
+                fun OrderGroup(title: String, keys: List<String>, name: (String) -> String, save: (List<String>) -> Unit, tag: String) {
+                    Text(title, color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(start = 20.dp, top = 10.dp, bottom = 2.dp))
+                    keys.forEachIndexed { i, k ->
+                        Row(
+                            Modifier.padding(horizontal = 16.dp, vertical = 3.dp).fillMaxWidth().height(52.dp)
+                                .clip(RoundedCornerShape(12.dp)).background(p.surface2).padding(start = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(name(k), color = p.text, fontSize = 17.sp, maxLines = 1, modifier = Modifier.weight(1f))
+                            Box(
+                                Modifier.size(48.dp).clip(CircleShape)
+                                    .clickable(enabled = i > 0) { save(keys.toMutableList().also { it.add(i - 1, it.removeAt(i)) }) }
+                                    .semantics { contentDescription = "$tag 上移 ${name(k)}" },
+                                contentAlignment = Alignment.Center,
+                            ) { Ico(IcArrowUp, if (i > 0) p.text else p.border, 24.dp) }
+                            Box(
+                                Modifier.size(48.dp).clip(CircleShape)
+                                    .clickable(enabled = i < keys.size - 1) { save(keys.toMutableList().also { it.add(i + 1, it.removeAt(i)) }) }
+                                    .semantics { contentDescription = "$tag 下移 ${name(k)}" },
+                                contentAlignment = Alignment.Center,
+                            ) { Ico(IcArrowDown, if (i < keys.size - 1) p.text else p.border, 24.dp) }
+                        }
+                    }
+                }
+                OrderGroup("分頁那一排", tabKeys, { BrowseTabs[it.toInt()] }, { LayoutOrder.saveTabs(ctx, it) }, "分頁")
+                OrderGroup("清單那一排（「＋」固定在最後）", chipKeys, { label(it) }, { LayoutOrder.saveChips(ctx, it) }, "清單")
+                PillButton("恢復原位", enabled = true, primary = false, modifier = Modifier.padding(16.dp).fillMaxWidth()) {
                     LayoutOrder.reset(ctx)
                     Toast.makeText(ctx, "已恢復原本的順序", Toast.LENGTH_SHORT).show()
-                },
-            )
+                }
+            }
             SettingRow(
                 "已隱藏", "不是歌的資料夾和檔案",
                 right = { Text("$hiddenN 個資料夾", color = p.muted, fontSize = 13.sp) },

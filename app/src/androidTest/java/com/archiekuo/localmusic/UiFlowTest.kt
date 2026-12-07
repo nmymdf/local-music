@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
@@ -329,7 +330,11 @@ class UiFlowTest {
         val dx = c1.x - c2.x - 12f
         compose.onAllNodesWithText("演出者").onFirst().performTouchInput {
             down(center)
-            advanceEventTime(900)
+            // 真人的手指按著會小幅抖動
+            advanceEventTime(120); moveBy(Offset(5f, 3f))
+            advanceEventTime(120); moveBy(Offset(-6f, 4f))
+            advanceEventTime(120); moveBy(Offset(4f, -5f))
+            advanceEventTime(700)
             moveBy(Offset(dx / 3, 0f))
             advanceEventTime(100)
             moveBy(Offset(dx / 3, 0f))
@@ -356,5 +361,22 @@ class UiFlowTest {
         assertTrue("作者字要和標題同一排", Math.abs(credit.center.y - title.center.y) < title.height)
         assertTrue("版本是 3.1", compose.onAllNodesWithText("v3.1", substring = true).fetchSemanticsNodes().isNotEmpty())
         shot("credit")
+    }
+
+    @Test
+    fun l_settingsArrowsReorder() {
+        enterApp()
+        clickText("設定")
+        waitText("上面兩排的順序")
+        compose.onNodeWithText("調整").performClick()
+        waitText("分頁那一排")
+        shot("order-panel")
+        compose.onNodeWithContentDescription("分頁 上移 演出者").performClick()
+        compose.waitUntil(5_000) { LayoutOrder.tabs?.isNotEmpty() == true }
+        val t = LayoutOrder.tabs!!
+        assertTrue("演出者(2) 應排在 專輯(1) 前面，實際 $t", t.indexOf("2") < t.indexOf("1"))
+        shot("order-panel-after")
+        compose.onNodeWithText("恢復原位").performClick()
+        compose.waitUntil(5_000) { LayoutOrder.tabs?.isEmpty() == true }
     }
 }

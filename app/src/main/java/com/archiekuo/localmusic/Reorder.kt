@@ -92,6 +92,8 @@ fun ReorderRow(
     var lastX by remember { mutableFloatStateOf(0f) }
     val curOrder by rememberUpdatedState(order)
     val curOnOrder by rememberUpdatedState(onOrder)
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val curHaptic by rememberUpdatedState(haptic)
 
     LaunchedEffect(dragKey) {
         while (dragKey != null) {
@@ -110,12 +112,12 @@ fun ReorderRow(
                 // 用「最先看到」的順序偵測：長按之後把移動都吃掉，裡面的捲動和點擊就不會搶走
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    val cancelled = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                    val cancelled = withTimeoutOrNull(400L) {
                         while (true) {
                             val ev = awaitPointerEvent(PointerEventPass.Initial)
                             val c = ev.changes.firstOrNull { it.id == down.id } ?: return@withTimeoutOrNull true
                             if (!c.pressed) return@withTimeoutOrNull true
-                            if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) return@withTimeoutOrNull true
+                            if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop * 3f) return@withTimeoutOrNull true
                         }
                         @Suppress("UNREACHABLE_CODE")
                         false
@@ -124,6 +126,7 @@ fun ReorderRow(
                     lastX = left + down.position.x
                     dragKey = rects.entries.firstOrNull { lastX >= it.value.left && lastX <= it.value.right }?.key
                     if (dragKey == null) return@awaitEachGesture
+                    curHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                     try {
                         while (true) {
                             val ev = awaitPointerEvent(PointerEventPass.Initial)

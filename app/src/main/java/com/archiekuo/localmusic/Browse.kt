@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -75,8 +76,7 @@ fun BrowseTabRow(active: Int, onTab: (Int) -> Unit) {
         Column(
             m
                 .height(44.dp)
-                .alpha(if (dragging) 0.5f else 1f)
-                .then(if (dragging) Modifier.background(p.selected, RoundedCornerShape(10.dp)) else Modifier)
+                .then(if (dragging) Modifier.graphicsLayer { scaleX = 1.2f; scaleY = 1.2f }.background(p.selected, RoundedCornerShape(10.dp)).border(2.dp, p.accent, RoundedCornerShape(10.dp)) else Modifier)
                 .clickable { onTab(i) }
                 .padding(horizontal = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
