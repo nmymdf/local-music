@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -116,7 +118,13 @@ class UiFlowTest {
 
     /** 過掃描、按「開始聽歌」，等歌曲出現 */
     private fun enterApp() {
-        compose.waitUntil(40_000) { compose.has("開始聽歌") || compose.has("測試歌一") }
+        try {
+            compose.waitUntil(40_000) { compose.has("開始聽歌") || compose.has("測試歌一") }
+        } catch (e: Throwable) {
+            shot("fail-enter")
+            compose.onRoot().printToLog("UITREE")
+            throw e
+        }
         if (compose.has("開始聽歌")) {
             shot("scan-done")
             compose.onNodeWithText("開始聽歌").performClick()
