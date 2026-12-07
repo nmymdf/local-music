@@ -227,10 +227,9 @@ fun HomeScreen(
                     Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.Center,
-                    itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("手機音樂", style = SerifBold, color = p.text, fontSize = 24.sp, maxLines = 1)
-                    CreditText(version, 17.sp)
+                    CreditText(version, 17.sp, Modifier.padding(top = 6.dp))
                 }
                 if (sub == 0) {
                     IconTap(IcSearch, "搜尋", if (searching) p.accent else p.text, {
