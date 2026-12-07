@@ -22,7 +22,6 @@ import androidx.test.rule.GrantPermissionRule
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -44,8 +43,15 @@ class UiFlowTest {
     )
     private val compose = createAndroidComposeRule<MainActivity>()
 
+    /** 在 app 開起來「之前」就把測試歌放進手機、清掉 app 資料 */
+    private val seed = object : org.junit.rules.ExternalResource() {
+        override fun before() {
+            setup()
+        }
+    }
+
     @get:Rule
-    val chain: RuleChain = RuleChain.outerRule(grant).around(compose)
+    val chain: RuleChain = RuleChain.outerRule(grant).around(seed).around(compose)
 
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx = inst.targetContext
@@ -73,16 +79,15 @@ class UiFlowTest {
         inserted.add(uri)
     }
 
-    @Before
     fun setup() {
         // 重新開始：清掉 app 資料
         File(ctx.filesDir, "data.json").delete()
         Prefs.saveModes(ctx, false, 0)
         if (inserted.isEmpty()) {
             val dir = ctx.cacheDir
-            insertSong(TestAudio.makeMp3(File(dir, "a.mp3"), 0, 40_000), "測試歌一", "audio/mpeg", "ui_a.mp3")
-            insertSong(TestAudio.makeM4a(File(dir, "b.m4a"), 0, 40_000), "測試歌二", "audio/mp4", "ui_b.m4a")
-            insertSong(TestAudio.makeMp3(File(dir, "c.mp3"), 0, 40_000), "測試歌三", "audio/mpeg", "ui_c.mp3")
+            insertSong(TestAudio.makeMp3(File(dir, "a.mp3"), 0, 40_000), "ui_a", "audio/mpeg", "ui_a.mp3")
+            insertSong(TestAudio.makeM4a(File(dir, "b.m4a"), 0, 40_000), "ui_b", "audio/mp4", "ui_b.m4a")
+            insertSong(TestAudio.makeMp3(File(dir, "c.mp3"), 0, 40_000), "ui_c", "audio/mpeg", "ui_c.mp3")
         }
     }
 
@@ -119,7 +124,7 @@ class UiFlowTest {
     /** 過掃描、按「開始聽歌」，等歌曲出現 */
     private fun enterApp() {
         try {
-            compose.waitUntil(40_000) { compose.has("開始聽歌") || compose.has("測試歌一") }
+            compose.waitUntil(40_000) { compose.has("開始聽歌") || compose.has("ui_a") }
         } catch (e: Throwable) {
             shot("fail-enter")
             compose.onRoot().printToLog("UITREE")
@@ -129,11 +134,11 @@ class UiFlowTest {
             shot("scan-done")
             compose.onNodeWithText("開始聽歌").performClick()
         }
-        waitText("測試歌一")
+        waitText("ui_a")
     }
 
     private fun openPlayer() {
-        clickText("測試歌一")
+        clickText("ui_a")
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("mini").performClick()
         waitText("歌詞")
@@ -142,9 +147,9 @@ class UiFlowTest {
     @Test
     fun a_songsListAndPlay() {
         enterApp()
-        assertTrue(compose.has("測試歌二") && compose.has("測試歌三"))
+        assertTrue(compose.has("ui_b") && compose.has("ui_c"))
         shot("songs")
-        clickText("測試歌一")
+        clickText("ui_a")
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
         // 播放服務會把佇列存起來（接著播用）
         compose.waitUntil(15_000) { Prefs.loadResume(ctx) != null }
@@ -234,23 +239,23 @@ class UiFlowTest {
     @Test
     fun g_songMenuQueueAndNext() {
         enterApp()
-        clickText("測試歌一")
+        clickText("ui_a")
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("暫停").fetchSemanticsNodes().isNotEmpty() }
-        // 打開「測試歌三」那列的 ⋯（第三列）
+        // 打開「ui_c」那列的 ⋯（第三列）
         compose.onAllNodesWithContentDescription("更多")[2].performClick()
         waitText("下一首播放")
         shot("song-menu")
         compose.onNodeWithText("下一首播放").performClick()
         compose.onNodeWithTag("mini").performClick()
         clickText("接下來")
-        waitText("測試歌三")
+        waitText("ui_c")
         shot("queue")
     }
 
     @Test
     fun h_clipFromMenu_savesMp3() {
         enterApp()
-        compose.onAllNodesWithContentDescription("更多")[1].performClick() // 測試歌二（m4a）
+        compose.onAllNodesWithContentDescription("更多")[1].performClick() // ui_b（m4a）
         clickText("剪成 mp3")
         waitText("剪成 mp3")
         // 等音波分析完（提示字消失）
@@ -265,7 +270,7 @@ class UiFlowTest {
         val c = ctx.contentResolver.query(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
             arrayOf(MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.MIME_TYPE, MediaStore.Audio.Media.DURATION),
-            "${MediaStore.Audio.Media.DISPLAY_NAME} LIKE ?", arrayOf("測試歌二 剪輯%.mp3"), null,
+            "${MediaStore.Audio.Media.DISPLAY_NAME} LIKE ?", arrayOf("ui_b 剪輯%.mp3"), null,
         )
         c!!.use {
             assertTrue("媒體庫找不到剪好的檔", it.moveToFirst())
