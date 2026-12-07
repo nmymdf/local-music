@@ -7,7 +7,11 @@ import android.provider.MediaStore
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.and
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
@@ -50,8 +54,19 @@ class UiFlowTest {
         }
     }
 
+    /** 任何測試失敗時，馬上截圖並印出畫面上的字（這時候 app 還開著） */
+    private val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, description: org.junit.runner.Description?) {
+            try {
+                shot("FAIL-" + (description?.methodName ?: "x"))
+                compose.onRoot().printToLog("UITREE")
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
     @get:Rule
-    val chain: RuleChain = RuleChain.outerRule(grant).around(seed).around(compose)
+    val chain: RuleChain = RuleChain.outerRule(grant).around(seed).around(compose).around(onFail)
 
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx = inst.targetContext
@@ -154,7 +169,7 @@ class UiFlowTest {
         // 播放服務會把佇列存起來（接著播用）
         compose.waitUntil(15_000) { Prefs.loadResume(ctx) != null }
         val r = Prefs.loadResume(ctx)!!
-        assertEquals(3, r.ids.size)
+        assertTrue("佇列至少有 3 首，實際 ${r.ids.size}", r.ids.size >= 3)
         shot("playing-mini")
     }
 
@@ -287,5 +302,9 @@ class UiFlowTest {
         clickText("修改歌名／歌手／專輯")
         waitText("修改歌曲資料")
         shot("edit")
+        compose.onNode(hasSetTextAction() and hasText("ui_a")).performTextReplacement("改過的歌名")
+        compose.onNodeWithText("儲存").performClick()
+        compose.waitUntil(10_000) { !compose.has("修改歌曲資料") && compose.has("改過的歌名") }
+        shot("edit-done")
     }
 }

@@ -135,7 +135,7 @@ fun SongMenuSheet(
     }
 }
 
-/** 修改歌曲資料：改的是手機音樂資料庫裡的歌名、歌手、專輯（檔案本身不動） */
+/** 修改歌曲資料：只改 app 裡顯示的歌名、歌手、專輯（檔案本身不動） */
 @Composable
 fun EditSongDialog(song: Song, onSave: (String, String, String) -> Unit, onClose: () -> Unit) {
     val p = LocalPal.current

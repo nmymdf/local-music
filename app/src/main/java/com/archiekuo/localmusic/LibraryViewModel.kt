@@ -18,7 +18,17 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     private val store = Store(File(app.filesDir, "data.json"))
 
-    private var rawSongs by mutableStateOf<List<Song>>(emptyList())
+    private var rawSongsBase by mutableStateOf<List<Song>>(emptyList())
+    var edits by mutableStateOf<Map<Long, List<String>>>(emptyMap())
+        private set
+
+    /** 掃到的歌，再套上自己改過的歌名／歌手／專輯 */
+    private var rawSongs: List<Song>
+        get() = rawSongsBase.map { s ->
+            val e = edits[s.id]
+            if (e == null) s else s.copy(title = e[0], artist = e[1], album = e[2])
+        }
+        set(v) { rawSongsBase = v }
     var folderCats by mutableStateOf<Map<String, Set<String>>>(emptyMap())
         private set
     var hiddenFolders by mutableStateOf<Set<String>>(emptySet())
@@ -113,6 +123,7 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         wifiOnly = d.wifiOnly
         albumCols = d.albumCols
         bigFont = d.bigFont
+        edits = d.edits
         CoverStore.dir = File(app.filesDir, "covers").also { it.mkdirs() }
         CoverStore.map = d.covers
         onboarded = d.onboarded
@@ -317,6 +328,12 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         hiddenSongs = hiddenSongs - ids
         persist()
         startAnalysis(getApplication<Application>().applicationContext)
+    }
+
+    /** 修改歌名／歌手／專輯（只改 app 裡顯示的，檔案和系統資料庫不動，所以不會被系統重新掃描蓋掉） */
+    fun editSong(id: Long, title: String, artist: String, album: String) {
+        edits = edits + (id to listOf(title, artist, album))
+        persist()
     }
 
     fun playCount(id: Long): Int = plays[id] ?: 0
@@ -587,7 +604,7 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     private fun persist() {
         val d = StoreData(
             cats, added, removed, plays, onboarded, bpm, loud, folderCats, hiddenFolders, hiddenSongs, favs, lists, recent, speeds,
-            covers, coverMiss, autoCover, wifiOnly, albumCols, bigFont,
+            covers, coverMiss, autoCover, wifiOnly, albumCols, bigFont, edits,
         )
         viewModelScope.launch(Dispatchers.IO) { store.save(d) }
     }

@@ -41,7 +41,7 @@ class PlaybackService : MediaSessionService() {
         override fun run() {
             try {
                 applyFade()
-                if (++ticks % 30 == 0) saveResume() // 每 3 秒存一次
+                if (++ticks % 30 == 0 && player.isPlaying) saveResume() // 播放中每 3 秒存一次
             } catch (_: Exception) {
             }
             handler.postDelayed(this, 100)

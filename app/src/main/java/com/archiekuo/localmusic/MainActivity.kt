@@ -2,7 +2,6 @@ package com.archiekuo.localmusic
 
 import android.Manifest
 import android.app.Activity
-import android.content.ContentValues
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -59,42 +58,6 @@ class MainActivity : ComponentActivity() {
             pendingDelete = emptySet()
         }
 
-    private class EditReq(val song: Song, val title: String, val artist: String, val album: String)
-
-    private var pendingEdit: EditReq? = null
-
-    private val editLauncher =
-        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
-            val e = pendingEdit
-            pendingEdit = null
-            if (r.resultCode == Activity.RESULT_OK && e != null) {
-                try {
-                    val v = ContentValues().apply {
-                        put(MediaStore.Audio.Media.TITLE, e.title)
-                        put(MediaStore.Audio.Media.ARTIST, e.artist)
-                        put(MediaStore.Audio.Media.ALBUM, e.album)
-                    }
-                    contentResolver.update(e.song.uri, v, null, null)
-                    Toast.makeText(this, "已修改", Toast.LENGTH_SHORT).show()
-                    vm.refresh(this)
-                } catch (ex: Exception) {
-                    Toast.makeText(this, "改不了：${ex.message}", Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-
-    /** 修改歌名／歌手／專輯：Android 會先跳一次系統允許視窗，這是系統規定 */
-    private fun requestEdit(song: Song, title: String, artist: String, album: String) {
-        pendingEdit = EditReq(song, title, artist, album)
-        try {
-            val sender = MediaStore.createWriteRequest(contentResolver, listOf(song.uri)).intentSender
-            editLauncher.launch(IntentSenderRequest.Builder(sender).build())
-        } catch (e: Exception) {
-            pendingEdit = null
-            Toast.makeText(this, "改不了：${e.message}", Toast.LENGTH_LONG).show()
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -114,7 +77,7 @@ class MainActivity : ComponentActivity() {
                         base.fontScale * (if (vm.bigFont) 1.25f else 1f),
                     ),
                 ) {
-                    App(vm, conn, ::requestDelete, ::requestEdit, version)
+                    App(vm, conn, ::requestDelete, version)
                 }
             }
         }
@@ -144,7 +107,6 @@ fun App(
     vm: LibraryViewModel,
     conn: PlayerConnection,
     onDelete: (List<Song>) -> Unit,
-    onEdit: (Song, String, String, String) -> Unit,
     version: String,
 ) {
     val p = LocalPal.current
@@ -302,7 +264,11 @@ fun App(
             SongMenuSheet(ms, vm, conn, onClip = { clipSong = it }, onEdit = { editSong = it }) { menuSong = null }
         }
         editSong?.let { es ->
-            EditSongDialog(es, onSave = { t, a, al -> onEdit(es, t, a, al); editSong = null }) { editSong = null }
+            EditSongDialog(es, onSave = { t, a, al ->
+                vm.editSong(es.id, t, a, al)
+                Toast.makeText(ctx, "已修改", Toast.LENGTH_SHORT).show()
+                editSong = null
+            }) { editSong = null }
         }
     }
     }

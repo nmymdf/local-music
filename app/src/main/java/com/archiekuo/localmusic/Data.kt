@@ -108,6 +108,8 @@ data class StoreData(
     val wifiOnly: Boolean = true,
     val albumCols: Int = 3,
     val bigFont: Boolean = false,
+    /** 自己改過的歌名／歌手／專輯：歌曲 id → [歌名, 歌手, 專輯] */
+    val edits: Map<Long, List<String>> = emptyMap(),
 )
 
 /** 資料夾規則：歌在這個資料夾，或它的子資料夾 */
@@ -191,10 +193,22 @@ class Store(private val file: File) {
                 wifiOnly = o.optBoolean("wifiOnly", true),
                 albumCols = o.optInt("albumCols", 3).coerceIn(2, 4),
                 bigFont = o.optBoolean("bigFont", false),
+                edits = readEdits(o.optJSONObject("edits")),
             )
         } catch (e: Exception) {
             fallback
         }
+    }
+
+    private fun readEdits(o: JSONObject?): Map<Long, List<String>> {
+        val out = HashMap<Long, List<String>>()
+        if (o == null) return out
+        for (k in o.keys()) {
+            val id = k.toLongOrNull() ?: continue
+            val a = o.optJSONArray(k) ?: continue
+            if (a.length() == 3) out[id] = listOf(a.optString(0), a.optString(1), a.optString(2))
+        }
+        return out
     }
 
     fun save(d: StoreData) {
@@ -266,6 +280,9 @@ class Store(private val file: File) {
             o.put("wifiOnly", d.wifiOnly)
             o.put("albumCols", d.albumCols)
             o.put("bigFont", d.bigFont)
+            val ed = JSONObject()
+            for ((k, v) in d.edits) ed.put(k.toString(), JSONArray(v))
+            o.put("edits", ed)
             val tmp = File(file.parentFile, file.name + ".tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) {

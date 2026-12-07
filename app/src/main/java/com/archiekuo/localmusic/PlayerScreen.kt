@@ -184,15 +184,21 @@ fun PlayerScreen(
                     24.dp, 48.dp,
                 )
             }
-            Text(
-                (if (conn.shuffle) "亂數播放　" else "") + when (conn.repeatMode) {
-                    Player.REPEAT_MODE_ALL -> "全部重複"
-                    Player.REPEAT_MODE_ONE -> "單曲重複"
-                    else -> "不重複"
-                },
-                color = if (conn.repeatMode != Player.REPEAT_MODE_OFF || conn.shuffle) p.accent else soft,
-                fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
-            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                if (conn.shuffle) {
+                    Text("亂數播放", color = p.accent, fontSize = 17.sp)
+                    Box(Modifier.width(18.dp))
+                }
+                Text(
+                    when (conn.repeatMode) {
+                        Player.REPEAT_MODE_ALL -> "全部重複"
+                        Player.REPEAT_MODE_ONE -> "單曲重複"
+                        else -> "不重複"
+                    },
+                    color = if (conn.repeatMode != Player.REPEAT_MODE_OFF) p.accent else soft,
+                    fontSize = 17.sp,
+                )
+            }
             Box(Modifier.weight(1f))
             val sleepLeft = if (conn.sleepEndMs > 0) ((conn.sleepEndMs - System.currentTimeMillis()) / 60000L + 1).toInt() else 0
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 18.dp)) {
