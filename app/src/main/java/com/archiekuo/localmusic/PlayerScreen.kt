@@ -62,12 +62,13 @@ fun PlayerScreen(
     conn: PlayerConnection,
     version: String,
     onClose: () -> Unit,
+    onClip: (Song) -> Unit = {},
 ) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     val song = vm.songs.firstOrNull { it.id == conn.currentId }
     var drag by remember { mutableStateOf<Float?>(null) }
-    var sheet by remember { mutableStateOf(0) } // 0 無, 1 速度, 2 睡眠, 3 加入清單, 4 接下來
+    var sheet by remember { mutableStateOf(0) } // 0 無, 1 速度, 2 睡眠, 3 加入清單, 4 接下來, 5 歌詞, 6 A-B, 7 音效
 
     BackHandler(enabled = sheet != 0) { sheet = 0 }
 
@@ -114,7 +115,8 @@ fun PlayerScreen(
             }
 
             val screenW = LocalConfiguration.current.screenWidthDp
-            val art = minOf(320, screenW - 64).dp
+            val screenH = LocalConfiguration.current.screenHeightDp
+            val art = minOf(320, screenW - 64, screenH - 520).coerceAtLeast(150).dp
             val dur = conn.durationMs.coerceAtLeast(1L)
             val value = drag ?: (conn.positionMs.toFloat() / dur).coerceIn(0f, 1f)
             val soft = Color.White.copy(alpha = 0.7f)
@@ -204,6 +206,12 @@ fun PlayerScreen(
                 BottomAction(IcList, "加入清單", false, Modifier.weight(1f)) { sheet = 3 }
                 BottomAction(IcQueue, "接下來", false, Modifier.weight(1f)) { sheet = 4 }
             }
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 14.dp)) {
+                BottomAction(IcLyrics, "歌詞", false, Modifier.weight(1f)) { sheet = 5 }
+                BottomAction(IcScissors, "剪成 mp3", false, Modifier.weight(1f)) { onClip(song) }
+                BottomAction(IcAB, "A-B 重複", conn.abA >= 0, Modifier.weight(1f)) { sheet = 6 }
+                BottomAction(IcEq, "音效", Prefs.eqPreset(ctx) != 0 || Prefs.gainDb(ctx) > 0 || Prefs.bass(ctx), Modifier.weight(1f)) { sheet = 7 }
+            }
         }
 
         if (sheet != 0 && song != null) {
@@ -230,7 +238,10 @@ fun PlayerScreen(
                     1 -> SpeedCard(vm, conn, song)
                     2 -> SleepSheet(conn) { sheet = 0 }
                     3 -> ListAddPanel(vm, listOf(song)) { sheet = 0 }
-                    else -> QueueSheet(conn) { sheet = 0 }
+                    4 -> QueueEditSheet(conn) { sheet = 0 }
+                    5 -> LyricsSheet(vm, conn, song)
+                    6 -> ABSheet(conn)
+                    else -> FxSheet(conn)
                 }
             }
         }
@@ -272,37 +283,6 @@ private fun SleepSheet(conn: PlayerConnection, onDone: () -> Unit) {
         }
     }
     Box(Modifier.height(8.dp))
-}
-
-@Composable
-private fun QueueSheet(conn: PlayerConnection, onDone: () -> Unit) {
-    val p = LocalPal.current
-    val q = conn.upcoming()
-    Text("接下來", color = p.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
-    if (q.isEmpty()) {
-        Text("後面沒有歌了", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(vertical = 12.dp))
-    } else {
-        LazyColumn(Modifier.height(320.dp)) {
-            items(q, key = { it.first }) { (idx, label) ->
-                Text(
-                    label,
-                    color = p.text,
-                    fontSize = 15.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .clickable {
-                            conn.playIndex(idx)
-                            onDone()
-                        }
-                        .padding(horizontal = 6.dp)
-                        .wrapContentHeight(Alignment.CenterVertically),
-                )
-            }
-        }
-    }
 }
 
 /** 播放速度：只有微調（每次 0.01），沒有 0.75、1.5 那種預設按鈕 */

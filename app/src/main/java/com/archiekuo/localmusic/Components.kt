@@ -48,6 +48,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -354,6 +356,13 @@ fun SongRow(
             textAlign = TextAlign.End,
             modifier = Modifier.width(40.dp),
         )
+        val actions = LocalSongActions.current
+        if (actions != null && !selecting) {
+            Box(
+                Modifier.size(40.dp).clip(CircleShape).clickable { actions.open(song) }.semantics { contentDescription = "更多" },
+                contentAlignment = Alignment.Center,
+            ) { Ico(IcMore, p.muted, 22.dp) }
+        }
     }
 }
 

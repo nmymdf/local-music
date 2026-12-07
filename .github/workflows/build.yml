@@ -46,9 +46,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            adb logcat -c
-            gradle :app:connectedDebugAndroidTest --no-daemon --stacktrace 2>&1 | tee test.log; code=${PIPESTATUS[0]}; adb logcat -d > logcat.txt; mkdir -p shots && adb pull /sdcard/Download/shots shots 2>/dev/null; exit $code
+          script: bash ci/run-tests.sh
 
       - name: Publish test report and screenshots
         if: always()

@@ -2,6 +2,10 @@ package com.archiekuo.localmusic
 
 import android.content.ComponentName
 import android.content.Context
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.media3.session.SessionCommand
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,6 +50,41 @@ class PlayerConnection(private val context: Context) {
     var sleepAfterTrack by mutableStateOf(false)
     var sleepTrackId: Long? = null
 
+    /** A-B 重複：abA、abB 是這首歌的兩個時間點（毫秒），-1 = 沒設 */
+    var abA by mutableLongStateOf(-1L)
+        private set
+    var abB by mutableLongStateOf(-1L)
+        private set
+    private var abSongId: Long? = null
+
+    /** 試聽用：播到這個時間就暫停（0 = 不用） */
+    private var stopAtMs = 0L
+    private val handler = Handler(Looper.getMainLooper())
+    private var ticking = false
+    private val ticker = object : Runnable {
+        override fun run() {
+            ticking = false
+            val c = controller ?: return
+            val pos = c.currentPosition
+            if (c.isPlaying) {
+                if (stopAtMs > 0 && pos >= stopAtMs) {
+                    c.pause()
+                    stopAtMs = 0L
+                } else if (abA >= 0 && abB > abA && pos >= abB) {
+                    c.seekTo(abA)
+                }
+            }
+            positionMs = c.currentPosition
+            if (abB > abA || stopAtMs > 0) startTicker()
+        }
+    }
+
+    private fun startTicker() {
+        if (ticking) return
+        ticking = true
+        handler.postDelayed(ticker, 100)
+    }
+
     private var future: ListenableFuture<MediaController>? = null
 
     private val listener = object : Player.Listener {
@@ -57,6 +96,9 @@ class PlayerConnection(private val context: Context) {
     private fun sync(p: Player) {
         isPlaying = p.isPlaying
         currentId = p.currentMediaItem?.mediaId?.toLongOrNull()
+        if (abSongId != null && abSongId != currentId) {
+            abA = -1L; abB = -1L; abSongId = null
+        }
         durationMs = if (p.duration == C.TIME_UNSET) 0L else p.duration
         positionMs = p.currentPosition
         shuffle = p.shuffleModeEnabled
@@ -102,22 +144,24 @@ class PlayerConnection(private val context: Context) {
     fun playList(songs: List<Song>, index: Int) {
         val c = controller ?: return
         if (songs.isEmpty()) return
-        val items = songs.map { s ->
-            MediaItem.Builder()
-                .setMediaId(s.id.toString())
-                .setUri(s.uri)
-                .setMediaMetadata(
-                    MediaMetadata.Builder()
-                        .setTitle(s.title)
-                        .setArtist(s.artistLabel)
-                        .build()
-                )
-                .build()
-        }
+        val items = songs.map { item(it) }
+        stopAtMs = 0L
         c.setMediaItems(items, index.coerceIn(0, items.size - 1), 0L)
         c.prepare()
         c.play()
     }
+
+    private fun item(s: Song): MediaItem =
+        MediaItem.Builder()
+            .setMediaId(s.id.toString())
+            .setUri(s.uri)
+            .setMediaMetadata(
+                MediaMetadata.Builder()
+                    .setTitle(s.title)
+                    .setArtist(s.artistLabel)
+                    .build()
+            )
+            .build()
 
     fun toggle() {
         val c = controller ?: return
@@ -204,5 +248,103 @@ class PlayerConnection(private val context: Context) {
         val c = controller ?: return
         c.stop()
         c.clearMediaItems()
+    }
+
+    // ---------------- v3.0 ----------------
+
+    /** 下一首播這個 */
+    fun playNext(song: Song) {
+        val c = controller ?: return
+        if (c.mediaItemCount == 0) {
+            playList(listOf(song), 0)
+        } else {
+            c.addMediaItem(c.currentMediaItemIndex + 1, item(song))
+        }
+    }
+
+    /** 加到播放佇列最後面 */
+    fun addToQueue(song: Song) {
+        val c = controller ?: return
+        if (c.mediaItemCount == 0) playList(listOf(song), 0) else c.addMediaItem(item(song))
+    }
+
+    fun moveQueue(from: Int, to: Int) {
+        val c = controller ?: return
+        if (from in 0 until c.mediaItemCount && to in 0 until c.mediaItemCount && from != to) c.moveMediaItem(from, to)
+    }
+
+    fun removeFromQueue(index: Int) {
+        val c = controller ?: return
+        if (index in 0 until c.mediaItemCount && index != c.currentMediaItemIndex) c.removeMediaItem(index)
+    }
+
+    // ---- A-B 重複 ----
+
+    fun markA() {
+        abSongId = currentId
+        abA = positionMs
+        if (abB <= abA) abB = -1L
+        startTicker()
+    }
+
+    fun markB() {
+        if (positionMs <= abA + 300) return
+        abSongId = currentId
+        abB = positionMs
+        startTicker()
+    }
+
+    fun setAB(a: Long, b: Long) {
+        if (b <= a) return
+        abSongId = currentId
+        abA = a
+        abB = b
+        startTicker()
+    }
+
+    fun clearAB() {
+        abA = -1L
+        abB = -1L
+        abSongId = null
+    }
+
+    /** 試聽一段：從 a 播到 b 就停 */
+    fun preview(a: Long, b: Long) {
+        val c = controller ?: return
+        stopAtMs = b
+        c.seekTo(a)
+        c.play()
+        startTicker()
+    }
+
+    fun cancelPreview() {
+        stopAtMs = 0L
+    }
+
+    /** 設定改了（音效、淡入淡出），通知播放服務重新套用 */
+    fun refreshSettings() {
+        val c = controller ?: return
+        try {
+            c.sendCustomCommand(SessionCommand(PlaybackService.CMD_REFRESH, Bundle.EMPTY), Bundle.EMPTY)
+        } catch (_: Exception) {
+        }
+    }
+
+    private var restored = false
+
+    /** 開 app 後，把上次的播放佇列和位置接回來（不會自動播放） */
+    fun restoreIfNeeded(all: List<Song>) {
+        if (restored) return
+        val c = controller ?: return
+        restored = true
+        if (c.mediaItemCount > 0) return
+        val r = Prefs.loadResume(context) ?: return
+        val byId = all.associateBy { it.id }
+        val songs = r.ids.mapNotNull { byId[it] }
+        if (songs.isEmpty()) return
+        val idx = songs.indexOfFirst { it.id == r.currentId }.let { if (it < 0) 0 else it }
+        val pos = if (songs[idx].id == r.currentId) r.posMs else 0L
+        c.setMediaItems(songs.map { item(it) }, idx, pos)
+        c.prepare()
     }
 }
