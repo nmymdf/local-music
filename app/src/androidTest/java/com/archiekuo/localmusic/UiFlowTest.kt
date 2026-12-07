@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
@@ -125,6 +126,11 @@ class UiFlowTest {
         compose.waitUntil(ms) { compose.has(text) }
     }
 
+    /** 字句裡有這段就算（例如「起點 A：0:01.2 …」） */
+    private fun waitContains(text: String, ms: Long = 20_000) {
+        compose.waitUntil(ms) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+    }
+
     private fun clickText(text: String) {
         waitText(text)
         compose.onAllNodesWithText(text).onFirst().performClick()
@@ -132,7 +138,8 @@ class UiFlowTest {
 
     private fun clickDesc(desc: String) {
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription(desc).fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodesWithContentDescription(desc).onFirst().performClick()
+        // 播放畫面蓋在迷你播放條上面：同名的按鈕要點最上層（最後一個）
+        compose.onAllNodesWithContentDescription(desc).onLast().performClick()
     }
 
     /** 過掃描、按「開始聽歌」，等歌曲出現 */
@@ -197,10 +204,10 @@ class UiFlowTest {
         clickText("A-B 重複")
         waitText("還沒設定")
         compose.onNodeWithText("設 A（從現在這裡）").performClick()
-        waitText("起點 A")
+        waitContains("起點 A")
         Thread.sleep(1500)
         compose.onNodeWithText("設 B（到現在這裡）").performClick()
-        waitText("正在重複")
+        waitContains("正在重複")
         shot("ab")
         compose.onNodeWithText("取消重複").performClick()
         waitText("還沒設定")
