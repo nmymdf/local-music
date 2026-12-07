@@ -116,7 +116,7 @@ fun PlayerScreen(
 
             val screenW = LocalConfiguration.current.screenWidthDp
             val screenH = LocalConfiguration.current.screenHeightDp
-            val art = minOf(320, screenW - 64, screenH - 520).coerceAtLeast(150).dp
+            val art = minOf(320, screenW - 64, screenH - 640).coerceAtLeast(140).dp
             val dur = conn.durationMs.coerceAtLeast(1L)
             val value = drag ?: (conn.positionMs.toFloat() / dur).coerceIn(0f, 1f)
             val soft = Color.White.copy(alpha = 0.7f)
@@ -240,6 +240,7 @@ fun PlayerScreen(
                 Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
                     Box(Modifier.width(40.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(p.border))
                 }
+                androidx.compose.runtime.CompositionLocalProvider(LocalPal provides DarkPal) {
                 when (sheet) {
                     1 -> SpeedCard(vm, conn, song)
                     2 -> SleepSheet(conn) { sheet = 0 }
@@ -248,6 +249,7 @@ fun PlayerScreen(
                     5 -> LyricsSheet(vm, conn, song)
                     6 -> ABSheet(conn)
                     else -> FxSheet(conn)
+                }
                 }
             }
         }
@@ -263,10 +265,10 @@ private fun BottomAction(icon: androidx.compose.ui.graphics.vector.ImageVector, 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Box(Modifier.size(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
-            Ico(icon, c, 24.dp)
+        Box(Modifier.size(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+            Ico(icon, c, 22.dp)
         }
-        Text(label, color = c, fontSize = 13.sp, maxLines = 1)
+        Text(label, color = c, fontSize = 14.sp, maxLines = 1)
     }
 }
 

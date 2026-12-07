@@ -212,6 +212,38 @@ fun ClipScreen(vm: LibraryViewModel, conn: PlayerConnection, song: Song, onClose
             }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            if (savedUri != null) {
+                Column(
+                    Modifier.padding(bottom = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(p.surface)
+                        .border(1.5.dp, p.accent, RoundedCornerShape(16.dp)).padding(16.dp),
+                ) {
+                    Text("已存好", color = p.accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("「$savedName.mp3」\n在手機的 Music／剪輯 資料夾，也已經出現在歌曲裡。", color = p.text, fontSize = 16.sp, modifier = Modifier.padding(top = 6.dp))
+                    Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        PillButton("分享", enabled = true, primary = false, modifier = Modifier.weight(1f)) {
+                            val i = Intent(Intent.ACTION_SEND).apply {
+                                type = "audio/mpeg"
+                                putExtra(Intent.EXTRA_STREAM, savedUri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            ctx.startActivity(Intent.createChooser(i, "分享").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        PillButton("設成來電鈴聲", enabled = true, primary = false, modifier = Modifier.weight(1f)) {
+                            val u = savedUri
+                            if (u != null) {
+                                scope.launch {
+                                    val ok = withContext(Dispatchers.IO) { setAsRingtone(ctx, u, savedName) }
+                                    if (ok) Toast.makeText(ctx, "已設成來電鈴聲", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    }
+                    Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        PillButton("再剪一段", enabled = true, primary = false, modifier = Modifier.weight(1f)) { savedUri = null; name = "" }
+                        PillButton("完成", enabled = true, primary = true, modifier = Modifier.weight(1f)) { conn.cancelPreview(); onClose() }
+                    }
+                }
+            }
             // ---- 音波＋兩個把手 ----
             Box(
                 Modifier
@@ -350,14 +382,17 @@ fun ClipScreen(vm: LibraryViewModel, conn: PlayerConnection, song: Song, onClose
                 )
             }
 
-            error?.let { Text(it, color = p.red, fontSize = 15.sp, modifier = Modifier.padding(top = 10.dp)) }
 
-            if (savedUri == null) {
+            Box(Modifier.height(12.dp))
+        }
+        if (savedUri == null) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+                error?.let { Text(it, color = p.red, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp)) }
                 PillButton(
                     if (progress >= 0f) "剪輯中 ${(progress * 100).toInt()}%…" else "存成 mp3",
                     enabled = progress < 0f && endMs - startMs >= MIN_CLIP_MS,
                     primary = true,
-                    modifier = Modifier.padding(top = 16.dp, bottom = 24.dp).fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     error = null
                     progress = 0f
@@ -381,37 +416,6 @@ fun ClipScreen(vm: LibraryViewModel, conn: PlayerConnection, song: Song, onClose
                         } finally {
                             progress = -1f
                         }
-                    }
-                }
-            } else {
-                Column(
-                    Modifier.padding(top = 16.dp, bottom = 24.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(p.surface)
-                        .border(1.5.dp, p.accent, RoundedCornerShape(16.dp)).padding(16.dp),
-                ) {
-                    Text("已存好", color = p.accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Text("「$savedName.mp3」\n在手機的 Music／剪輯 資料夾，也已經出現在歌曲裡。", color = p.text, fontSize = 16.sp, modifier = Modifier.padding(top = 6.dp))
-                    Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        PillButton("分享", enabled = true, primary = false, modifier = Modifier.weight(1f)) {
-                            val i = Intent(Intent.ACTION_SEND).apply {
-                                type = "audio/mpeg"
-                                putExtra(Intent.EXTRA_STREAM, savedUri)
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            }
-                            ctx.startActivity(Intent.createChooser(i, "分享").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        }
-                        PillButton("設成來電鈴聲", enabled = true, primary = false, modifier = Modifier.weight(1f)) {
-                            val u = savedUri
-                            if (u != null) {
-                                scope.launch {
-                                    val ok = withContext(Dispatchers.IO) { setAsRingtone(ctx, u, savedName) }
-                                    if (ok) Toast.makeText(ctx, "已設成來電鈴聲", Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                        }
-                    }
-                    Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        PillButton("再剪一段", enabled = true, primary = false, modifier = Modifier.weight(1f)) { savedUri = null; name = "" }
-                        PillButton("完成", enabled = true, primary = true, modifier = Modifier.weight(1f)) { conn.cancelPreview(); onClose() }
                     }
                 }
             }

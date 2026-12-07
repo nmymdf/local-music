@@ -226,7 +226,7 @@ fun LyricsSheet(vm: LibraryViewModel, conn: PlayerConnection, song: Song) {
                     if (vm.wifiOnly && hasNetwork(ctx) && !onUnmeteredNetwork(ctx)) "現在不是 Wi‑Fi，所以沒有上網找歌詞。\n（設定裡可以改成行動網路也找）" else "現在沒有網路，找不到歌詞。",
                     color = p.muted, fontSize = 16.sp, textAlign = TextAlign.Center,
                 )
-                PillButton("再試一次", enabled = true, primary = true, modifier = Modifier.padding(top = 14.dp)) { retry++ }
+                PillButton("再試一次", enabled = true, primary = true, modifier = Modifier.padding(top = 14.dp).width(180.dp)) { retry++ }
             }
 
             is LyricState.Done -> {
@@ -234,7 +234,7 @@ fun LyricsSheet(vm: LibraryViewModel, conn: PlayerConnection, song: Song) {
                 if (!r.found) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("這首歌找不到歌詞", color = p.muted, fontSize = 17.sp)
-                        PillButton("重新找", enabled = true, primary = false, modifier = Modifier.padding(top = 14.dp)) {
+                        PillButton("重新找", enabled = true, primary = false, modifier = Modifier.padding(top = 14.dp).width(160.dp)) {
                             Lyrics.clearCache(ctx, song.id)
                             retry++
                         }
