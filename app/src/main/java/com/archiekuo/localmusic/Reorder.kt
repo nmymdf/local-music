@@ -1,7 +1,10 @@
 package com.archiekuo.localmusic
 
 import android.content.Context
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -104,29 +107,46 @@ fun ReorderRow(
                 width = it.size.width.toFloat()
             }
             .pointerInput(Unit) {
-                detectDragGesturesAfterLongPress(
-                    onDragStart = { off ->
-                        lastX = left + off.x
-                        dragKey = rects.entries.firstOrNull { lastX >= it.value.left && lastX <= it.value.right }?.key
-                    },
-                    onDrag = { change, _ ->
-                        change.consume()
-                        lastX = left + change.position.x
-                        val k = dragKey ?: return@detectDragGesturesAfterLongPress
-                        val ord = curOrder.toMutableList()
-                        val i = ord.indexOf(k)
-                        if (i < 0) return@detectDragGesturesAfterLongPress
-                        val next = if (i < ord.size - 1) rects[ord[i + 1]] else null
-                        val prev = if (i > 0) rects[ord[i - 1]] else null
-                        if (next != null && lastX > next.center.x) {
-                            ord.add(i + 1, ord.removeAt(i)); curOnOrder(ord)
-                        } else if (prev != null && lastX < prev.center.x) {
-                            ord.add(i - 1, ord.removeAt(i)); curOnOrder(ord)
+                // 用「最先看到」的順序偵測：長按之後把移動都吃掉，裡面的捲動和點擊就不會搶走
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    val cancelled = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                        while (true) {
+                            val ev = awaitPointerEvent(PointerEventPass.Initial)
+                            val c = ev.changes.firstOrNull { it.id == down.id } ?: return@withTimeoutOrNull true
+                            if (!c.pressed) return@withTimeoutOrNull true
+                            if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) return@withTimeoutOrNull true
                         }
-                    },
-                    onDragEnd = { dragKey = null },
-                    onDragCancel = { dragKey = null },
-                )
+                        @Suppress("UNREACHABLE_CODE")
+                        false
+                    }
+                    if (cancelled != null) return@awaitEachGesture
+                    lastX = left + down.position.x
+                    dragKey = rects.entries.firstOrNull { lastX >= it.value.left && lastX <= it.value.right }?.key
+                    if (dragKey == null) return@awaitEachGesture
+                    try {
+                        while (true) {
+                            val ev = awaitPointerEvent(PointerEventPass.Initial)
+                            val c = ev.changes.firstOrNull { it.id == down.id } ?: break
+                            c.consume()
+                            if (!c.pressed) break
+                            lastX = left + c.position.x
+                            val k = dragKey ?: break
+                            val ord = curOrder.toMutableList()
+                            val i = ord.indexOf(k)
+                            if (i < 0) continue
+                            val next = if (i < ord.size - 1) rects[ord[i + 1]] else null
+                            val prev = if (i > 0) rects[ord[i - 1]] else null
+                            if (next != null && lastX > next.center.x) {
+                                ord.add(i + 1, ord.removeAt(i)); curOnOrder(ord)
+                            } else if (prev != null && lastX < prev.center.x) {
+                                ord.add(i - 1, ord.removeAt(i)); curOnOrder(ord)
+                            }
+                        }
+                    } finally {
+                        dragKey = null
+                    }
+                }
             },
     ) {
         Row(
